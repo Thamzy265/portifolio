@@ -1,0 +1,2494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio redesign mockup, Direction D: Programme report">
+<meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="data:,">
+<title>William Nasoni, phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>/* Direction D: Programme report. Thick colour blocks, big serif figures, no hairlines. */
+:root {
+  --paper: #FFFDF8; --paper-2: #F4EEDF; --ink: #161616; --ink-soft: #4A453D;
+  --tang: #FF8A3D; --grass: #5BD68A; --sky: #7CC8FF; --lemon: #FFE66D; --pink: #FF9EC7;
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --r: 28px; --r-lg: 40px;
+  --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.34, 1.45, .5, 1);
+  --hh: 68px; --gut: 32px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 12px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 var(--sans); overflow-x: hidden; }
+h1, h2, h3, p, ul, blockquote, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--gut); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-weight: 700; }
+.skip:focus { top: 10px; }
+
+/* Buttons: chunky filled pills, no outlines */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 22px;
+  border: 0; border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .25s var(--spring), background .2s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-3px); }
+.btn--ink { background: var(--ink); color: var(--paper); }
+.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 40; height: var(--hh); background: var(--paper); }
+.site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 400 30px/1 var(--serif); text-decoration: none; }
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--lemon); flex: none; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a { padding: 10px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { background: var(--lemon); }
+.nav a.say-hi { background: var(--tang); font-weight: 700; }
+.nav a.say-hi:hover { background: var(--ink); color: var(--paper); }
+.menu-btn { display: none; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700; }
+
+/* Hero */
+.hero-track { position: relative; height: calc(100svh - var(--hh) + 4 * 70svh); }
+.hero-sticky { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); padding: 6px 0 96px; }
+.hero-grid { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; }
+.stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+.tabs { display: flex; gap: 6px; align-items: flex-end; padding: 0 6px; flex: none; }
+.tab {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px;
+  height: 50px; padding: 0 12px; border: 0; border-radius: 20px 20px 0 0;
+  background: var(--tc); color: var(--ink); font-weight: 700; font-size: 16px;
+  transition: height .35s var(--spring), filter .2s; filter: saturate(.85);
+}
+.tab .n { font: 400 26px/1 var(--serif); }
+.tab:hover { height: 56px; }
+.tab[aria-current='true'] { height: 62px; filter: none; align-items: center; }
+.tab[aria-current='true']::after { content: ''; position: absolute; }
+
+.block { position: relative; flex: 1; min-height: 0; border-radius: var(--r-lg); overflow: visible; color: var(--ink); }
+.block-bg { position: absolute; inset: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--scene); }
+.curtain { position: absolute; inset: 0; background: var(--next, var(--scene)); transform: translateY(101%); }
+.curtain.go { animation: rise .72s var(--ease) both; }
+@keyframes rise { from { transform: translateY(101%); border-top-left-radius: 50% 12%; border-top-right-radius: 50% 12%; } to { transform: translateY(0); border-radius: 0; } }
+.block-body { container-type: inline-size; position: relative; height: 100%; padding: 30px 44px 92px; display: flex; flex-direction: column; justify-content: center; }
+.scene-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 100%; transition: opacity .2s, transform .3s var(--ease); }
+.scene-copy.out { opacity: 0; transform: translateY(14px); }
+
+.fig { font: 400 var(--fig, clamp(96px, min(15.5vw, 27svh), 290px))/.84 var(--serif); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.fig--line { font-size: calc(var(--fig-base) * .78); line-height: 1.02; max-width: 11ch; font-style: italic; }
+.fig--about { font-size: calc(var(--fig-base) * 1.4); line-height: .8; }
+.fig--phrase { font-size: calc(var(--fig-base) * .62); line-height: .9; max-width: 9ch; }
+.fig--mail { font-size: calc(100cqw / 9.9); line-height: 1; letter-spacing: -.01em; text-decoration: none; display: block; }
+.fig--mail:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
+.scene-copy { --fig-base: clamp(96px, min(15.5vw, 27svh), 290px); }
+.cap { font: 400 clamp(26px, min(3vw, 5svh), 44px)/1.05 var(--serif); }
+.cap--fig { margin-top: 34px; }
+.lede { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.5; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pillrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { display: inline-flex; align-items: baseline; gap: 10px; padding: 8px 20px 10px; border-radius: 999px; background: var(--paper); }
+.stat b { font: 400 34px/1 var(--serif); }
+.stat span { font-weight: 600; font-size: 16px; }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 640px; }
+.minis button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 64px; padding: 10px 18px; border: 0; border-radius: 20px; background: var(--paper); text-align: left; font-weight: 700; font-size: 16px; line-height: 1.2; transition: transform .25s var(--spring), background .2s; }
+.minis button small { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.minis button:hover { transform: translateY(-3px); }
+.minis button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.minis button[aria-pressed='true'] small { color: #E5DFD0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 5px 14px; border-radius: 999px; background: var(--paper); font-weight: 600; font-size: 15px; line-height: 1.3; }
+
+/* Avatar and pull-quote */
+.speaker { position: absolute; right: 30px; bottom: -86px; z-index: 6; display: flex; flex-direction: row; align-items: center; gap: 0; pointer-events: none; }
+.speaker > * { pointer-events: auto; }
+.bubble {
+  position: relative; width: 350px; margin-right: -26px; padding: 52px 40px 36px 26px; border-radius: var(--r);
+  background: var(--ink); color: var(--paper); font: italic 400 24px/1.16 var(--serif); letter-spacing: -.005em;
+}
+.bubble::before, .bubble::after { content: '\201C'; position: absolute; font: 400 100px/1 var(--serif); font-style: normal; color: var(--tang); transition: transform .3s var(--spring); }
+.bubble::before { left: 16px; top: 18px; transform-origin: 30% 70%; }
+.bubble::after { content: '\201D'; right: 50px; bottom: 6px; line-height: .5; height: 30px; transform-origin: 70% 30%; }
+.bubble:hover::before { animation: wobble .7s ease; }
+.bubble:hover::after { animation: wobble .7s .08s ease; }
+@keyframes wobble { 25% { transform: rotate(-12deg) scale(1.08); } 55% { transform: rotate(9deg) scale(1.05); } 80% { transform: rotate(-4deg); } }
+.bubble.pop { animation: pop .5s var(--spring); }
+@keyframes pop { from { transform: translateY(10px) scale(.94); opacity: 0; } }
+.avatar {
+  --pulse: 0px; position: relative; width: 184px; height: 184px; border-radius: 50%; overflow: hidden; flex: none;
+  background: var(--lemon); border: 8px solid var(--paper);
+  box-shadow: 0 0 0 var(--pulse) var(--ink); transition: box-shadow .08s linear, transform .5s var(--spring);
+}
+.avatar img, .avatar video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.avatar video { opacity: 0; transition: opacity .45s var(--ease); }
+.avatar video.show { opacity: 1; }
+.avatar .still { animation: breathe 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes breathe { 50% { transform: scale(1.02) translateY(-.4%); } }
+.avatar[data-state='present'] { transform: rotate(-4deg); }
+.avatar[data-state='talk'] { box-shadow: 0 0 0 calc(var(--pulse) + 3px) var(--ink); }
+
+/* Chat: "Ask for the numbers" */
+.chat-dock { min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.chat { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: var(--r-lg); background: var(--paper-2); overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 18px 18px 16px; background: var(--ink); color: var(--paper); }
+.chat-head .chat-face { display: none; }
+.chat-face { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; background: var(--lemon); position: relative; }
+.chat-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.chat-title { flex: 1; min-width: 0; }
+.chat-title strong { display: block; font: 400 30px/1 var(--serif); white-space: nowrap; }
+.chat-title span { display: block; font-size: 13px; line-height: 1.3; color: #E5DFD0; margin-top: 3px; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform .25s var(--spring); }
+.icon-btn:hover { transform: scale(1.08); }
+.icon-btn svg { width: 18px; height: 18px; }
+.voice-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.voice-toggle[aria-pressed='true'] { background: var(--grass); }
+.voice-toggle svg { width: 16px; height: 16px; }
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 90%; padding: 10px 16px; border-radius: 22px; font-size: 16px; line-height: 1.45; }
+.msg.me { align-self: flex-end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.msg.bot { align-self: flex-start; background: #fff; border-bottom-left-radius: 6px; }
+.msg.bot.pop { animation: pop .45s var(--spring); }
+.tool-note { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 999px; background: var(--lemon); }
+.tool-note svg { width: 15px; height: 15px; }
+.figcard { align-self: flex-start; display: flex; align-items: baseline; gap: 14px; padding: 12px 22px 14px; border-radius: 22px; background: var(--tang); animation: pop .5s var(--spring); max-width: 100%; }
+.figcard b { font: 400 54px/.9 var(--serif); font-variant-numeric: tabular-nums; }
+.figcard span { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.typing { display: inline-flex; gap: 4px; align-items: center; padding: 14px 16px; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: bounce 1s infinite var(--ease); }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 40% { transform: translateY(-6px); } }
+.speaking { display: flex; align-items: center; gap: 10px; margin: 0 18px; padding: 8px 14px; border-radius: 999px; background: var(--grass); font-weight: 700; font-size: 14px; }
+.speaking[hidden], .listening[hidden] { display: none; }
+.bars { display: inline-flex; gap: 3px; align-items: center; height: 18px; }
+.bars i { width: 4px; height: 100%; background: var(--ink); border-radius: 2px; animation: eq .9s ease-in-out infinite; }
+.bars i:nth-child(2) { animation-delay: .1s; } .bars i:nth-child(3) { animation-delay: .25s; } .bars i:nth-child(4) { animation-delay: .4s; } .bars i:nth-child(5) { animation-delay: .55s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.speaking .stop { margin-left: auto; min-height: 32px; border: 0; background: var(--paper); border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 13px; }
+.listening { display: flex; align-items: center; gap: 10px; margin: 0 18px; padding: 10px 16px; border-radius: 20px; background: var(--pink); font-weight: 700; font-size: 15px; }
+.listening em { font-style: normal; font-weight: 500; }
+.listening > svg { width: 20px; height: 20px; flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 0; }
+.chip { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--lemon); font-weight: 700; font-size: 15px; transition: transform .25s var(--spring); }
+.chip:nth-child(2) { background: var(--sky); } .chip:nth-child(3) { background: var(--pink); }
+.chip:hover { transform: translateY(-3px); }
+.chat-form { display: flex; gap: 8px; align-items: center; padding: 12px 18px 18px; }
+.chat-input-wrap { flex: 1; min-width: 0; position: relative; }
+.chat-input { width: 100%; min-height: 48px; padding: 11px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 16px; }
+.chat-input::placeholder { color: #6B665D; }
+.count { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--ink-soft); pointer-events: none; }
+.mic { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: var(--tang); touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .2s var(--spring); }
+.mic svg { width: 20px; height: 20px; }
+.mic[aria-pressed='true'] { background: var(--pink); transform: scale(1.12); animation: micpulse 1s ease-in-out infinite; }
+@keyframes micpulse { 50% { box-shadow: 0 0 0 8px var(--paper-2), 0 0 0 12px var(--ink); } }
+.send { width: 48px; height: 48px; background: var(--ink); color: var(--paper); }
+.chat-launcher { display: none; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 10px 8px 10px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); text-align: left; }
+.chat-launcher .chat-face { width: 46px; height: 46px; }
+.chat-launcher strong { font: 400 26px/1 var(--serif); display: block; }
+.chat-launcher span span { display: block; font-size: 13px; line-height: 1.3; color: #E5DFD0; }
+.chat-launcher .go { margin-left: auto; }
+.chat .close-btn { display: none; }
+.chat-dock[data-state='closed'] .chat { display: none; }
+.chat-dock[data-state='closed'] .chat-launcher { display: flex; }
+
+/* Sections */
+.section { padding: 120px 0 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 40px; }
+.section-head h2 { font: 400 clamp(56px, 8vw, 120px)/.9 var(--serif); letter-spacing: -.02em; }
+.section-head p { max-width: 40ch; font-size: 18px; color: var(--ink-soft); }
+
+/* About spread */
+.spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; }
+.pull { position: relative; background: var(--lemon); border-radius: var(--r-lg); padding: 72px 44px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.pull::before { content: '\201C'; position: absolute; left: 30px; top: 18px; font: 400 200px/1 var(--serif); }
+.pull blockquote { font: italic 400 clamp(40px, 4.4vw, 68px)/1.02 var(--serif); letter-spacing: -.01em; }
+.pull .who { display: flex; align-items: center; gap: 16px; font-weight: 700; }
+.pull .who span { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none; background: var(--paper); }
+.pull .who img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.copy { display: grid; gap: 22px; align-content: start; font-size: 21px; line-height: 1.5; padding: 12px 8px 0 12px; }
+.copy p:first-child { font: 400 40px/1.1 var(--serif); }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.fact { border-radius: var(--r-lg); padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 6px; }
+.fact:nth-child(1) { background: var(--tang); } .fact:nth-child(2) { background: var(--grass); } .fact:nth-child(3) { background: var(--sky); }
+.fact b { font: 400 clamp(96px, 11vw, 168px)/.85 var(--serif); font-variant-numeric: tabular-nums; }
+.fact span { font-weight: 700; font-size: 20px; }
+
+/* Featured: alternating big rows */
+.rows { display: grid; gap: 28px; }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; }
+.row:nth-child(even) .row-fig { order: 2; }
+.row-fig { position: relative; border-radius: var(--r-lg); padding: 36px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 420px; background: var(--c); }
+.row:nth-child(1) { --c: var(--tang); } .row:nth-child(2) { --c: var(--pink); } .row:nth-child(3) { --c: var(--grass); } .row:nth-child(4) { --c: var(--sky); }
+.row-fig .status { position: absolute; left: 32px; top: 30px; padding: 6px 16px; border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 15px; }
+.row-fig .big { font: 400 clamp(72px, 9vw, 150px)/.86 var(--serif); letter-spacing: -.02em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.row-fig .big.is-text { font-size: clamp(56px, 6.6vw, 104px); }
+.row-fig .big-cap { font-weight: 700; font-size: 19px; line-height: 1.3; max-width: 28ch; }
+.row-body { background: var(--paper-2); border-radius: var(--r-lg); padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; }
+.row-body h3 { font: 400 clamp(34px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.01em; }
+.meta { font-weight: 600; color: var(--ink-soft); font-size: 16px; margin-top: 6px; }
+.one { font-size: 19px; }
+.wins { display: grid; gap: 8px; }
+.wins li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.4; }
+.wins li::before { content: ''; position: absolute; left: 0; top: .5em; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.media { border-radius: 22px; overflow: hidden; background: #fff; aspect-ratio: 16 / 7; display: grid; place-items: center; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media .placeholder { padding: 16px 22px; text-align: center; font-weight: 600; color: var(--ink-soft); font-size: 15px; }
+.row-body .tags .tag { background: #fff; }
+.row-body .foot { margin-top: auto; }
+
+/* Skills blocks */
+.skill-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.skill-group { border-radius: var(--r-lg); padding: 30px 34px 34px; display: flex; flex-direction: column; gap: 18px; background: var(--c); }
+.skill-group h3 { font: 400 clamp(38px, 4vw, 60px)/.95 var(--serif); }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-group li { padding: 6px 16px; border-radius: 999px; background: var(--paper); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.skill-group:nth-child(1) { --c: var(--sky); grid-column: span 3; } .skill-group:nth-child(2) { --c: var(--grass); grid-column: span 3; }
+.skill-group:nth-child(5) { --c: var(--tang); grid-column: span 4; }
+.skill-group:nth-child(3) { --c: var(--pink); grid-column: span 3; } .skill-group:nth-child(4) { --c: var(--lemon); grid-column: span 3; } .skill-group:nth-child(6) { --c: var(--grass); grid-column: span 2; }
+
+/* More work: index table */
+.index { display: grid; gap: 12px; }
+.irow { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1.3fr) minmax(0, 1.5fr) auto; gap: 8px 32px; align-items: center; padding: 28px 36px; border-radius: var(--r); background: var(--paper-2); transition: background .25s, transform .35s var(--spring), padding .35s var(--spring); }
+.irow:nth-child(1):hover, .irow:nth-child(1):focus-within { background: var(--tang); } .irow:nth-child(2):hover, .irow:nth-child(2):focus-within { background: var(--sky); } .irow:nth-child(3):hover, .irow:nth-child(3):focus-within { background: var(--pink); }
+.irow:hover, .irow:focus-within { transform: scale(1.015); padding-top: 38px; padding-bottom: 38px; }
+.irow .no { font: 400 52px/1 var(--serif); }
+.irow h3 { font: 400 clamp(30px, 3vw, 44px)/1.02 var(--serif); }
+.irow h3 a { text-decoration: none; }
+.irow h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r); }
+.irow .where { font-weight: 600; color: var(--ink-soft); margin-top: 4px; font-size: 16px; }
+.irow:hover .where, .irow:focus-within .where { color: var(--ink); }
+.irow .line { font-size: 17px; line-height: 1.4; }
+.irow .tags { margin-top: 10px; }
+.irow .tag { background: #fff; font-size: 14px; }
+.irow .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; white-space: nowrap; }
+.irow .go svg { width: 16px; height: 16px; }
+
+/* Contact block */
+.contact { margin-top: 120px; background: var(--tang); border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 96px 0 100px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+.contact h2 { font: 400 clamp(96px, 16vw, 250px)/.82 var(--serif); letter-spacing: -.025em; }
+.contact .intro { font-size: 21px; max-width: 34ch; margin-top: 44px; }
+.big-email { display: block; margin-top: 22px; font: 400 clamp(30px, 4.1vw, 66px)/1 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+.big-email:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.contact .where { margin-top: 22px; font-weight: 600; font-size: 17px; }
+.form { display: grid; gap: 16px; background: var(--paper); border-radius: var(--r-lg); padding: 34px 34px 38px; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.form input, .form textarea { width: 100%; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; font-size: 17px; }
+.form textarea { min-height: 140px; resize: vertical; }
+.form input::placeholder, .form textarea::placeholder { color: #6B665D; }
+.site-footer { background: var(--ink); color: var(--paper); padding: 28px 0; font-size: 16px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.site-footer nav { display: flex; gap: 18px; } .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.mock-ribbon { position: fixed; left: 12px; bottom: 12px; z-index: 60; padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 14px; }
+.mock-ribbon button { margin-left: 8px; min-height: 32px; border: 0; border-radius: 999px; padding: 2px 12px; background: var(--paper); color: var(--ink); font-weight: 700; }
+
+/* Hero only (hero-scenes.html frames) */
+.hero-only { --hh: 0px; }
+.hero-only .site-header, .hero-only main > :not(.hero-track), .hero-only .site-footer, .hero-only .mock-ribbon { display: none !important; }
+.hero-only .hero-track { height: auto; }
+.hero-only .hero-sticky { position: relative; top: 0; height: 100svh; }
+
+/* Under 1100: chat is a bar, opens as a bottom sheet */
+@media (max-width: 1100px) {
+  :root { --gut: 24px; }
+  .hero-sticky { padding: 6px 0 12px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+  .speaker { position: relative; right: auto; bottom: auto; flex-direction: row; align-items: flex-end; justify-content: flex-end; gap: 0; margin-top: -46px; padding: 0 8px 0 16px; pointer-events: none; }
+  .mock-ribbon { display: none; }
+  .bubble { flex: 1; width: auto; max-width: 460px; margin: 0 -22px 4px 0; font-size: 20px; padding: 30px 34px 30px 20px; border-radius: 22px; }
+  .bubble::before { font-size: 84px; left: 10px; top: 18px; }
+  .bubble::after { font-size: 84px; bottom: 0; right: 36px; height: 26px; }
+  .avatar { width: 112px; height: 112px; border-width: 6px; }
+  .block-body { padding: 26px 30px 56px; }
+  .chat-dock .chat-launcher { display: flex; }
+  .chat-dock[data-state='closed'] .chat { display: none; }
+  .chat-dock:not([data-state='closed'])::before { content: ''; position: fixed; inset: 0; background: rgba(22, 22, 22, .42); z-index: 70; }
+  .chat-dock:not([data-state='closed']) .chat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; height: min(80svh, 680px); border-radius: var(--r-lg) var(--r-lg) 0 0; animation: sheet .4s var(--ease); }
+  .chat-dock:not([data-state='closed']) .chat-launcher { display: none; }
+  .chat .close-btn { display: inline-grid; }
+  .showcase .chat-dock::before { display: none; }
+}
+@keyframes sheet { from { transform: translateY(100%); } }
+@media (max-width: 900px) {
+  .nav { display: none; position: absolute; top: var(--hh); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px var(--gut) 20px; background: var(--paper); }
+  .nav.open { display: flex; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .spread, .row, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .row:nth-child(even) .row-fig { order: 0; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .skill-group:nth-child(n) { grid-column: span 6; }
+  .irow { grid-template-columns: 48px minmax(0, 1fr); padding: 22px 24px; }
+  .irow .detail, .irow .go { grid-column: 2; justify-self: start; }
+  .section { padding-top: 88px; }
+}
+@media (max-width: 640px) {
+  :root { --hh: 60px; --gut: 16px; }
+  body { font-size: 17px; }
+  .brand { font-size: 26px; }
+  .tabs { padding: 0 4px; gap: 4px; }
+  .tab { flex-direction: column; gap: 0; align-items: center; justify-content: center; height: 46px; padding: 0 2px; border-radius: 16px 16px 0 0; font-size: 12.5px; line-height: 1.1; }
+  .tab .n { font-size: 20px; }
+  .tab:hover { height: 50px; } .tab[aria-current='true'] { height: 54px; }
+  .block { --r-lg: 28px; border-radius: 28px; }
+  .block-bg { border-radius: 28px; }
+  .block-body { padding: 20px 20px 54px; justify-content: center; padding-top: 22px; }
+  .scene-copy { gap: 12px; --fig-base: min(26vw, 15svh); }
+  .fig { font-size: var(--fig-base); }
+  .fig--line { font-size: calc(var(--fig-base) * 1); max-width: 100%; }
+  .fig--about { font-size: calc(var(--fig-base) * 1.4); line-height: .8; }
+.fig--phrase { font-size: calc(var(--fig-base) * .64); max-width: 100%; }
+  .fig--mail { font-size: calc(100cqw / 6.2); }
+  .fig--about { font-size: calc(var(--fig-base) * 1.25); }
+  .cap { font-size: 24px; }
+  .lede { font-size: 16px; line-height: 1.42; }
+  .minis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .minis button { min-height: 58px; padding: 8px 12px; font-size: 14px; border-radius: 16px; }
+  .minis button small { font-size: 12.5px; }
+  .tag { font-size: 14px; padding: 4px 12px; }
+  .stat b { font-size: 28px; } .stat { padding: 6px 16px 8px; }
+  .btn { min-height: 46px; padding: 8px 18px; }
+  .avatar { width: 96px; height: 96px; }
+  .speaker { margin-top: -40px; padding: 0 6px 0 10px; }
+  .bubble { font-size: 17px; padding: 36px 30px 26px 16px; }
+  .bubble::before { font-size: 60px; top: 4px; left: 8px; } .bubble::after { font-size: 64px; bottom: 0; right: 36px; height: 20px; }
+  .chat-launcher { min-height: 60px; } .chat-launcher strong { font-size: 24px; }
+  .section { padding-top: 72px; } .section-head { margin-bottom: 28px; }
+  .pull { padding: 64px 24px 28px; } .pull::before { font-size: 150px; left: 18px; top: 14px; }
+  .copy { font-size: 18px; padding: 0; } .copy p:first-child { font-size: 30px; }
+  .fact { padding: 20px 24px 22px; } .fact b { font-size: 96px; }
+  .row-fig { padding: 24px; min-height: 300px; padding-top: 76px; } .row-body { padding: 24px; }
+  .row-fig .status { left: 20px; top: 20px; }
+  .skill-group { padding: 24px; }
+  .contact { margin-top: 72px; padding: 64px 0 64px; border-radius: 28px 28px 0 0; }
+  .contact h2 { font-size: min(34vw, 150px); }
+  .form { padding: 22px; } .form .two { grid-template-columns: 1fr; }
+  .irow:hover, .irow:focus-within { transform: none; padding-top: 22px; padding-bottom: 22px; }
+}
+@media (max-height: 760px) and (min-width: 1101px) {
+  .hero-sticky { padding-bottom: 84px; }
+  .avatar { width: 150px; height: 150px; } .speaker { bottom: -72px; }
+  .bubble { font-size: 21px; width: 310px; padding-top: 44px; padding-bottom: 28px; }
+  .block-body { padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+
+.sc-head { padding: 32px 0 8px; }
+.sc-head h1 { font: 400 clamp(48px, 7vw, 96px)/.9 var(--serif); }
+.sc-head p { max-width: 64ch; margin-top: 14px; font-size: 18px; }
+.sc-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.sc-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--paper-2); }
+.sc-nav a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.sc-label { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sc-label h2 { font: 400 40px/1 var(--serif); }
+.sc-label span { font-weight: 600; color: var(--ink-soft); font-size: 15px; }
+
+.phone-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: start; padding: 24px 0 64px; }
+.phone { width: 390px; height: 844px; border: 6px solid var(--ink); border-radius: 52px; overflow: hidden; background: var(--paper); }
+.phone iframe { width: 378px; height: 832px; border: 0; display: block; }
+.tips { display: grid; gap: 14px; max-width: 46ch; font-size: 18px; }
+.tips li { margin-left: 1.1em; list-style: disc; }
+@media (max-width: 860px) { .phone-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+@media (max-width: 440px) {
+  .sc-head, .tips { display: none; }
+  .phone-wrap { padding: 0; }
+  .phone { width: 100vw; height: 100svh; border: 0; border-radius: 0; }
+  .phone iframe { width: 100%; height: 100%; }
+}
+</style>
+<script>window.MOCK={}</script>
+<script>// Mockup copy of what will become data/bio.json + data/projects.json.
+// Every fact here comes from the current site (lib/site.ts, About.tsx, Hero.tsx).
+// Anything missing is marked [PLACEHOLDER ...]. avatarLine strings are new copy,
+// written in the first person, and only restate facts already on the site.
+window.SITE = {
+  bio: {
+    name: 'William Nasoni',
+    role: 'Senior Full Stack & Mobile Developer',
+    location: 'Manchester, UK',
+    email: 'william5nasoni@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/william-nasoni',
+    github: 'https://github.com/thamzy265',
+    cv: '/cv/William-Nasoni-CV.pdf',
+    photo: '../../public/profile.jpg',
+    avatar: '../../public/avatar/avatar.jpeg',
+    summary:
+      'I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.',
+    about: [
+      'Software development is like being an artist: you start with nothing and build something people actually use.',
+      "I'm self-taught, and what started as a joke has turned into 7 years of delivering production systems for organisations across the world: the World Bank, Corus International, and government agencies across Africa.",
+      "Some of my best work has come from the hardest situations: inheriting broken legacy systems, stepping into complex problems mid-flight, and delivering under pressure. That's where I'm most comfortable.",
+    ],
+    quote: "My code has gone where I haven't, and I'm proud of that.",
+    facts: [
+      { value: '7', label: 'years building', colour: 'sun' },
+      { value: '10+', label: 'production systems', colour: 'mint' },
+      { value: '6', label: 'countries', colour: 'lilac' },
+    ],
+    skills: [
+      { group: 'Frontend', items: ['Angular', 'React', 'Vue.js', 'JavaScript / TypeScript', 'Bootstrap / Tailwind'] },
+      { group: 'Backend', items: ['Node.js', 'PHP / Laravel', 'C# / ASP.NET MVC', 'RESTful API design', 'GraphQL'] },
+      { group: 'Mobile', items: ['Flutter / Dart', 'Java (Android)', 'Kotlin (Android)'] },
+      { group: 'Databases', items: ['MSSQL / SQL Server', 'PostgreSQL / MySQL', 'MongoDB'] },
+      { group: 'DevOps & tooling', items: ['Docker', 'CI/CD pipelines', 'AWS', 'Linux', 'Git / GitHub / GitLab', 'npm / Vite / Webpack'] },
+      { group: 'Ways of working', items: ['Agile / Scrum', 'UI/UX design', 'Hosting & deployment'] },
+    ],
+  },
+
+  scenes: [
+    {
+      id: 'intro', label: 'Intro', colour: '#FFD23F', ink: '#161616',
+      title: "Hi, I'm William.",
+      body: 'Senior Full Stack & Mobile Developer in Manchester. I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.',
+      avatarLine: "Hi! Scroll down and I'll show you around.",
+    },
+    {
+      id: 'about', label: 'About', colour: '#8BE3C0', ink: '#161616',
+      title: 'Self-taught, and 7 years in.',
+      body: "What started as a joke turned into production systems for the World Bank, Corus International and government agencies across Africa. I'm happiest inheriting the hard problems.",
+      avatarLine: "My code has gone where I haven't, and I'm proud of that.",
+    },
+    {
+      id: 'projects', label: 'Projects', colour: '#3355FF', ink: '#FFFFFF',
+      title: 'Things I’ve built.',
+      body: 'Call-centre platforms, national education systems and offline-first field apps. Pick one and I’ll tell you about it.',
+      avatarLine: 'Pick a project and I’ll tell you the story behind it.',
+    },
+    {
+      id: 'skills', label: 'Skills', colour: '#C9B6FF', ink: '#161616',
+      title: 'Full stack, plus mobile.',
+      body: 'Database to API to web to mobile to deployment. I adapt to whatever the project needs.',
+      avatarLine: 'Front end, back end, mobile, and the pipeline that ships them.',
+    },
+    {
+      id: 'contact', label: 'Contact', colour: '#FF6B4A', ink: '#161616',
+      title: 'Let’s talk.',
+      body: 'Have a project in mind, a role to discuss, or just want to say hi? Drop me a message. I read everything.',
+      avatarLine: 'Drop me a message. I read everything.',
+    },
+  ],
+
+  featured: [
+    {
+      id: 'marketsa',
+      title: 'MarketSA campaign platform',
+      oneLiner: 'Moved a 300+ agent call centre off per-PC desktop installs and into the browser.',
+      period: '2024 – Jul 2026',
+      status: 'Shipped',
+      media: { type: 'placeholder', label: '[PLACEHOLDER: screenshot of the MarketSA platform]' },
+      tech: ['Angular', 'Node.js', 'MSSQL', 'Docker'],
+      achievements: [
+        'New-campaign launch time cut from 3–5 days to hours',
+        'Developer involvement per campaign down by roughly 90%',
+        'Every agent on the same version, with nothing to install',
+      ],
+      avatarLine: 'I moved 300+ agents off desktop installs and into the browser.',
+    },
+    {
+      id: 'akasi',
+      title: 'Akasi CRM',
+      oneLiner: 'My own multi-campaign call-centre platform: any number of campaigns, run from configuration.',
+      period: '[PLACEHOLDER: period]',
+      status: 'Building now',
+      media: { type: 'image', src: '../../public/video/campaign-platform-poster.jpg', alt: 'Akasi CRM walkthrough, first frame' },
+      tech: ['Angular', 'Node.js', 'SQL Server', 'PostgreSQL'],
+      achievements: [
+        'Form builder maps each field to a real database column',
+        'QA scorecards configured per campaign by an admin, not in code',
+        'Sensitive fields masked, and every reveal is audited',
+      ],
+      avatarLine: 'This one’s mine: one platform that runs any campaign from config.',
+    },
+    {
+      id: 'tmis',
+      title: 'Teacher Management Information System',
+      oneLiner: 'A national platform for Sierra Leone’s Teaching Service Commission, World Bank-funded.',
+      period: '2023 – 2024',
+      status: 'Shipped',
+      media: { type: 'placeholder', label: '[PLACEHOLDER: screenshot of TMIS]' },
+      tech: ['Vue.js', 'Laravel', 'GraphQL', 'MySQL'],
+      achievements: [
+        '23,000+ teachers registered since January 2024',
+        '9,700+ licensing exams passed through it',
+        '3,700 teachers recruited onto payroll',
+      ],
+      avatarLine: 'Over 23,000 teachers are registered on a system I helped build.',
+    },
+    {
+      id: '3d',
+      title: '3D field-to-insight app',
+      oneLiner: 'Rebuilding CGA’s offline-first data-collection app in Flutter, for Corus International.',
+      period: 'Oct 2024 – present',
+      status: 'Building now',
+      media: { type: 'placeholder', label: '[PLACEHOLDER: screenshot of the 3D app]' },
+      tech: ['Flutter', 'Dart', 'GitHub Actions'],
+      achievements: [
+        'Merging separate Android and iOS codebases into one',
+        'GitHub Actions CI with automated tests',
+      ],
+      avatarLine: 'I’m merging two mobile codebases into one Flutter app.',
+    },
+  ],
+
+  more: [
+    {
+      id: 'perivoli',
+      title: 'Perivoli early-childhood data system',
+      where: 'Malawi, Namibia, Zambia', period: '2020 – 2025',
+      line: 'Offline-first tablet app that replaced paper forms, with 5,000+ historic records digitised.',
+      tech: ['Node.js', 'Vue.js', 'Android', 'AWS'],
+      href: 'https://cgatechnologies.org.uk/projects/perivoli-early-childhood-development-data-collection-and-management-reforms-malawi-namibia',
+      avatarLine: 'Head office could finally see training as it happened.',
+    },
+    {
+      id: 'wideya',
+      title: 'Wi De Ya: one tablet per school',
+      where: 'Sierra Leone', period: '2022 – 2023',
+      line: 'Daily teacher and pupil attendance from 300 primary schools, linked to payroll.',
+      tech: ['Android', 'SQL'],
+      href: 'https://cgatechnologies.org.uk/projects/wi-de-ya-one-tablet-school-sierra-leone',
+      avatarLine: 'It gave the Ministry its first national view of attendance.',
+    },
+    {
+      id: 'sctp',
+      title: 'Social Cash Transfer Programme MIS',
+      where: 'Malawi', period: '2020 – 2023',
+      line: 'Rebuilt the system behind a cash transfer programme reaching 300,000+ households.',
+      tech: ['Java', 'Spring Boot', 'MySQL'],
+      href: 'https://cgatechnologies.org.uk/projects/social-cash-transfer-programme-sctp-lot-2-rebuilding-sctp-management-information-system',
+      avatarLine: 'I built the modules for partners and enrolled households.',
+    },
+  ],
+};
+</script>
+<script>/* Direction D mockup behaviour. Plain JS, no build step. Avatar state machine, reply() and chat wiring are copied from mockups/_src/app.js. */
+(function () {
+  const S = window.SITE;
+  const MOCK = window.MOCK || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ── Icons (inline SVG, stroke = currentColor) ── */
+  const I = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+  const icon = {
+    mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
+    send: I('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    vol: I('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>'),
+    mute: I('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/>'),
+    x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
+    mail: I('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>'),
+    down: I('<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>'),
+    out: I('<path d="M8 16L16 8M9 8h7v7"/>'),
+    chat: I('<path d="M5 18l-1.5 3L8 19.5A9 9 0 1 0 5 18z"/>'),
+    arrow: I('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    gh: I('<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.6 4.6 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.5 12.5 0 0 0-6.5 0C6 1 4.9 1.3 4.9 1.3a4.6 4.6 0 0 0-.1 3.6A5 5 0 0 0 3.4 8.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V21"/>'),
+    li: I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/>'),
+    eye: I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  };
+
+  /* Colour per scene for this direction (data.js colours belong to direction A). All carry ink text. */
+  const TANG = '#FF8A3D', GRASS = '#5BD68A', SKY = '#7CC8FF', LEMON = '#FFE66D', PINK = '#FF9EC7';
+  const SCENE_COLOUR = { intro: LEMON, about: GRASS, projects: SKY, skills: PINK, contact: TANG };
+  S.scenes.forEach((s) => { s.colour = SCENE_COLOUR[s.id]; s.ink = '#161616'; });
+
+  const sceneById = (id) => S.scenes.find((s) => s.id === id);
+  const allProjects = () => [...S.featured, ...S.more];
+  const projectById = (id) => allProjects().find((p) => p.id === id);
+
+  /* ── Count-up: figures count up once ── */
+  const counted = new WeakSet();
+  const fmt = (n, suffix) => n.toLocaleString('en-GB') + (suffix || '');
+  function countUp(el) {
+    if (!el || counted.has(el) || MOCK.staticAvatar || reduce) return;
+    counted.add(el);
+    const to = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const t0 = performance.now();
+    const dur = 1100;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(to * e), k < 1 ? '' : suffix);
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(to, suffix);
+    };
+    requestAnimationFrame(tick);
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: 0.4 }) : null;
+
+  /* ── Avatar ── */
+  const CLIPS = { sleep: 'sleep', wake: 'wake', idle: 'idle', talk: null, present: null }; // talk/present not generated yet
+  const clipSrc = (name) => `../../public/avatar/${name}.mp4`;
+
+  /** Small state machine: sleep → wake → idle; present/talk return to idle; 60s quiet → sleep. */
+  function makeAvatar(el, { idleTimeout = 60000, onState } = {}) {
+    const vids = [$('.v0', el), $('.v1', el)];
+    let front = 0;
+    let state = 'sleep';
+    let quietTimer;
+    let pulseRaf;
+
+    function play(name, loop) {
+      if (reduce || !CLIPS[name]) {
+        // No clip for this state yet (or reduced motion): keep the still image visible.
+        vids.forEach((v) => v.classList.remove('show'));
+        return Promise.resolve();
+      }
+      const back = vids[1 - front];
+      return new Promise((resolve) => {
+        back.loop = loop;
+        back.src = clipSrc(CLIPS[name]);
+        back.currentTime = 0;
+        const go = () => {
+          back.play().catch(() => {});
+          back.classList.add('show');
+          vids[front].classList.remove('show');
+          front = 1 - front;
+          resolve();
+        };
+        back.addEventListener('canplay', go, { once: true });
+        back.addEventListener('error', () => resolve(), { once: true });
+        back.load();
+      });
+    }
+    function onEnded(fn) {
+      const v = vids[front];
+      if (!CLIPS[state] || reduce) return setTimeout(fn, 1600);
+      v.addEventListener('ended', fn, { once: true });
+    }
+    function set(next) {
+      state = next;
+      el.dataset.state = next;
+      const chip = $('.avatar-state-chip', el);
+      if (chip) chip.textContent = next;
+      onState && onState(next);
+    }
+    function armQuiet() {
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => { stopPulse(); set('sleep'); play('sleep', true); }, idleTimeout);
+    }
+    function wake() {
+      armQuiet();
+      if (state !== 'sleep') return Promise.resolve();
+      set('wake');
+      return play('wake', false).then(() => new Promise((r) => onEnded(() => { set('idle'); play('idle', true); r(); })));
+    }
+    function present() {
+      armQuiet();
+      return wake().then(() => {
+        set('present');
+        play('present', false);
+        onEnded(() => { if (state === 'present') { set('idle'); play('idle', true); } });
+      });
+    }
+    function startPulse() {
+      // Stand-in for the Web Audio AnalyserNode: a fake volume curve.
+      const t0 = performance.now();
+      const tick = (t) => {
+        const v = Math.abs(Math.sin((t - t0) / 90) * Math.sin((t - t0) / 230));
+        el.style.setProperty('--pulse', (2 + v * 8).toFixed(1) + 'px');
+        pulseRaf = requestAnimationFrame(tick);
+      };
+      if (!reduce) pulseRaf = requestAnimationFrame(tick);
+    }
+    function stopPulse() { cancelAnimationFrame(pulseRaf); el.style.setProperty('--pulse', '0px'); }
+    function talk() {
+      armQuiet();
+      return wake().then(() => { set('talk'); play('talk', true); startPulse(); });
+    }
+    function stopTalk() {
+      stopPulse();
+      if (state === 'talk') { set('idle'); play('idle', true); }
+      armQuiet();
+    }
+    function force(s) {
+      // For the states page: jump straight into a state and loop it.
+      clearTimeout(quietTimer);
+      set(s);
+      if (s === 'talk') startPulse(); else stopPulse();
+      play(s, s !== 'wake');
+      if (s === 'wake') onEnded(() => { const v = vids[front]; v.currentTime = 0; v.play().catch(() => {}); });
+    }
+    if (!MOCK.staticAvatar) play('sleep', true);
+    return { wake, present, talk, stopTalk, force, get state() { return state; } };
+  }
+
+
+  function avatarHTML(state = 'sleep') {
+    return `
+      <div class="avatar" data-state="${state}">
+        <img class="still" src="${S.bio.avatar}" alt="Cartoon portrait of William in glasses and headphones">
+        <video class="v0" muted playsinline preload="none" poster="${S.bio.avatar}" aria-hidden="true"></video>
+        <video class="v1" muted playsinline preload="none" poster="${S.bio.avatar}" aria-hidden="true"></video>
+      </div>`;
+  }
+
+  /* ── Chat: "Ask for the numbers" ── */
+  const CHIPS = [
+    { q: 'Tell me about you', k: 'about' },
+    { q: 'What have you built?', k: 'projects' },
+    { q: 'How do I reach you?', k: 'contact' },
+  ];
+
+  function chatHTML(state = 'open') {
+    const b = S.bio;
+    return `
+    <div class="chat-dock" data-state="${state}">
+      <button class="chat-launcher" type="button" aria-expanded="${state !== 'closed'}" aria-controls="chat-panel">
+        <span class="chat-face"><img src="${b.avatar}" alt=""></span>
+        <span><strong>Ask for the numbers</strong><span>About my work, skills or contact</span></span>
+        <span class="icon-btn go" aria-hidden="true">${icon.chat}</span>
+      </button>
+      <section class="chat" id="chat-panel" aria-label="Chat with William: ask for the numbers">
+        <header class="chat-head">
+          <span class="chat-face"><img src="${b.avatar}" alt=""></span>
+          <div class="chat-title"><strong>Ask for the numbers</strong><span>Answers from my CV and projects</span></div>
+          <button class="voice-toggle" type="button" aria-pressed="true">${icon.vol}<span>Voice on</span></button>
+          <button class="icon-btn close-btn" type="button" aria-label="Close chat">${icon.x}</button>
+        </header>
+        <div class="chat-log" role="log" aria-live="polite">
+          <div class="msg bot">Hi, I'm William. Well, a talking version of me. Ask about my work, my skills, or how to get in touch.</div>
+        </div>
+        <div class="speaking" role="status" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Speaking</span><button class="stop" type="button">Stop</button></div>
+        <div class="listening" role="status" hidden>${icon.mic}<span>Listening… <em class="partial"></em></span></div>
+        <div class="chips">${CHIPS.map((c) => `<button class="chip" type="button" data-k="${c.k}">${esc(c.q)}</button>`).join('')}</div>
+        <form class="chat-form">
+          <div class="chat-input-wrap">
+            <label class="sr-only" for="chat-input">Your message</label>
+            <input class="chat-input" id="chat-input" name="q" maxlength="500" autocomplete="off" placeholder="Type a question">
+            <span class="count" aria-hidden="true"></span>
+          </div>
+          <button class="mic" type="button" aria-pressed="false" aria-label="Hold to talk">${icon.mic}</button>
+          <button class="icon-btn send" type="submit" aria-label="Send">${icon.send}</button>
+        </form>
+      </section>
+    </div>`;
+  }
+
+  /* Small figure card shown with some answers. Every figure is already in data.js. */
+  function figureFor(r) {
+    const t = r.tools[0];
+    if (!t) return null;
+    const key = t.join(':');
+    return {
+      'show_project:marketsa': { n: '300+', to: 300, suffix: '+', l: 'agent call centre, moved into the browser' },
+      'show_project:tmis': { n: '23,000+', to: 23000, suffix: '+', l: 'teachers registered on TMIS' },
+      'show_scene:about': { n: '7', to: 7, suffix: '', l: 'years building' },
+    }[key] || null;
+  }
+
+  // Canned replies built only from SITE data. The real ones come from the model.
+  function reply(text) {
+    const t = text.toLowerCase();
+    const b = S.bio;
+    const has = (...w) => w.some((x) => t.includes(x));
+    if (has('reach', 'contact', 'email', 'hire', 'touch', 'linkedin'))
+      return { a: `Email me at ${b.email}, or find me on LinkedIn. I read everything.`, tools: [['show_scene', 'contact']] };
+    if (has('marketsa', 'call cent', 'call-cent'))
+      return { a: 'At MarketSA I moved a 300+ agent call centre off desktop installs and into the browser. Campaign launches went from 3–5 days to hours.', tools: [['show_project', 'marketsa']] };
+    if (has('akasi', 'crm', 'product'))
+      return { a: 'Akasi CRM is my own product: one platform that runs any number of call-centre campaigns from configuration. I’m building it now.', tools: [['show_project', 'akasi']] };
+    if (has('tmis', 'teacher', 'sierra'))
+      return { a: 'TMIS is Sierra Leone’s national teacher platform. 23,000+ teachers are registered on it, and 3,700 were recruited onto payroll through it.', tools: [['show_project', 'tmis']] };
+    if (has('flutter', '3d', 'mobile app'))
+      return { a: 'I’m leading the Flutter rebuild of CGA’s 3D app, merging the Android and iOS codebases into one.', tools: [['show_project', '3d']] };
+    if (has('built', 'project', 'work', 'portfolio'))
+      return { a: 'Lately: a browser-based campaign platform for a 300+ agent call centre, my own product Akasi CRM, and a national teacher system in Sierra Leone. Want the story behind one?', tools: [['show_scene', 'projects']] };
+    if (has('skill', 'stack', 'tech', 'language', 'framework'))
+      return { a: 'Full stack plus mobile: Angular, React and Vue on the front, Node.js, Laravel and ASP.NET behind them, Flutter for mobile, and Docker, CI/CD and AWS to ship it.', tools: [['show_scene', 'skills']] };
+    if (has('about', 'you', 'who', 'yourself', 'background'))
+      return { a: 'I’m a self-taught Senior Full Stack & Mobile Developer in Manchester. What started as a joke became 7 years of production systems for the World Bank, Corus International and governments across Africa.', tools: [['show_scene', 'about']] };
+    return { a: `I don’t know that one, and I’d rather not guess. Email me at ${b.email} and I’ll answer properly.`, tools: [] };
+  }
+
+  function wireChat(dock, api) {
+    const log = $('.chat-log', dock);
+    const input = $('.chat-input', dock);
+    const count = $('.count', dock);
+    const mic = $('.mic', dock);
+    const speaking = $('.speaking', dock);
+    const listening = $('.listening', dock);
+    const voice = $('.voice-toggle', dock);
+    let typingTimer;
+    let voiceOn = true;
+    const setState = (s) => { dock.dataset.state = s; $('.chat-launcher', dock).setAttribute('aria-expanded', s !== 'closed'); };
+
+    $('.chat-launcher', dock).addEventListener('click', () => { setState('open'); api.avatar && api.avatar.wake(); setTimeout(() => input.focus(), 50); });
+    $('.close-btn', dock).addEventListener('click', () => { setState('closed'); $('.chat-launcher', dock).focus(); });
+    voice.addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      voice.setAttribute('aria-pressed', voiceOn);
+      voice.innerHTML = `${voiceOn ? icon.vol : icon.mute}<span>Voice ${voiceOn ? 'on' : 'off'}</span>`;
+    });
+    input.addEventListener('input', () => { const n = input.value.length; count.textContent = n > 400 ? `${n}/500` : ''; });
+
+    function add(cls, html) {
+      const d = document.createElement('div');
+      d.className = cls;
+      d.innerHTML = html;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function stopSpeaking() {
+      clearInterval(typingTimer);
+      speaking.hidden = true;
+      if (dock.dataset.state === 'speaking') setState('open');
+      api.avatar && api.avatar.stopTalk();
+    }
+    $('.stop', speaking).addEventListener('click', stopSpeaking);
+
+    let finishPrev = null;
+    function ask(q) {
+      if (!q.trim()) return;
+      if (finishPrev) finishPrev(); // a new question completes the previous answer instantly
+      setState('open');
+      add('msg me', esc(q.slice(0, 500)));
+      const typing = add('msg bot typing', '<i></i><i></i><i></i>');
+      typing.setAttribute('aria-label', 'Typing');
+      const r = reply(q);
+      setTimeout(() => {
+        typing.remove();
+        r.tools.forEach(([fn, id]) => {
+          const label = fn === 'show_scene' ? sceneById(id).label : projectById(id).title;
+          add('tool-note', `${icon.eye}<span>Showing ${esc(label)}</span>`);
+          if (fn === 'show_scene') api.showScene && api.showScene(id, { from: 'ai' });
+          else api.showProject && api.showProject(id, { from: 'ai' });
+        });
+        const m = add('msg bot pop', '');
+        const fc = figureFor(r);
+        if (fc) { const card = add('figcard', `<b data-count="${fc.to}" data-suffix="${fc.suffix || ''}">${esc(fc.n)}</b><span>${esc(fc.l)}</span>`); countUp($('b', card)); }
+        const words = r.a.split(' ');
+        let i = 0;
+        if (voiceOn) { setState('speaking'); speaking.hidden = false; api.avatar && api.avatar.talk(); }
+        finishPrev = () => { clearInterval(typingTimer); m.textContent = r.a; finishPrev = null; };
+        typingTimer = setInterval(() => {
+          m.textContent = words.slice(0, ++i).join(' ');
+          log.scrollTop = log.scrollHeight;
+          if (i >= words.length) { clearInterval(typingTimer); finishPrev = null; setTimeout(stopSpeaking, voiceOn ? 900 : 0); }
+        }, voiceOn ? 140 : 45);
+      }, 650);
+    }
+    $$('.chip', dock).forEach((c) => c.addEventListener('click', () => ask(c.textContent)));
+    $('.chat-form', dock).addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); input.value = ''; count.textContent = ''; });
+
+    // Hold to talk (pointer) — Space/Enter toggles for keyboard users. Transcript is simulated.
+    const fake = 'How do I reach you?';
+    let listenTimer;
+    let listening_ = false;
+    function startListen() {
+      if (listening_) return;
+      listening_ = true;
+      api.avatar && api.avatar.wake();
+      setState('listening');
+      mic.setAttribute('aria-pressed', 'true');
+      mic.setAttribute('aria-label', 'Release to send');
+      listening.hidden = false;
+      const p = $('.partial', listening);
+      p.textContent = '';
+      let i = 0;
+      listenTimer = setInterval(() => { p.textContent = fake.slice(0, (i += 2)); }, 70);
+    }
+    function endListen() {
+      if (!listening_) return;
+      listening_ = false;
+      clearInterval(listenTimer);
+      mic.setAttribute('aria-pressed', 'false');
+      mic.setAttribute('aria-label', 'Hold to talk');
+      listening.hidden = true;
+      ask(fake);
+    }
+    mic.addEventListener('pointerdown', (e) => { e.preventDefault(); startListen(); });
+    mic.addEventListener('pointerup', endListen);
+    mic.addEventListener('pointerleave', endListen);
+    mic.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); listening_ ? endListen() : startListen(); } });
+
+    return { ask, setState, startListen };
+  }
+
+
+  /* ── Scene content: one big figure or line per scene ── */
+  const num = (n, suffix = '', cls = 'fig') => `<span class="${cls}" data-count="${n}" data-suffix="${suffix}">${fmt(n, suffix)}</span>`;
+
+  function sceneCopy(scene, activeProject) {
+    const b = S.bio;
+    const f = b.facts;
+    switch (scene.id) {
+      case 'intro':
+        return `<h1 class="fig fig--line" id="scene-title">${esc(scene.title)}</h1>
+          <p class="lede">${esc(scene.body)}</p>
+          <div class="actions"><a class="btn btn--ink" href="#work">See my work</a><a class="btn" href="#contact">Say hi</a><a class="btn" href="${b.cv}" download>${icon.down}Download CV</a></div>`;
+      case 'about':
+        return `<h2 id="scene-title" class="scene-h"><span class="fig fig--about" data-count="7" data-suffix="">7</span><span class="sr-only"> years building</span></h2>
+          <p class="cap cap--fig" aria-hidden="true">years building. Self-taught.</p>
+          <p class="lede">${esc(scene.body)}</p>
+          <div class="pillrow">${f.slice(1).map((x) => `<span class="stat"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></span>`).join('')}</div>`;
+      case 'projects':
+        return `<h2 id="scene-title" class="scene-h"><span class="fig" data-count="23000" data-suffix="+">23,000+</span><span class="cap cap--fig" style="display:block">teachers registered on TMIS</span></h2>
+          <p class="lede">${esc(scene.body)}</p>
+          <ul class="minis">${S.featured.map((p) => `<li><button type="button" data-project="${p.id}" aria-pressed="${p.id === activeProject}">${esc(p.title.length > 30 ? shortTitle(p) : p.title)}<small>${esc(p.status)}</small></button></li>`).join('')}</ul>`;
+      case 'skills': {
+        const top = ['Angular', 'React', 'Vue.js', 'Node.js', 'PHP / Laravel', 'C# / ASP.NET MVC', 'Flutter / Dart', 'Kotlin (Android)', 'PostgreSQL / MySQL', 'Docker', 'AWS', 'CI/CD pipelines'];
+        return `<h2 id="scene-title" class="fig fig--phrase">Full stack + mobile</h2>
+          <p class="lede">${esc(scene.body)}</p>
+          <div class="tags">${top.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>`;
+      }
+      default:
+        return `<h2 id="scene-title" class="cap">${esc(scene.title)}</h2>
+          <a class="fig fig--mail" href="mailto:${b.email}">${esc(b.email).replace("@", "<wbr>@")}</a>
+          <p class="lede">${esc(scene.body)}</p>
+          <div class="actions"><a class="btn btn--ink" href="${b.linkedin}" target="_blank" rel="noopener">${icon.li}LinkedIn</a><a class="btn" href="${b.github}" target="_blank" rel="noopener">${icon.gh}GitHub</a></div>`;
+    }
+  }
+  const SHORT = { marketsa: 'MarketSA platform', akasi: 'Akasi CRM', tmis: 'TMIS', '3d': '3D field app' };
+  const shortTitle = (p) => SHORT[p.id] || p.title;
+
+  /* Hero figure for each featured project, taken from its achievements. */
+  const ROW_FIG = {
+    marketsa: { big: '3–5 days → hours', text: true, cap: 'New-campaign launch time' },
+    akasi: { big: 'Any number', text: true, cap: 'of campaigns, run from configuration' },
+    tmis: { big: '23,000+', count: [23000, '+'], cap: 'teachers registered since January 2024' },
+    '3d': { big: '2 → 1', text: true, cap: 'Merging separate Android and iOS codebases into one' },
+  };
+
+  /* ── Page ── */
+  function pageHTML() {
+    const b = S.bio;
+    const first = S.scenes[0];
+    return `
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top"><span class="brand-mark"><img src="${b.avatar}" alt=""></span>${esc(b.name)}</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a class="say-hi" href="#contact">Say hi</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero-track" id="top" aria-label="Introduction">
+        <div class="hero-sticky">
+          <div class="wrap hero-grid">
+            <div class="stage">
+              <div class="tabs" role="group" aria-label="Chapters">
+                ${S.scenes.map((s, i) => `<button class="tab" type="button" data-scene="${s.id}" aria-current="${i === 0}" style="--tc:${s.colour}"><span class="n" aria-hidden="true">0${i + 1}</span><span>${esc(s.label)}</span></button>`).join('')}
+              </div>
+              <div class="block" style="--scene:${first.colour}">
+                <div class="block-bg" aria-hidden="true"><div class="curtain"></div></div>
+                <div class="block-body"><div class="scene-copy" aria-live="polite">${sceneCopy(first)}</div></div>
+              </div>
+              <div class="speaker">
+                <p class="bubble" role="status">${esc(first.avatarLine)}</p>
+                ${avatarHTML('sleep')}
+              </div>
+            </div>
+            ${chatHTML(MOCK.chatState || (innerWidth > 1100 ? 'open' : 'closed'))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="section-head"><h2 id="about-h">About me</h2></div>
+          <div class="spread">
+            <figure class="pull">
+              <blockquote>${esc(b.quote)}</blockquote>
+              <figcaption class="who"><span><img src="${b.photo}" alt="Photo of William Nasoni"></span>${esc(b.name)}</figcaption>
+            </figure>
+            <div class="copy">${b.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+            <div class="facts">${b.facts.map((f) => `<p class="fact"><b data-count="${parseInt(f.value, 10)}" data-suffix="${f.value.includes('+') ? '+' : ''}">${esc(f.value)}</b><span>${esc(f.label)}</span></p>`).join('')}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section featured" id="work" aria-labelledby="work-h">
+        <div class="wrap">
+          <div class="section-head"><h2 id="work-h">Featured work</h2><p>Four things I’m proud of. Two are live, two I’m building right now.</p></div>
+          <div class="rows">
+            ${S.featured.map((p) => { const g = ROW_FIG[p.id]; return `
+            <article class="row" id="project-${p.id}" aria-labelledby="p-${p.id}">
+              <div class="row-fig">
+                <span class="status">${esc(p.status)}</span>
+                <p class="big${g.text ? ' is-text' : ''}"${g.count ? ` data-count="${g.count[0]}" data-suffix="${g.count[1]}"` : ''}>${esc(g.big)}</p>
+                <p class="big-cap">${esc(g.cap)}</p>
+              </div>
+              <div class="row-body">
+                <div><h3 id="p-${p.id}">${esc(p.title)}</h3><p class="meta">${esc(p.period)}</p></div>
+                <div class="media">${p.media.type === 'image' ? `<img src="${p.media.src}" alt="${esc(p.media.alt)}">` : `<div class="placeholder">${esc(p.media.label)}</div>`}</div>
+                <p class="one">${esc(p.oneLiner)}</p>
+                <ul class="wins">${p.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+                <div class="tags" aria-label="Tech stack">${p.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+                <div class="foot"><button class="btn btn--ink" type="button" data-show-project="${p.id}" aria-label="Ask me about it: ${esc(p.title)}">${icon.chat}Ask me about it</button></div>
+              </div>
+            </article>`; }).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="section skills" id="skills" aria-labelledby="skills-h">
+        <div class="wrap">
+          <div class="section-head"><h2 id="skills-h">What I work with</h2><p>Database to API to web to mobile to deployment.</p></div>
+          <div class="skill-grid">
+            ${b.skills.map((g) => `<div class="skill-group"><h3>${esc(g.group)}</h3><ul>${g.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="more" aria-labelledby="more-h">
+        <div class="wrap">
+          <div class="section-head"><h2 id="more-h">More work</h2><p>Client systems delivered through CGA Technologies. The code belongs to the clients, so each links to its public project page.</p></div>
+          <ul class="index">
+            ${S.more.map((p, i) => `<li class="irow">
+              <span class="no" aria-hidden="true">0${i + 1}</span>
+              <div><h3><a href="${p.href}" target="_blank" rel="noopener" aria-label="${esc(p.title)}, project page (opens in a new tab)">${esc(p.title)}</a></h3><p class="where">${esc(p.where)}, ${esc(p.period)}</p></div>
+              <div class="detail"><p class="line">${esc(p.line)}</p><div class="tags">${p.tech.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+              <span class="go" aria-hidden="true">Project page${icon.out}</span></li>`).join('')}
+          </ul>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-h">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 id="contact-h">Say hi.</h2>
+            <p class="intro">Have a project in mind, a role to discuss, or just want to say hi? Drop a message. I read everything.</p>
+            <a class="big-email" href="mailto:${b.email}">${esc(b.email)}</a>
+            <div class="links">
+              <a class="btn btn--ink" href="${b.linkedin}" target="_blank" rel="noopener">${icon.li}LinkedIn</a>
+              <a class="btn" href="${b.github}" target="_blank" rel="noopener">${icon.gh}GitHub</a>
+              <a class="btn" href="${b.cv}" download>${icon.down}Download CV</a>
+            </div>
+            <p class="where">Based in ${esc(b.location)}, working with clients worldwide.</p>
+          </div>
+          <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Sent (mockup)'">
+            <div class="two">
+              <div><label for="f-name">Name</label><input id="f-name" autocomplete="name" required></div>
+              <div><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+            </div>
+            <div><label for="f-msg">Message</label><textarea id="f-msg" required placeholder="Tell me about your project, timeline, or what's on your mind"></textarea></div>
+            <div><button class="btn btn--ink" type="submit">${icon.send}Send message</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 ${esc(b.name)}</span>
+        <nav aria-label="Footer"><a href="${b.github}">GitHub</a><a href="${b.linkedin}">LinkedIn</a></nav>
+      </div>
+    </footer>
+    ${MOCK.hideRibbon ? '' : `<div class="mock-ribbon">Mockup: chat replies are scripted <button type="button" onclick="this.parentNode.remove()">Hide</button></div>`}`;
+  }
+
+  /* ── Page behaviour ── */
+  function initPage(root) {
+    root.innerHTML = pageHTML();
+    if (MOCK.heroOnly) document.documentElement.classList.add('hero-only');
+
+    const block = $('.block');
+    const curtain = $('.curtain');
+    const copy = $('.scene-copy');
+    const bubble = $('.bubble');
+    const track = $('.hero-track');
+    const sticky = $('.hero-sticky');
+    const avatar = makeAvatar($('.avatar'), { idleTimeout: MOCK.idleTimeout || 60000 });
+    let current = 'intro';
+    let activeProject = null;
+    let suppressScroll = 0;
+    let paintTimer;
+
+    function say(line) {
+      bubble.hidden = false;
+      bubble.textContent = line;
+      bubble.classList.remove('pop');
+      void bubble.offsetWidth;
+      bubble.classList.add('pop');
+    }
+
+    /* The next colour block rises from below like a curtain. */
+    function paint(scene) {
+      clearTimeout(paintTimer);
+      curtain.classList.remove('go');
+      curtain.style.setProperty('--next', scene.colour);
+      void curtain.offsetWidth;
+      if (reduce) { block.style.setProperty('--scene', scene.colour); return; }
+      curtain.classList.add('go');
+      paintTimer = setTimeout(() => {
+        block.style.setProperty('--scene', scene.colour);
+        curtain.classList.remove('go');
+      }, 740);
+    }
+
+    const seen = new Set(['intro']);
+    function figures(id) {
+      if (seen.has(id) || MOCK.staticAvatar || reduce) return;
+      seen.add(id); // figures count up once per scene
+      $$('[data-count]', copy).forEach((el) => { el.textContent = fmt(0, ''); countUp(el); });
+    }
+
+    function render(scene) {
+      copy.classList.add('out');
+      setTimeout(() => {
+        copy.innerHTML = sceneCopy(scene, activeProject);
+        copy.classList.remove('out');
+        wireScene();
+        figures(scene.id);
+      }, reduce ? 0 : 200);
+    }
+
+    function showScene(id, { from = 'scroll', silent = false } = {}) {
+      const scene = sceneById(id);
+      if (!scene) return;
+      if (from !== 'scroll') scrollToScene(id);
+      if (id === current && from === 'scroll') return;
+      const changed = id !== current;
+      current = id;
+      $$('.tab').forEach((p) => p.setAttribute('aria-current', p.dataset.scene === id));
+      if (changed) { paint(scene); render(scene); }
+      if (!silent) { avatar.present(); say(scene.avatarLine); }
+    }
+
+    function showProject(id, { from = 'click' } = {}) {
+      const p = projectById(id);
+      if (!p) return;
+      activeProject = S.featured.some((f) => f.id === id) ? id : null;
+      if (current !== 'projects') showScene('projects', { from, silent: true });
+      else $$('.minis button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.project === id));
+      avatar.present();
+      say(p.avatarLine);
+    }
+
+    function scrollToScene(id) {
+      if (MOCK.heroOnly) return;
+      const i = S.scenes.findIndex((s) => s.id === id);
+      const span = track.offsetHeight - sticky.offsetHeight;
+      const start = track.offsetTop - (parseFloat(getComputedStyle(sticky).top) || 0);
+      suppressScroll = performance.now() + 900;
+      scrollTo({ top: Math.max(0, start + (span * (i + 0.5)) / S.scenes.length), behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    function wireScene() {
+      $$('.minis button', copy).forEach((b) => b.addEventListener('click', () => { avatar.wake(); showProject(b.dataset.project); }));
+    }
+    wireScene();
+
+    $$('.tab').forEach((p) => p.addEventListener('click', () => { avatar.wake(); showScene(p.dataset.scene, { from: 'click' }); }));
+    $$('[data-show-project]').forEach((b) => b.addEventListener('click', () => { avatar.wake(); showProject(b.dataset.showProject, { from: 'click' }); }));
+
+    // Native scroll drives the scenes while the hero is pinned.
+    let woke = false;
+    addEventListener('scroll', () => {
+      if (!woke && scrollY > 10) { woke = true; avatar.wake(); }
+      if (performance.now() < suppressScroll || MOCK.heroOnly) return;
+      const span = track.offsetHeight - sticky.offsetHeight;
+      const start = track.offsetTop - (parseFloat(getComputedStyle(sticky).top) || 0);
+      const p = (scrollY - start) / span;
+      if (p < -0.05 || p > 1.05) return;
+      const i = Math.min(S.scenes.length - 1, Math.max(0, Math.floor(p * S.scenes.length)));
+      showScene(S.scenes[i].id, { from: 'scroll' });
+    }, { passive: true });
+
+    // Keyboard: arrow keys move between the chapter tabs.
+    $('.tabs').addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      const tabs = $$('.tab');
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      n.focus(); n.click();
+    });
+
+    // Menu (mobile).
+    const menuBtn = $('.menu-btn');
+    const nav = $('#site-nav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    });
+    $$('a', nav).forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }));
+
+    // Figures below the hero count up once, when they scroll into view.
+    if (io && !MOCK.heroOnly) $$('main [data-count]').forEach((el) => { if (!el.closest('.hero-track')) io.observe(el); });
+
+    const chat = wireChat($('.chat-dock'), { avatar, showScene, showProject });
+
+    window.showScene = (id) => showScene(id, { from: 'api' });
+    window.showProject = (id) => showProject(id, { from: 'api' });
+
+    if (MOCK.forceScene) {
+      const s = sceneById(MOCK.forceScene);
+      current = s.id;
+      block.style.setProperty('--scene', s.colour);
+      copy.innerHTML = sceneCopy(s);
+      wireScene();
+      $$('.tab').forEach((p) => p.setAttribute('aria-current', p.dataset.scene === s.id));
+      say(s.avatarLine);
+      avatar.force(s.id === 'intro' ? 'idle' : 'present');
+    }
+    return { avatar, chat, showScene, showProject };
+  }
+
+  window.Mock = { initPage, avatarHTML, makeAvatar, chatHTML, wireChat, reply, icon, esc, sceneById, projectById };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="sc-head"><h1>The page on a phone</h1><p>The same page as home-desktop.html, rendered 390px wide. Scroll inside the phone.</p><nav class="sc-nav" aria-label="Mockups"><a href="home-desktop.html">Full page</a><a href="home-mobile.html" aria-current=page>Phone</a><a href="hero-scenes.html">Hero scenes</a></nav></header>
+  <div class="phone-wrap">
+    <div class="phone"><iframe title="Home page at 390px wide" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Portfolio redesign mockup, Direction D: Programme report&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#FFFDF8&quot;&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;
+&lt;title&gt;William Nasoni&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap&quot;&gt;
+&lt;style&gt;/* Direction D: Programme report. Thick colour blocks, big serif figures, no hairlines. */
+:root {
+  --paper: #FFFDF8; --paper-2: #F4EEDF; --ink: #161616; --ink-soft: #4A453D;
+  --tang: #FF8A3D; --grass: #5BD68A; --sky: #7CC8FF; --lemon: #FFE66D; --pink: #FF9EC7;
+  --serif: &#x27;Instrument Serif&#x27;, &#x27;Times New Roman&#x27;, serif;
+  --sans: &#x27;Hanken Grotesk&#x27;, system-ui, sans-serif;
+  --r: 28px; --r-lg: 40px;
+  --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.34, 1.45, .5, 1);
+  --hh: 68px; --gut: 32px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 12px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 var(--sans); overflow-x: hidden; }
+h1, h2, h3, p, ul, blockquote, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--gut); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); border-radius: 8px; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-weight: 700; }
+.skip:focus { top: 10px; }
+
+/* Buttons: chunky filled pills, no outlines */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 22px;
+  border: 0; border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .25s var(--spring), background .2s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-3px); }
+.btn--ink { background: var(--ink); color: var(--paper); }
+.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 40; height: var(--hh); background: var(--paper); }
+.site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 400 30px/1 var(--serif); text-decoration: none; }
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--lemon); flex: none; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a { padding: 10px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { background: var(--lemon); }
+.nav a.say-hi { background: var(--tang); font-weight: 700; }
+.nav a.say-hi:hover { background: var(--ink); color: var(--paper); }
+.menu-btn { display: none; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700; }
+
+/* Hero */
+.hero-track { position: relative; height: calc(100svh - var(--hh) + 4 * 70svh); }
+.hero-sticky { position: sticky; top: var(--hh); height: calc(100svh - var(--hh)); padding: 6px 0 96px; }
+.hero-grid { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; }
+.stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+.tabs { display: flex; gap: 6px; align-items: flex-end; padding: 0 6px; flex: none; }
+.tab {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px;
+  height: 50px; padding: 0 12px; border: 0; border-radius: 20px 20px 0 0;
+  background: var(--tc); color: var(--ink); font-weight: 700; font-size: 16px;
+  transition: height .35s var(--spring), filter .2s; filter: saturate(.85);
+}
+.tab .n { font: 400 26px/1 var(--serif); }
+.tab:hover { height: 56px; }
+.tab[aria-current=&#x27;true&#x27;] { height: 62px; filter: none; align-items: center; }
+.tab[aria-current=&#x27;true&#x27;]::after { content: &#x27;&#x27;; position: absolute; }
+
+.block { position: relative; flex: 1; min-height: 0; border-radius: var(--r-lg); overflow: visible; color: var(--ink); }
+.block-bg { position: absolute; inset: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--scene); }
+.curtain { position: absolute; inset: 0; background: var(--next, var(--scene)); transform: translateY(101%); }
+.curtain.go { animation: rise .72s var(--ease) both; }
+@keyframes rise { from { transform: translateY(101%); border-top-left-radius: 50% 12%; border-top-right-radius: 50% 12%; } to { transform: translateY(0); border-radius: 0; } }
+.block-body { container-type: inline-size; position: relative; height: 100%; padding: 30px 44px 92px; display: flex; flex-direction: column; justify-content: center; }
+.scene-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 100%; transition: opacity .2s, transform .3s var(--ease); }
+.scene-copy.out { opacity: 0; transform: translateY(14px); }
+
+.fig { font: 400 var(--fig, clamp(96px, min(15.5vw, 27svh), 290px))/.84 var(--serif); letter-spacing: -.02em; margin: 0; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.fig--line { font-size: calc(var(--fig-base) * .78); line-height: 1.02; max-width: 11ch; font-style: italic; }
+.fig--about { font-size: calc(var(--fig-base) * 1.4); line-height: .8; }
+.fig--phrase { font-size: calc(var(--fig-base) * .62); line-height: .9; max-width: 9ch; }
+.fig--mail { font-size: calc(100cqw / 9.9); line-height: 1; letter-spacing: -.01em; text-decoration: none; display: block; }
+.fig--mail:hover { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; }
+.scene-copy { --fig-base: clamp(96px, min(15.5vw, 27svh), 290px); }
+.cap { font: 400 clamp(26px, min(3vw, 5svh), 44px)/1.05 var(--serif); }
+.cap--fig { margin-top: 34px; }
+.lede { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.5; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pillrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { display: inline-flex; align-items: baseline; gap: 10px; padding: 8px 20px 10px; border-radius: 999px; background: var(--paper); }
+.stat b { font: 400 34px/1 var(--serif); }
+.stat span { font-weight: 600; font-size: 16px; }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 640px; }
+.minis button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 64px; padding: 10px 18px; border: 0; border-radius: 20px; background: var(--paper); text-align: left; font-weight: 700; font-size: 16px; line-height: 1.2; transition: transform .25s var(--spring), background .2s; }
+.minis button small { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.minis button:hover { transform: translateY(-3px); }
+.minis button[aria-pressed=&#x27;true&#x27;] { background: var(--ink); color: var(--paper); }
+.minis button[aria-pressed=&#x27;true&#x27;] small { color: #E5DFD0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 5px 14px; border-radius: 999px; background: var(--paper); font-weight: 600; font-size: 15px; line-height: 1.3; }
+
+/* Avatar and pull-quote */
+.speaker { position: absolute; right: 30px; bottom: -86px; z-index: 6; display: flex; flex-direction: row; align-items: center; gap: 0; pointer-events: none; }
+.speaker &gt; * { pointer-events: auto; }
+.bubble {
+  position: relative; width: 350px; margin-right: -26px; padding: 52px 40px 36px 26px; border-radius: var(--r);
+  background: var(--ink); color: var(--paper); font: italic 400 24px/1.16 var(--serif); letter-spacing: -.005em;
+}
+.bubble::before, .bubble::after { content: &#x27;\201C&#x27;; position: absolute; font: 400 100px/1 var(--serif); font-style: normal; color: var(--tang); transition: transform .3s var(--spring); }
+.bubble::before { left: 16px; top: 18px; transform-origin: 30% 70%; }
+.bubble::after { content: &#x27;\201D&#x27;; right: 50px; bottom: 6px; line-height: .5; height: 30px; transform-origin: 70% 30%; }
+.bubble:hover::before { animation: wobble .7s ease; }
+.bubble:hover::after { animation: wobble .7s .08s ease; }
+@keyframes wobble { 25% { transform: rotate(-12deg) scale(1.08); } 55% { transform: rotate(9deg) scale(1.05); } 80% { transform: rotate(-4deg); } }
+.bubble.pop { animation: pop .5s var(--spring); }
+@keyframes pop { from { transform: translateY(10px) scale(.94); opacity: 0; } }
+.avatar {
+  --pulse: 0px; position: relative; width: 184px; height: 184px; border-radius: 50%; overflow: hidden; flex: none;
+  background: var(--lemon); border: 8px solid var(--paper);
+  box-shadow: 0 0 0 var(--pulse) var(--ink); transition: box-shadow .08s linear, transform .5s var(--spring);
+}
+.avatar img, .avatar video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.avatar video { opacity: 0; transition: opacity .45s var(--ease); }
+.avatar video.show { opacity: 1; }
+.avatar .still { animation: breathe 4.5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes breathe { 50% { transform: scale(1.02) translateY(-.4%); } }
+.avatar[data-state=&#x27;present&#x27;] { transform: rotate(-4deg); }
+.avatar[data-state=&#x27;talk&#x27;] { box-shadow: 0 0 0 calc(var(--pulse) + 3px) var(--ink); }
+
+/* Chat: &quot;Ask for the numbers&quot; */
+.chat-dock { min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.chat { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: var(--r-lg); background: var(--paper-2); overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 18px 18px 16px; background: var(--ink); color: var(--paper); }
+.chat-head .chat-face { display: none; }
+.chat-face { width: 46px; height: 46px; flex: none; border-radius: 50%; overflow: hidden; background: var(--lemon); position: relative; }
+.chat-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.chat-title { flex: 1; min-width: 0; }
+.chat-title strong { display: block; font: 400 30px/1 var(--serif); white-space: nowrap; }
+.chat-title span { display: block; font-size: 13px; line-height: 1.3; color: #E5DFD0; margin-top: 3px; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform .25s var(--spring); }
+.icon-btn:hover { transform: scale(1.08); }
+.icon-btn svg { width: 18px; height: 18px; }
+.voice-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.voice-toggle[aria-pressed=&#x27;true&#x27;] { background: var(--grass); }
+.voice-toggle svg { width: 16px; height: 16px; }
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 90%; padding: 10px 16px; border-radius: 22px; font-size: 16px; line-height: 1.45; }
+.msg.me { align-self: flex-end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.msg.bot { align-self: flex-start; background: #fff; border-bottom-left-radius: 6px; }
+.msg.bot.pop { animation: pop .45s var(--spring); }
+.tool-note { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-radius: 999px; background: var(--lemon); }
+.tool-note svg { width: 15px; height: 15px; }
+.figcard { align-self: flex-start; display: flex; align-items: baseline; gap: 14px; padding: 12px 22px 14px; border-radius: 22px; background: var(--tang); animation: pop .5s var(--spring); max-width: 100%; }
+.figcard b { font: 400 54px/.9 var(--serif); font-variant-numeric: tabular-nums; }
+.figcard span { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.typing { display: inline-flex; gap: 4px; align-items: center; padding: 14px 16px; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: bounce 1s infinite var(--ease); }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 40% { transform: translateY(-6px); } }
+.speaking { display: flex; align-items: center; gap: 10px; margin: 0 18px; padding: 8px 14px; border-radius: 999px; background: var(--grass); font-weight: 700; font-size: 14px; }
+.speaking[hidden], .listening[hidden] { display: none; }
+.bars { display: inline-flex; gap: 3px; align-items: center; height: 18px; }
+.bars i { width: 4px; height: 100%; background: var(--ink); border-radius: 2px; animation: eq .9s ease-in-out infinite; }
+.bars i:nth-child(2) { animation-delay: .1s; } .bars i:nth-child(3) { animation-delay: .25s; } .bars i:nth-child(4) { animation-delay: .4s; } .bars i:nth-child(5) { animation-delay: .55s; }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.speaking .stop { margin-left: auto; min-height: 32px; border: 0; background: var(--paper); border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: 13px; }
+.listening { display: flex; align-items: center; gap: 10px; margin: 0 18px; padding: 10px 16px; border-radius: 20px; background: var(--pink); font-weight: 700; font-size: 15px; }
+.listening em { font-style: normal; font-weight: 500; }
+.listening &gt; svg { width: 20px; height: 20px; flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 0; }
+.chip { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--lemon); font-weight: 700; font-size: 15px; transition: transform .25s var(--spring); }
+.chip:nth-child(2) { background: var(--sky); } .chip:nth-child(3) { background: var(--pink); }
+.chip:hover { transform: translateY(-3px); }
+.chat-form { display: flex; gap: 8px; align-items: center; padding: 12px 18px 18px; }
+.chat-input-wrap { flex: 1; min-width: 0; position: relative; }
+.chat-input { width: 100%; min-height: 48px; padding: 11px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 16px; }
+.chat-input::placeholder { color: #6B665D; }
+.count { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--ink-soft); pointer-events: none; }
+.mic { display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: var(--tang); touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .2s var(--spring); }
+.mic svg { width: 20px; height: 20px; }
+.mic[aria-pressed=&#x27;true&#x27;] { background: var(--pink); transform: scale(1.12); animation: micpulse 1s ease-in-out infinite; }
+@keyframes micpulse { 50% { box-shadow: 0 0 0 8px var(--paper-2), 0 0 0 12px var(--ink); } }
+.send { width: 48px; height: 48px; background: var(--ink); color: var(--paper); }
+.chat-launcher { display: none; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 10px 8px 10px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); text-align: left; }
+.chat-launcher .chat-face { width: 46px; height: 46px; }
+.chat-launcher strong { font: 400 26px/1 var(--serif); display: block; }
+.chat-launcher span span { display: block; font-size: 13px; line-height: 1.3; color: #E5DFD0; }
+.chat-launcher .go { margin-left: auto; }
+.chat .close-btn { display: none; }
+.chat-dock[data-state=&#x27;closed&#x27;] .chat { display: none; }
+.chat-dock[data-state=&#x27;closed&#x27;] .chat-launcher { display: flex; }
+
+/* Sections */
+.section { padding: 120px 0 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 40px; }
+.section-head h2 { font: 400 clamp(56px, 8vw, 120px)/.9 var(--serif); letter-spacing: -.02em; }
+.section-head p { max-width: 40ch; font-size: 18px; color: var(--ink-soft); }
+
+/* About spread */
+.spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; }
+.pull { position: relative; background: var(--lemon); border-radius: var(--r-lg); padding: 72px 44px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.pull::before { content: &#x27;\201C&#x27;; position: absolute; left: 30px; top: 18px; font: 400 200px/1 var(--serif); }
+.pull blockquote { font: italic 400 clamp(40px, 4.4vw, 68px)/1.02 var(--serif); letter-spacing: -.01em; }
+.pull .who { display: flex; align-items: center; gap: 16px; font-weight: 700; }
+.pull .who span { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none; background: var(--paper); }
+.pull .who img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.copy { display: grid; gap: 22px; align-content: start; font-size: 21px; line-height: 1.5; padding: 12px 8px 0 12px; }
+.copy p:first-child { font: 400 40px/1.1 var(--serif); }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.fact { border-radius: var(--r-lg); padding: 28px 36px 30px; display: flex; flex-direction: column; gap: 6px; }
+.fact:nth-child(1) { background: var(--tang); } .fact:nth-child(2) { background: var(--grass); } .fact:nth-child(3) { background: var(--sky); }
+.fact b { font: 400 clamp(96px, 11vw, 168px)/.85 var(--serif); font-variant-numeric: tabular-nums; }
+.fact span { font-weight: 700; font-size: 20px; }
+
+/* Featured: alternating big rows */
+.rows { display: grid; gap: 28px; }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; }
+.row:nth-child(even) .row-fig { order: 2; }
+.row-fig { position: relative; border-radius: var(--r-lg); padding: 36px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 420px; background: var(--c); }
+.row:nth-child(1) { --c: var(--tang); } .row:nth-child(2) { --c: var(--pink); } .row:nth-child(3) { --c: var(--grass); } .row:nth-child(4) { --c: var(--sky); }
+.row-fig .status { position: absolute; left: 32px; top: 30px; padding: 6px 16px; border-radius: 999px; background: var(--paper); font-weight: 700; font-size: 15px; }
+.row-fig .big { font: 400 clamp(72px, 9vw, 150px)/.86 var(--serif); letter-spacing: -.02em; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.row-fig .big.is-text { font-size: clamp(56px, 6.6vw, 104px); }
+.row-fig .big-cap { font-weight: 700; font-size: 19px; line-height: 1.3; max-width: 28ch; }
+.row-body { background: var(--paper-2); border-radius: var(--r-lg); padding: 36px 40px; display: flex; flex-direction: column; gap: 18px; }
+.row-body h3 { font: 400 clamp(34px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.01em; }
+.meta { font-weight: 600; color: var(--ink-soft); font-size: 16px; margin-top: 6px; }
+.one { font-size: 19px; }
+.wins { display: grid; gap: 8px; }
+.wins li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.4; }
+.wins li::before { content: &#x27;&#x27;; position: absolute; left: 0; top: .5em; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.media { border-radius: 22px; overflow: hidden; background: #fff; aspect-ratio: 16 / 7; display: grid; place-items: center; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media .placeholder { padding: 16px 22px; text-align: center; font-weight: 600; color: var(--ink-soft); font-size: 15px; }
+.row-body .tags .tag { background: #fff; }
+.row-body .foot { margin-top: auto; }
+
+/* Skills blocks */
+.skill-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.skill-group { border-radius: var(--r-lg); padding: 30px 34px 34px; display: flex; flex-direction: column; gap: 18px; background: var(--c); }
+.skill-group h3 { font: 400 clamp(38px, 4vw, 60px)/.95 var(--serif); }
+.skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-group li { padding: 6px 16px; border-radius: 999px; background: var(--paper); font-weight: 600; font-size: 16px; line-height: 1.3; }
+.skill-group:nth-child(1) { --c: var(--sky); grid-column: span 3; } .skill-group:nth-child(2) { --c: var(--grass); grid-column: span 3; }
+.skill-group:nth-child(5) { --c: var(--tang); grid-column: span 4; }
+.skill-group:nth-child(3) { --c: var(--pink); grid-column: span 3; } .skill-group:nth-child(4) { --c: var(--lemon); grid-column: span 3; } .skill-group:nth-child(6) { --c: var(--grass); grid-column: span 2; }
+
+/* More work: index table */
+.index { display: grid; gap: 12px; }
+.irow { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1.3fr) minmax(0, 1.5fr) auto; gap: 8px 32px; align-items: center; padding: 28px 36px; border-radius: var(--r); background: var(--paper-2); transition: background .25s, transform .35s var(--spring), padding .35s var(--spring); }
+.irow:nth-child(1):hover, .irow:nth-child(1):focus-within { background: var(--tang); } .irow:nth-child(2):hover, .irow:nth-child(2):focus-within { background: var(--sky); } .irow:nth-child(3):hover, .irow:nth-child(3):focus-within { background: var(--pink); }
+.irow:hover, .irow:focus-within { transform: scale(1.015); padding-top: 38px; padding-bottom: 38px; }
+.irow .no { font: 400 52px/1 var(--serif); }
+.irow h3 { font: 400 clamp(30px, 3vw, 44px)/1.02 var(--serif); }
+.irow h3 a { text-decoration: none; }
+.irow h3 a::after { content: &#x27;&#x27;; position: absolute; inset: 0; border-radius: var(--r); }
+.irow .where { font-weight: 600; color: var(--ink-soft); margin-top: 4px; font-size: 16px; }
+.irow:hover .where, .irow:focus-within .where { color: var(--ink); }
+.irow .line { font-size: 17px; line-height: 1.4; }
+.irow .tags { margin-top: 10px; }
+.irow .tag { background: #fff; font-size: 14px; }
+.irow .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; white-space: nowrap; }
+.irow .go svg { width: 16px; height: 16px; }
+
+/* Contact block */
+.contact { margin-top: 120px; background: var(--tang); border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 96px 0 100px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+.contact h2 { font: 400 clamp(96px, 16vw, 250px)/.82 var(--serif); letter-spacing: -.025em; }
+.contact .intro { font-size: 21px; max-width: 34ch; margin-top: 44px; }
+.big-email { display: block; margin-top: 22px; font: 400 clamp(30px, 4.1vw, 66px)/1 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+.big-email:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.contact .where { margin-top: 22px; font-weight: 600; font-size: 17px; }
+.form { display: grid; gap: 16px; background: var(--paper); border-radius: var(--r-lg); padding: 34px 34px 38px; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.form input, .form textarea { width: 100%; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; font-size: 17px; }
+.form textarea { min-height: 140px; resize: vertical; }
+.form input::placeholder, .form textarea::placeholder { color: #6B665D; }
+.site-footer { background: var(--ink); color: var(--paper); padding: 28px 0; font-size: 16px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.site-footer nav { display: flex; gap: 18px; } .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.mock-ribbon { position: fixed; left: 12px; bottom: 12px; z-index: 60; padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 14px; }
+.mock-ribbon button { margin-left: 8px; min-height: 32px; border: 0; border-radius: 999px; padding: 2px 12px; background: var(--paper); color: var(--ink); font-weight: 700; }
+
+/* Hero only (hero-scenes.html frames) */
+.hero-only { --hh: 0px; }
+.hero-only .site-header, .hero-only main &gt; :not(.hero-track), .hero-only .site-footer, .hero-only .mock-ribbon { display: none !important; }
+.hero-only .hero-track { height: auto; }
+.hero-only .hero-sticky { position: relative; top: 0; height: 100svh; }
+
+/* Under 1100: chat is a bar, opens as a bottom sheet */
+@media (max-width: 1100px) {
+  :root { --gut: 24px; }
+  .hero-sticky { padding: 6px 0 12px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+  .speaker { position: relative; right: auto; bottom: auto; flex-direction: row; align-items: flex-end; justify-content: flex-end; gap: 0; margin-top: -46px; padding: 0 8px 0 16px; pointer-events: none; }
+  .mock-ribbon { display: none; }
+  .bubble { flex: 1; width: auto; max-width: 460px; margin: 0 -22px 4px 0; font-size: 20px; padding: 30px 34px 30px 20px; border-radius: 22px; }
+  .bubble::before { font-size: 84px; left: 10px; top: 18px; }
+  .bubble::after { font-size: 84px; bottom: 0; right: 36px; height: 26px; }
+  .avatar { width: 112px; height: 112px; border-width: 6px; }
+  .block-body { padding: 26px 30px 56px; }
+  .chat-dock .chat-launcher { display: flex; }
+  .chat-dock[data-state=&#x27;closed&#x27;] .chat { display: none; }
+  .chat-dock:not([data-state=&#x27;closed&#x27;])::before { content: &#x27;&#x27;; position: fixed; inset: 0; background: rgba(22, 22, 22, .42); z-index: 70; }
+  .chat-dock:not([data-state=&#x27;closed&#x27;]) .chat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; height: min(80svh, 680px); border-radius: var(--r-lg) var(--r-lg) 0 0; animation: sheet .4s var(--ease); }
+  .chat-dock:not([data-state=&#x27;closed&#x27;]) .chat-launcher { display: none; }
+  .chat .close-btn { display: inline-grid; }
+  .showcase .chat-dock::before { display: none; }
+}
+@keyframes sheet { from { transform: translateY(100%); } }
+@media (max-width: 900px) {
+  .nav { display: none; position: absolute; top: var(--hh); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 8px var(--gut) 20px; background: var(--paper); }
+  .nav.open { display: flex; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .spread, .row, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .row:nth-child(even) .row-fig { order: 0; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .skill-group:nth-child(n) { grid-column: span 6; }
+  .irow { grid-template-columns: 48px minmax(0, 1fr); padding: 22px 24px; }
+  .irow .detail, .irow .go { grid-column: 2; justify-self: start; }
+  .section { padding-top: 88px; }
+}
+@media (max-width: 640px) {
+  :root { --hh: 60px; --gut: 16px; }
+  body { font-size: 17px; }
+  .brand { font-size: 26px; }
+  .tabs { padding: 0 4px; gap: 4px; }
+  .tab { flex-direction: column; gap: 0; align-items: center; justify-content: center; height: 46px; padding: 0 2px; border-radius: 16px 16px 0 0; font-size: 12.5px; line-height: 1.1; }
+  .tab .n { font-size: 20px; }
+  .tab:hover { height: 50px; } .tab[aria-current=&#x27;true&#x27;] { height: 54px; }
+  .block { --r-lg: 28px; border-radius: 28px; }
+  .block-bg { border-radius: 28px; }
+  .block-body { padding: 20px 20px 54px; justify-content: center; padding-top: 22px; }
+  .scene-copy { gap: 12px; --fig-base: min(26vw, 15svh); }
+  .fig { font-size: var(--fig-base); }
+  .fig--line { font-size: calc(var(--fig-base) * 1); max-width: 100%; }
+  .fig--about { font-size: calc(var(--fig-base) * 1.4); line-height: .8; }
+.fig--phrase { font-size: calc(var(--fig-base) * .64); max-width: 100%; }
+  .fig--mail { font-size: calc(100cqw / 6.2); }
+  .fig--about { font-size: calc(var(--fig-base) * 1.25); }
+  .cap { font-size: 24px; }
+  .lede { font-size: 16px; line-height: 1.42; }
+  .minis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .minis button { min-height: 58px; padding: 8px 12px; font-size: 14px; border-radius: 16px; }
+  .minis button small { font-size: 12.5px; }
+  .tag { font-size: 14px; padding: 4px 12px; }
+  .stat b { font-size: 28px; } .stat { padding: 6px 16px 8px; }
+  .btn { min-height: 46px; padding: 8px 18px; }
+  .avatar { width: 96px; height: 96px; }
+  .speaker { margin-top: -40px; padding: 0 6px 0 10px; }
+  .bubble { font-size: 17px; padding: 36px 30px 26px 16px; }
+  .bubble::before { font-size: 60px; top: 4px; left: 8px; } .bubble::after { font-size: 64px; bottom: 0; right: 36px; height: 20px; }
+  .chat-launcher { min-height: 60px; } .chat-launcher strong { font-size: 24px; }
+  .section { padding-top: 72px; } .section-head { margin-bottom: 28px; }
+  .pull { padding: 64px 24px 28px; } .pull::before { font-size: 150px; left: 18px; top: 14px; }
+  .copy { font-size: 18px; padding: 0; } .copy p:first-child { font-size: 30px; }
+  .fact { padding: 20px 24px 22px; } .fact b { font-size: 96px; }
+  .row-fig { padding: 24px; min-height: 300px; padding-top: 76px; } .row-body { padding: 24px; }
+  .row-fig .status { left: 20px; top: 20px; }
+  .skill-group { padding: 24px; }
+  .contact { margin-top: 72px; padding: 64px 0 64px; border-radius: 28px 28px 0 0; }
+  .contact h2 { font-size: min(34vw, 150px); }
+  .form { padding: 22px; } .form .two { grid-template-columns: 1fr; }
+  .irow:hover, .irow:focus-within { transform: none; padding-top: 22px; padding-bottom: 22px; }
+}
+@media (max-height: 760px) and (min-width: 1101px) {
+  .hero-sticky { padding-bottom: 84px; }
+  .avatar { width: 150px; height: 150px; } .speaker { bottom: -72px; }
+  .bubble { font-size: 21px; width: 310px; padding-top: 44px; padding-bottom: 28px; }
+  .block-body { padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+&lt;/style&gt;
+&lt;script&gt;window.MOCK={&quot;hideRibbon&quot;: true}&lt;/script&gt;
+&lt;script&gt;// Mockup copy of what will become data/bio.json + data/projects.json.
+// Every fact here comes from the current site (lib/site.ts, About.tsx, Hero.tsx).
+// Anything missing is marked [PLACEHOLDER ...]. avatarLine strings are new copy,
+// written in the first person, and only restate facts already on the site.
+window.SITE = {
+  bio: {
+    name: &#x27;William Nasoni&#x27;,
+    role: &#x27;Senior Full Stack &amp; Mobile Developer&#x27;,
+    location: &#x27;Manchester, UK&#x27;,
+    email: &#x27;william5nasoni@gmail.com&#x27;,
+    linkedin: &#x27;https://www.linkedin.com/in/william-nasoni&#x27;,
+    github: &#x27;https://github.com/thamzy265&#x27;,
+    cv: &#x27;/cv/William-Nasoni-CV.pdf&#x27;,
+    photo: &#x27;../../public/profile.jpg&#x27;,
+    avatar: &#x27;../../public/avatar/avatar.jpeg&#x27;,
+    summary:
+      &#x27;I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.&#x27;,
+    about: [
+      &#x27;Software development is like being an artist: you start with nothing and build something people actually use.&#x27;,
+      &quot;I&#x27;m self-taught, and what started as a joke has turned into 7 years of delivering production systems for organisations across the world: the World Bank, Corus International, and government agencies across Africa.&quot;,
+      &quot;Some of my best work has come from the hardest situations: inheriting broken legacy systems, stepping into complex problems mid-flight, and delivering under pressure. That&#x27;s where I&#x27;m most comfortable.&quot;,
+    ],
+    quote: &quot;My code has gone where I haven&#x27;t, and I&#x27;m proud of that.&quot;,
+    facts: [
+      { value: &#x27;7&#x27;, label: &#x27;years building&#x27;, colour: &#x27;sun&#x27; },
+      { value: &#x27;10+&#x27;, label: &#x27;production systems&#x27;, colour: &#x27;mint&#x27; },
+      { value: &#x27;6&#x27;, label: &#x27;countries&#x27;, colour: &#x27;lilac&#x27; },
+    ],
+    skills: [
+      { group: &#x27;Frontend&#x27;, items: [&#x27;Angular&#x27;, &#x27;React&#x27;, &#x27;Vue.js&#x27;, &#x27;JavaScript / TypeScript&#x27;, &#x27;Bootstrap / Tailwind&#x27;] },
+      { group: &#x27;Backend&#x27;, items: [&#x27;Node.js&#x27;, &#x27;PHP / Laravel&#x27;, &#x27;C# / ASP.NET MVC&#x27;, &#x27;RESTful API design&#x27;, &#x27;GraphQL&#x27;] },
+      { group: &#x27;Mobile&#x27;, items: [&#x27;Flutter / Dart&#x27;, &#x27;Java (Android)&#x27;, &#x27;Kotlin (Android)&#x27;] },
+      { group: &#x27;Databases&#x27;, items: [&#x27;MSSQL / SQL Server&#x27;, &#x27;PostgreSQL / MySQL&#x27;, &#x27;MongoDB&#x27;] },
+      { group: &#x27;DevOps &amp; tooling&#x27;, items: [&#x27;Docker&#x27;, &#x27;CI/CD pipelines&#x27;, &#x27;AWS&#x27;, &#x27;Linux&#x27;, &#x27;Git / GitHub / GitLab&#x27;, &#x27;npm / Vite / Webpack&#x27;] },
+      { group: &#x27;Ways of working&#x27;, items: [&#x27;Agile / Scrum&#x27;, &#x27;UI/UX design&#x27;, &#x27;Hosting &amp; deployment&#x27;] },
+    ],
+  },
+
+  scenes: [
+    {
+      id: &#x27;intro&#x27;, label: &#x27;Intro&#x27;, colour: &#x27;#FFD23F&#x27;, ink: &#x27;#161616&#x27;,
+      title: &quot;Hi, I&#x27;m William.&quot;,
+      body: &#x27;Senior Full Stack &amp; Mobile Developer in Manchester. I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.&#x27;,
+      avatarLine: &quot;Hi! Scroll down and I&#x27;ll show you around.&quot;,
+    },
+    {
+      id: &#x27;about&#x27;, label: &#x27;About&#x27;, colour: &#x27;#8BE3C0&#x27;, ink: &#x27;#161616&#x27;,
+      title: &#x27;Self-taught, and 7 years in.&#x27;,
+      body: &quot;What started as a joke turned into production systems for the World Bank, Corus International and government agencies across Africa. I&#x27;m happiest inheriting the hard problems.&quot;,
+      avatarLine: &quot;My code has gone where I haven&#x27;t, and I&#x27;m proud of that.&quot;,
+    },
+    {
+      id: &#x27;projects&#x27;, label: &#x27;Projects&#x27;, colour: &#x27;#3355FF&#x27;, ink: &#x27;#FFFFFF&#x27;,
+      title: &#x27;Things I’ve built.&#x27;,
+      body: &#x27;Call-centre platforms, national education systems and offline-first field apps. Pick one and I’ll tell you about it.&#x27;,
+      avatarLine: &#x27;Pick a project and I’ll tell you the story behind it.&#x27;,
+    },
+    {
+      id: &#x27;skills&#x27;, label: &#x27;Skills&#x27;, colour: &#x27;#C9B6FF&#x27;, ink: &#x27;#161616&#x27;,
+      title: &#x27;Full stack, plus mobile.&#x27;,
+      body: &#x27;Database to API to web to mobile to deployment. I adapt to whatever the project needs.&#x27;,
+      avatarLine: &#x27;Front end, back end, mobile, and the pipeline that ships them.&#x27;,
+    },
+    {
+      id: &#x27;contact&#x27;, label: &#x27;Contact&#x27;, colour: &#x27;#FF6B4A&#x27;, ink: &#x27;#161616&#x27;,
+      title: &#x27;Let’s talk.&#x27;,
+      body: &#x27;Have a project in mind, a role to discuss, or just want to say hi? Drop me a message. I read everything.&#x27;,
+      avatarLine: &#x27;Drop me a message. I read everything.&#x27;,
+    },
+  ],
+
+  featured: [
+    {
+      id: &#x27;marketsa&#x27;,
+      title: &#x27;MarketSA campaign platform&#x27;,
+      oneLiner: &#x27;Moved a 300+ agent call centre off per-PC desktop installs and into the browser.&#x27;,
+      period: &#x27;2024 – Jul 2026&#x27;,
+      status: &#x27;Shipped&#x27;,
+      media: { type: &#x27;placeholder&#x27;, label: &#x27;[PLACEHOLDER: screenshot of the MarketSA platform]&#x27; },
+      tech: [&#x27;Angular&#x27;, &#x27;Node.js&#x27;, &#x27;MSSQL&#x27;, &#x27;Docker&#x27;],
+      achievements: [
+        &#x27;New-campaign launch time cut from 3–5 days to hours&#x27;,
+        &#x27;Developer involvement per campaign down by roughly 90%&#x27;,
+        &#x27;Every agent on the same version, with nothing to install&#x27;,
+      ],
+      avatarLine: &#x27;I moved 300+ agents off desktop installs and into the browser.&#x27;,
+    },
+    {
+      id: &#x27;akasi&#x27;,
+      title: &#x27;Akasi CRM&#x27;,
+      oneLiner: &#x27;My own multi-campaign call-centre platform: any number of campaigns, run from configuration.&#x27;,
+      period: &#x27;[PLACEHOLDER: period]&#x27;,
+      status: &#x27;Building now&#x27;,
+      media: { type: &#x27;image&#x27;, src: &#x27;../../public/video/campaign-platform-poster.jpg&#x27;, alt: &#x27;Akasi CRM walkthrough, first frame&#x27; },
+      tech: [&#x27;Angular&#x27;, &#x27;Node.js&#x27;, &#x27;SQL Server&#x27;, &#x27;PostgreSQL&#x27;],
+      achievements: [
+        &#x27;Form builder maps each field to a real database column&#x27;,
+        &#x27;QA scorecards configured per campaign by an admin, not in code&#x27;,
+        &#x27;Sensitive fields masked, and every reveal is audited&#x27;,
+      ],
+      avatarLine: &#x27;This one’s mine: one platform that runs any campaign from config.&#x27;,
+    },
+    {
+      id: &#x27;tmis&#x27;,
+      title: &#x27;Teacher Management Information System&#x27;,
+      oneLiner: &#x27;A national platform for Sierra Leone’s Teaching Service Commission, World Bank-funded.&#x27;,
+      period: &#x27;2023 – 2024&#x27;,
+      status: &#x27;Shipped&#x27;,
+      media: { type: &#x27;placeholder&#x27;, label: &#x27;[PLACEHOLDER: screenshot of TMIS]&#x27; },
+      tech: [&#x27;Vue.js&#x27;, &#x27;Laravel&#x27;, &#x27;GraphQL&#x27;, &#x27;MySQL&#x27;],
+      achievements: [
+        &#x27;23,000+ teachers registered since January 2024&#x27;,
+        &#x27;9,700+ licensing exams passed through it&#x27;,
+        &#x27;3,700 teachers recruited onto payroll&#x27;,
+      ],
+      avatarLine: &#x27;Over 23,000 teachers are registered on a system I helped build.&#x27;,
+    },
+    {
+      id: &#x27;3d&#x27;,
+      title: &#x27;3D field-to-insight app&#x27;,
+      oneLiner: &#x27;Rebuilding CGA’s offline-first data-collection app in Flutter, for Corus International.&#x27;,
+      period: &#x27;Oct 2024 – present&#x27;,
+      status: &#x27;Building now&#x27;,
+      media: { type: &#x27;placeholder&#x27;, label: &#x27;[PLACEHOLDER: screenshot of the 3D app]&#x27; },
+      tech: [&#x27;Flutter&#x27;, &#x27;Dart&#x27;, &#x27;GitHub Actions&#x27;],
+      achievements: [
+        &#x27;Merging separate Android and iOS codebases into one&#x27;,
+        &#x27;GitHub Actions CI with automated tests&#x27;,
+      ],
+      avatarLine: &#x27;I’m merging two mobile codebases into one Flutter app.&#x27;,
+    },
+  ],
+
+  more: [
+    {
+      id: &#x27;perivoli&#x27;,
+      title: &#x27;Perivoli early-childhood data system&#x27;,
+      where: &#x27;Malawi, Namibia, Zambia&#x27;, period: &#x27;2020 – 2025&#x27;,
+      line: &#x27;Offline-first tablet app that replaced paper forms, with 5,000+ historic records digitised.&#x27;,
+      tech: [&#x27;Node.js&#x27;, &#x27;Vue.js&#x27;, &#x27;Android&#x27;, &#x27;AWS&#x27;],
+      href: &#x27;https://cgatechnologies.org.uk/projects/perivoli-early-childhood-development-data-collection-and-management-reforms-malawi-namibia&#x27;,
+      avatarLine: &#x27;Head office could finally see training as it happened.&#x27;,
+    },
+    {
+      id: &#x27;wideya&#x27;,
+      title: &#x27;Wi De Ya: one tablet per school&#x27;,
+      where: &#x27;Sierra Leone&#x27;, period: &#x27;2022 – 2023&#x27;,
+      line: &#x27;Daily teacher and pupil attendance from 300 primary schools, linked to payroll.&#x27;,
+      tech: [&#x27;Android&#x27;, &#x27;SQL&#x27;],
+      href: &#x27;https://cgatechnologies.org.uk/projects/wi-de-ya-one-tablet-school-sierra-leone&#x27;,
+      avatarLine: &#x27;It gave the Ministry its first national view of attendance.&#x27;,
+    },
+    {
+      id: &#x27;sctp&#x27;,
+      title: &#x27;Social Cash Transfer Programme MIS&#x27;,
+      where: &#x27;Malawi&#x27;, period: &#x27;2020 – 2023&#x27;,
+      line: &#x27;Rebuilt the system behind a cash transfer programme reaching 300,000+ households.&#x27;,
+      tech: [&#x27;Java&#x27;, &#x27;Spring Boot&#x27;, &#x27;MySQL&#x27;],
+      href: &#x27;https://cgatechnologies.org.uk/projects/social-cash-transfer-programme-sctp-lot-2-rebuilding-sctp-management-information-system&#x27;,
+      avatarLine: &#x27;I built the modules for partners and enrolled households.&#x27;,
+    },
+  ],
+};
+&lt;/script&gt;
+&lt;script&gt;/* Direction D mockup behaviour. Plain JS, no build step. Avatar state machine, reply() and chat wiring are copied from mockups/_src/app.js. */
+(function () {
+  const S = window.SITE;
+  const MOCK = window.MOCK || {};
+  const reduce = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  const $ = (sel, root = document) =&gt; root.querySelector(sel);
+  const $$ = (sel, root = document) =&gt; [...root.querySelectorAll(sel)];
+  const esc = (s) =&gt; String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, (c) =&gt; ({ &#x27;&amp;&#x27;: &#x27;&amp;amp;&#x27;, &#x27;&lt;&#x27;: &#x27;&amp;lt;&#x27;, &#x27;&gt;&#x27;: &#x27;&amp;gt;&#x27;, &#x27;&quot;&#x27;: &#x27;&amp;quot;&#x27;, &quot;&#x27;&quot;: &#x27;&amp;#39;&#x27; }[c]));
+
+  /* ── Icons (inline SVG, stroke = currentColor) ── */
+  const I = (d, extra = &#x27;&#x27;) =&gt; `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot; ${extra}&gt;${d}&lt;/svg&gt;`;
+  const icon = {
+    mic: I(&#x27;&lt;rect x=&quot;9&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;11&quot; rx=&quot;3&quot;/&gt;&lt;path d=&quot;M5 11a7 7 0 0 0 14 0M12 18v3&quot;/&gt;&#x27;),
+    send: I(&#x27;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/&gt;&#x27;),
+    vol: I(&#x27;&lt;path d=&quot;M4 9v6h4l5 4V5L8 9H4z&quot;/&gt;&lt;path d=&quot;M16.5 8.5a5 5 0 0 1 0 7&quot;/&gt;&#x27;),
+    mute: I(&#x27;&lt;path d=&quot;M4 9v6h4l5 4V5L8 9H4z&quot;/&gt;&lt;path d=&quot;M17 9l4 6M21 9l-4 6&quot;/&gt;&#x27;),
+    x: I(&#x27;&lt;path d=&quot;M6 6l12 12M18 6L6 18&quot;/&gt;&#x27;),
+    mail: I(&#x27;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;3&quot;/&gt;&lt;path d=&quot;M4 7l8 6 8-6&quot;/&gt;&#x27;),
+    down: I(&#x27;&lt;path d=&quot;M12 4v12M6 11l6 6 6-6M5 20h14&quot;/&gt;&#x27;),
+    out: I(&#x27;&lt;path d=&quot;M8 16L16 8M9 8h7v7&quot;/&gt;&#x27;),
+    chat: I(&#x27;&lt;path d=&quot;M5 18l-1.5 3L8 19.5A9 9 0 1 0 5 18z&quot;/&gt;&#x27;),
+    arrow: I(&#x27;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/&gt;&#x27;),
+    gh: I(&#x27;&lt;path d=&quot;M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.6 4.6 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.5 12.5 0 0 0-6.5 0C6 1 4.9 1.3 4.9 1.3a4.6 4.6 0 0 0-.1 3.6A5 5 0 0 0 3.4 8.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V21&quot;/&gt;&#x27;),
+    li: I(&#x27;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;4&quot;/&gt;&lt;path d=&quot;M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0&quot;/&gt;&#x27;),
+    eye: I(&#x27;&lt;path d=&quot;M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/&gt;&#x27;),
+  };
+
+  /* Colour per scene for this direction (data.js colours belong to direction A). All carry ink text. */
+  const TANG = &#x27;#FF8A3D&#x27;, GRASS = &#x27;#5BD68A&#x27;, SKY = &#x27;#7CC8FF&#x27;, LEMON = &#x27;#FFE66D&#x27;, PINK = &#x27;#FF9EC7&#x27;;
+  const SCENE_COLOUR = { intro: LEMON, about: GRASS, projects: SKY, skills: PINK, contact: TANG };
+  S.scenes.forEach((s) =&gt; { s.colour = SCENE_COLOUR[s.id]; s.ink = &#x27;#161616&#x27;; });
+
+  const sceneById = (id) =&gt; S.scenes.find((s) =&gt; s.id === id);
+  const allProjects = () =&gt; [...S.featured, ...S.more];
+  const projectById = (id) =&gt; allProjects().find((p) =&gt; p.id === id);
+
+  /* ── Count-up: figures count up once ── */
+  const counted = new WeakSet();
+  const fmt = (n, suffix) =&gt; n.toLocaleString(&#x27;en-GB&#x27;) + (suffix || &#x27;&#x27;);
+  function countUp(el) {
+    if (!el || counted.has(el) || MOCK.staticAvatar || reduce) return;
+    counted.add(el);
+    const to = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || &#x27;&#x27;;
+    const t0 = performance.now();
+    const dur = 1100;
+    const tick = (t) =&gt; {
+      const k = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(to * e), k &lt; 1 ? &#x27;&#x27; : suffix);
+      if (k &lt; 1) requestAnimationFrame(tick); else el.textContent = fmt(to, suffix);
+    };
+    requestAnimationFrame(tick);
+  }
+  const io = &#x27;IntersectionObserver&#x27; in window ? new IntersectionObserver((es) =&gt; es.forEach((e) =&gt; { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: 0.4 }) : null;
+
+  /* ── Avatar ── */
+  const CLIPS = { sleep: &#x27;sleep&#x27;, wake: &#x27;wake&#x27;, idle: &#x27;idle&#x27;, talk: null, present: null }; // talk/present not generated yet
+  const clipSrc = (name) =&gt; `../../public/avatar/${name}.mp4`;
+
+  /** Small state machine: sleep → wake → idle; present/talk return to idle; 60s quiet → sleep. */
+  function makeAvatar(el, { idleTimeout = 60000, onState } = {}) {
+    const vids = [$(&#x27;.v0&#x27;, el), $(&#x27;.v1&#x27;, el)];
+    let front = 0;
+    let state = &#x27;sleep&#x27;;
+    let quietTimer;
+    let pulseRaf;
+
+    function play(name, loop) {
+      if (reduce || !CLIPS[name]) {
+        // No clip for this state yet (or reduced motion): keep the still image visible.
+        vids.forEach((v) =&gt; v.classList.remove(&#x27;show&#x27;));
+        return Promise.resolve();
+      }
+      const back = vids[1 - front];
+      return new Promise((resolve) =&gt; {
+        back.loop = loop;
+        back.src = clipSrc(CLIPS[name]);
+        back.currentTime = 0;
+        const go = () =&gt; {
+          back.play().catch(() =&gt; {});
+          back.classList.add(&#x27;show&#x27;);
+          vids[front].classList.remove(&#x27;show&#x27;);
+          front = 1 - front;
+          resolve();
+        };
+        back.addEventListener(&#x27;canplay&#x27;, go, { once: true });
+        back.addEventListener(&#x27;error&#x27;, () =&gt; resolve(), { once: true });
+        back.load();
+      });
+    }
+    function onEnded(fn) {
+      const v = vids[front];
+      if (!CLIPS[state] || reduce) return setTimeout(fn, 1600);
+      v.addEventListener(&#x27;ended&#x27;, fn, { once: true });
+    }
+    function set(next) {
+      state = next;
+      el.dataset.state = next;
+      const chip = $(&#x27;.avatar-state-chip&#x27;, el);
+      if (chip) chip.textContent = next;
+      onState &amp;&amp; onState(next);
+    }
+    function armQuiet() {
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() =&gt; { stopPulse(); set(&#x27;sleep&#x27;); play(&#x27;sleep&#x27;, true); }, idleTimeout);
+    }
+    function wake() {
+      armQuiet();
+      if (state !== &#x27;sleep&#x27;) return Promise.resolve();
+      set(&#x27;wake&#x27;);
+      return play(&#x27;wake&#x27;, false).then(() =&gt; new Promise((r) =&gt; onEnded(() =&gt; { set(&#x27;idle&#x27;); play(&#x27;idle&#x27;, true); r(); })));
+    }
+    function present() {
+      armQuiet();
+      return wake().then(() =&gt; {
+        set(&#x27;present&#x27;);
+        play(&#x27;present&#x27;, false);
+        onEnded(() =&gt; { if (state === &#x27;present&#x27;) { set(&#x27;idle&#x27;); play(&#x27;idle&#x27;, true); } });
+      });
+    }
+    function startPulse() {
+      // Stand-in for the Web Audio AnalyserNode: a fake volume curve.
+      const t0 = performance.now();
+      const tick = (t) =&gt; {
+        const v = Math.abs(Math.sin((t - t0) / 90) * Math.sin((t - t0) / 230));
+        el.style.setProperty(&#x27;--pulse&#x27;, (2 + v * 8).toFixed(1) + &#x27;px&#x27;);
+        pulseRaf = requestAnimationFrame(tick);
+      };
+      if (!reduce) pulseRaf = requestAnimationFrame(tick);
+    }
+    function stopPulse() { cancelAnimationFrame(pulseRaf); el.style.setProperty(&#x27;--pulse&#x27;, &#x27;0px&#x27;); }
+    function talk() {
+      armQuiet();
+      return wake().then(() =&gt; { set(&#x27;talk&#x27;); play(&#x27;talk&#x27;, true); startPulse(); });
+    }
+    function stopTalk() {
+      stopPulse();
+      if (state === &#x27;talk&#x27;) { set(&#x27;idle&#x27;); play(&#x27;idle&#x27;, true); }
+      armQuiet();
+    }
+    function force(s) {
+      // For the states page: jump straight into a state and loop it.
+      clearTimeout(quietTimer);
+      set(s);
+      if (s === &#x27;talk&#x27;) startPulse(); else stopPulse();
+      play(s, s !== &#x27;wake&#x27;);
+      if (s === &#x27;wake&#x27;) onEnded(() =&gt; { const v = vids[front]; v.currentTime = 0; v.play().catch(() =&gt; {}); });
+    }
+    if (!MOCK.staticAvatar) play(&#x27;sleep&#x27;, true);
+    return { wake, present, talk, stopTalk, force, get state() { return state; } };
+  }
+
+
+  function avatarHTML(state = &#x27;sleep&#x27;) {
+    return `
+      &lt;div class=&quot;avatar&quot; data-state=&quot;${state}&quot;&gt;
+        &lt;img class=&quot;still&quot; src=&quot;${S.bio.avatar}&quot; alt=&quot;Cartoon portrait of William in glasses and headphones&quot;&gt;
+        &lt;video class=&quot;v0&quot; muted playsinline preload=&quot;none&quot; poster=&quot;${S.bio.avatar}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/video&gt;
+        &lt;video class=&quot;v1&quot; muted playsinline preload=&quot;none&quot; poster=&quot;${S.bio.avatar}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/video&gt;
+      &lt;/div&gt;`;
+  }
+
+  /* ── Chat: &quot;Ask for the numbers&quot; ── */
+  const CHIPS = [
+    { q: &#x27;Tell me about you&#x27;, k: &#x27;about&#x27; },
+    { q: &#x27;What have you built?&#x27;, k: &#x27;projects&#x27; },
+    { q: &#x27;How do I reach you?&#x27;, k: &#x27;contact&#x27; },
+  ];
+
+  function chatHTML(state = &#x27;open&#x27;) {
+    const b = S.bio;
+    return `
+    &lt;div class=&quot;chat-dock&quot; data-state=&quot;${state}&quot;&gt;
+      &lt;button class=&quot;chat-launcher&quot; type=&quot;button&quot; aria-expanded=&quot;${state !== &#x27;closed&#x27;}&quot; aria-controls=&quot;chat-panel&quot;&gt;
+        &lt;span class=&quot;chat-face&quot;&gt;&lt;img src=&quot;${b.avatar}&quot; alt=&quot;&quot;&gt;&lt;/span&gt;
+        &lt;span&gt;&lt;strong&gt;Ask for the numbers&lt;/strong&gt;&lt;span&gt;About my work, skills or contact&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;icon-btn go&quot; aria-hidden=&quot;true&quot;&gt;${icon.chat}&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;section class=&quot;chat&quot; id=&quot;chat-panel&quot; aria-label=&quot;Chat with William: ask for the numbers&quot;&gt;
+        &lt;header class=&quot;chat-head&quot;&gt;
+          &lt;span class=&quot;chat-face&quot;&gt;&lt;img src=&quot;${b.avatar}&quot; alt=&quot;&quot;&gt;&lt;/span&gt;
+          &lt;div class=&quot;chat-title&quot;&gt;&lt;strong&gt;Ask for the numbers&lt;/strong&gt;&lt;span&gt;Answers from my CV and projects&lt;/span&gt;&lt;/div&gt;
+          &lt;button class=&quot;voice-toggle&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;${icon.vol}&lt;span&gt;Voice on&lt;/span&gt;&lt;/button&gt;
+          &lt;button class=&quot;icon-btn close-btn&quot; type=&quot;button&quot; aria-label=&quot;Close chat&quot;&gt;${icon.x}&lt;/button&gt;
+        &lt;/header&gt;
+        &lt;div class=&quot;chat-log&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;
+          &lt;div class=&quot;msg bot&quot;&gt;Hi, I&#x27;m William. Well, a talking version of me. Ask about my work, my skills, or how to get in touch.&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;speaking&quot; role=&quot;status&quot; hidden&gt;&lt;span class=&quot;bars&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Speaking&lt;/span&gt;&lt;button class=&quot;stop&quot; type=&quot;button&quot;&gt;Stop&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;listening&quot; role=&quot;status&quot; hidden&gt;${icon.mic}&lt;span&gt;Listening… &lt;em class=&quot;partial&quot;&gt;&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;chips&quot;&gt;${CHIPS.map((c) =&gt; `&lt;button class=&quot;chip&quot; type=&quot;button&quot; data-k=&quot;${c.k}&quot;&gt;${esc(c.q)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+        &lt;form class=&quot;chat-form&quot;&gt;
+          &lt;div class=&quot;chat-input-wrap&quot;&gt;
+            &lt;label class=&quot;sr-only&quot; for=&quot;chat-input&quot;&gt;Your message&lt;/label&gt;
+            &lt;input class=&quot;chat-input&quot; id=&quot;chat-input&quot; name=&quot;q&quot; maxlength=&quot;500&quot; autocomplete=&quot;off&quot; placeholder=&quot;Type a question&quot;&gt;
+            &lt;span class=&quot;count&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;button class=&quot;mic&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Hold to talk&quot;&gt;${icon.mic}&lt;/button&gt;
+          &lt;button class=&quot;icon-btn send&quot; type=&quot;submit&quot; aria-label=&quot;Send&quot;&gt;${icon.send}&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;`;
+  }
+
+  /* Small figure card shown with some answers. Every figure is already in data.js. */
+  function figureFor(r) {
+    const t = r.tools[0];
+    if (!t) return null;
+    const key = t.join(&#x27;:&#x27;);
+    return {
+      &#x27;show_project:marketsa&#x27;: { n: &#x27;300+&#x27;, to: 300, suffix: &#x27;+&#x27;, l: &#x27;agent call centre, moved into the browser&#x27; },
+      &#x27;show_project:tmis&#x27;: { n: &#x27;23,000+&#x27;, to: 23000, suffix: &#x27;+&#x27;, l: &#x27;teachers registered on TMIS&#x27; },
+      &#x27;show_scene:about&#x27;: { n: &#x27;7&#x27;, to: 7, suffix: &#x27;&#x27;, l: &#x27;years building&#x27; },
+    }[key] || null;
+  }
+
+  // Canned replies built only from SITE data. The real ones come from the model.
+  function reply(text) {
+    const t = text.toLowerCase();
+    const b = S.bio;
+    const has = (...w) =&gt; w.some((x) =&gt; t.includes(x));
+    if (has(&#x27;reach&#x27;, &#x27;contact&#x27;, &#x27;email&#x27;, &#x27;hire&#x27;, &#x27;touch&#x27;, &#x27;linkedin&#x27;))
+      return { a: `Email me at ${b.email}, or find me on LinkedIn. I read everything.`, tools: [[&#x27;show_scene&#x27;, &#x27;contact&#x27;]] };
+    if (has(&#x27;marketsa&#x27;, &#x27;call cent&#x27;, &#x27;call-cent&#x27;))
+      return { a: &#x27;At MarketSA I moved a 300+ agent call centre off desktop installs and into the browser. Campaign launches went from 3–5 days to hours.&#x27;, tools: [[&#x27;show_project&#x27;, &#x27;marketsa&#x27;]] };
+    if (has(&#x27;akasi&#x27;, &#x27;crm&#x27;, &#x27;product&#x27;))
+      return { a: &#x27;Akasi CRM is my own product: one platform that runs any number of call-centre campaigns from configuration. I’m building it now.&#x27;, tools: [[&#x27;show_project&#x27;, &#x27;akasi&#x27;]] };
+    if (has(&#x27;tmis&#x27;, &#x27;teacher&#x27;, &#x27;sierra&#x27;))
+      return { a: &#x27;TMIS is Sierra Leone’s national teacher platform. 23,000+ teachers are registered on it, and 3,700 were recruited onto payroll through it.&#x27;, tools: [[&#x27;show_project&#x27;, &#x27;tmis&#x27;]] };
+    if (has(&#x27;flutter&#x27;, &#x27;3d&#x27;, &#x27;mobile app&#x27;))
+      return { a: &#x27;I’m leading the Flutter rebuild of CGA’s 3D app, merging the Android and iOS codebases into one.&#x27;, tools: [[&#x27;show_project&#x27;, &#x27;3d&#x27;]] };
+    if (has(&#x27;built&#x27;, &#x27;project&#x27;, &#x27;work&#x27;, &#x27;portfolio&#x27;))
+      return { a: &#x27;Lately: a browser-based campaign platform for a 300+ agent call centre, my own product Akasi CRM, and a national teacher system in Sierra Leone. Want the story behind one?&#x27;, tools: [[&#x27;show_scene&#x27;, &#x27;projects&#x27;]] };
+    if (has(&#x27;skill&#x27;, &#x27;stack&#x27;, &#x27;tech&#x27;, &#x27;language&#x27;, &#x27;framework&#x27;))
+      return { a: &#x27;Full stack plus mobile: Angular, React and Vue on the front, Node.js, Laravel and ASP.NET behind them, Flutter for mobile, and Docker, CI/CD and AWS to ship it.&#x27;, tools: [[&#x27;show_scene&#x27;, &#x27;skills&#x27;]] };
+    if (has(&#x27;about&#x27;, &#x27;you&#x27;, &#x27;who&#x27;, &#x27;yourself&#x27;, &#x27;background&#x27;))
+      return { a: &#x27;I’m a self-taught Senior Full Stack &amp; Mobile Developer in Manchester. What started as a joke became 7 years of production systems for the World Bank, Corus International and governments across Africa.&#x27;, tools: [[&#x27;show_scene&#x27;, &#x27;about&#x27;]] };
+    return { a: `I don’t know that one, and I’d rather not guess. Email me at ${b.email} and I’ll answer properly.`, tools: [] };
+  }
+
+  function wireChat(dock, api) {
+    const log = $(&#x27;.chat-log&#x27;, dock);
+    const input = $(&#x27;.chat-input&#x27;, dock);
+    const count = $(&#x27;.count&#x27;, dock);
+    const mic = $(&#x27;.mic&#x27;, dock);
+    const speaking = $(&#x27;.speaking&#x27;, dock);
+    const listening = $(&#x27;.listening&#x27;, dock);
+    const voice = $(&#x27;.voice-toggle&#x27;, dock);
+    let typingTimer;
+    let voiceOn = true;
+    const setState = (s) =&gt; { dock.dataset.state = s; $(&#x27;.chat-launcher&#x27;, dock).setAttribute(&#x27;aria-expanded&#x27;, s !== &#x27;closed&#x27;); };
+
+    $(&#x27;.chat-launcher&#x27;, dock).addEventListener(&#x27;click&#x27;, () =&gt; { setState(&#x27;open&#x27;); api.avatar &amp;&amp; api.avatar.wake(); setTimeout(() =&gt; input.focus(), 50); });
+    $(&#x27;.close-btn&#x27;, dock).addEventListener(&#x27;click&#x27;, () =&gt; { setState(&#x27;closed&#x27;); $(&#x27;.chat-launcher&#x27;, dock).focus(); });
+    voice.addEventListener(&#x27;click&#x27;, () =&gt; {
+      voiceOn = !voiceOn;
+      voice.setAttribute(&#x27;aria-pressed&#x27;, voiceOn);
+      voice.innerHTML = `${voiceOn ? icon.vol : icon.mute}&lt;span&gt;Voice ${voiceOn ? &#x27;on&#x27; : &#x27;off&#x27;}&lt;/span&gt;`;
+    });
+    input.addEventListener(&#x27;input&#x27;, () =&gt; { const n = input.value.length; count.textContent = n &gt; 400 ? `${n}/500` : &#x27;&#x27;; });
+
+    function add(cls, html) {
+      const d = document.createElement(&#x27;div&#x27;);
+      d.className = cls;
+      d.innerHTML = html;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function stopSpeaking() {
+      clearInterval(typingTimer);
+      speaking.hidden = true;
+      if (dock.dataset.state === &#x27;speaking&#x27;) setState(&#x27;open&#x27;);
+      api.avatar &amp;&amp; api.avatar.stopTalk();
+    }
+    $(&#x27;.stop&#x27;, speaking).addEventListener(&#x27;click&#x27;, stopSpeaking);
+
+    let finishPrev = null;
+    function ask(q) {
+      if (!q.trim()) return;
+      if (finishPrev) finishPrev(); // a new question completes the previous answer instantly
+      setState(&#x27;open&#x27;);
+      add(&#x27;msg me&#x27;, esc(q.slice(0, 500)));
+      const typing = add(&#x27;msg bot typing&#x27;, &#x27;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&#x27;);
+      typing.setAttribute(&#x27;aria-label&#x27;, &#x27;Typing&#x27;);
+      const r = reply(q);
+      setTimeout(() =&gt; {
+        typing.remove();
+        r.tools.forEach(([fn, id]) =&gt; {
+          const label = fn === &#x27;show_scene&#x27; ? sceneById(id).label : projectById(id).title;
+          add(&#x27;tool-note&#x27;, `${icon.eye}&lt;span&gt;Showing ${esc(label)}&lt;/span&gt;`);
+          if (fn === &#x27;show_scene&#x27;) api.showScene &amp;&amp; api.showScene(id, { from: &#x27;ai&#x27; });
+          else api.showProject &amp;&amp; api.showProject(id, { from: &#x27;ai&#x27; });
+        });
+        const m = add(&#x27;msg bot pop&#x27;, &#x27;&#x27;);
+        const fc = figureFor(r);
+        if (fc) { const card = add(&#x27;figcard&#x27;, `&lt;b data-count=&quot;${fc.to}&quot; data-suffix=&quot;${fc.suffix || &#x27;&#x27;}&quot;&gt;${esc(fc.n)}&lt;/b&gt;&lt;span&gt;${esc(fc.l)}&lt;/span&gt;`); countUp($(&#x27;b&#x27;, card)); }
+        const words = r.a.split(&#x27; &#x27;);
+        let i = 0;
+        if (voiceOn) { setState(&#x27;speaking&#x27;); speaking.hidden = false; api.avatar &amp;&amp; api.avatar.talk(); }
+        finishPrev = () =&gt; { clearInterval(typingTimer); m.textContent = r.a; finishPrev = null; };
+        typingTimer = setInterval(() =&gt; {
+          m.textContent = words.slice(0, ++i).join(&#x27; &#x27;);
+          log.scrollTop = log.scrollHeight;
+          if (i &gt;= words.length) { clearInterval(typingTimer); finishPrev = null; setTimeout(stopSpeaking, voiceOn ? 900 : 0); }
+        }, voiceOn ? 140 : 45);
+      }, 650);
+    }
+    $$(&#x27;.chip&#x27;, dock).forEach((c) =&gt; c.addEventListener(&#x27;click&#x27;, () =&gt; ask(c.textContent)));
+    $(&#x27;.chat-form&#x27;, dock).addEventListener(&#x27;submit&#x27;, (e) =&gt; { e.preventDefault(); ask(input.value); input.value = &#x27;&#x27;; count.textContent = &#x27;&#x27;; });
+
+    // Hold to talk (pointer) — Space/Enter toggles for keyboard users. Transcript is simulated.
+    const fake = &#x27;How do I reach you?&#x27;;
+    let listenTimer;
+    let listening_ = false;
+    function startListen() {
+      if (listening_) return;
+      listening_ = true;
+      api.avatar &amp;&amp; api.avatar.wake();
+      setState(&#x27;listening&#x27;);
+      mic.setAttribute(&#x27;aria-pressed&#x27;, &#x27;true&#x27;);
+      mic.setAttribute(&#x27;aria-label&#x27;, &#x27;Release to send&#x27;);
+      listening.hidden = false;
+      const p = $(&#x27;.partial&#x27;, listening);
+      p.textContent = &#x27;&#x27;;
+      let i = 0;
+      listenTimer = setInterval(() =&gt; { p.textContent = fake.slice(0, (i += 2)); }, 70);
+    }
+    function endListen() {
+      if (!listening_) return;
+      listening_ = false;
+      clearInterval(listenTimer);
+      mic.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;);
+      mic.setAttribute(&#x27;aria-label&#x27;, &#x27;Hold to talk&#x27;);
+      listening.hidden = true;
+      ask(fake);
+    }
+    mic.addEventListener(&#x27;pointerdown&#x27;, (e) =&gt; { e.preventDefault(); startListen(); });
+    mic.addEventListener(&#x27;pointerup&#x27;, endListen);
+    mic.addEventListener(&#x27;pointerleave&#x27;, endListen);
+    mic.addEventListener(&#x27;keydown&#x27;, (e) =&gt; { if ((e.key === &#x27; &#x27; || e.key === &#x27;Enter&#x27;) &amp;&amp; !e.repeat) { e.preventDefault(); listening_ ? endListen() : startListen(); } });
+
+    return { ask, setState, startListen };
+  }
+
+
+  /* ── Scene content: one big figure or line per scene ── */
+  const num = (n, suffix = &#x27;&#x27;, cls = &#x27;fig&#x27;) =&gt; `&lt;span class=&quot;${cls}&quot; data-count=&quot;${n}&quot; data-suffix=&quot;${suffix}&quot;&gt;${fmt(n, suffix)}&lt;/span&gt;`;
+
+  function sceneCopy(scene, activeProject) {
+    const b = S.bio;
+    const f = b.facts;
+    switch (scene.id) {
+      case &#x27;intro&#x27;:
+        return `&lt;h1 class=&quot;fig fig--line&quot; id=&quot;scene-title&quot;&gt;${esc(scene.title)}&lt;/h1&gt;
+          &lt;p class=&quot;lede&quot;&gt;${esc(scene.body)}&lt;/p&gt;
+          &lt;div class=&quot;actions&quot;&gt;&lt;a class=&quot;btn btn--ink&quot; href=&quot;#work&quot;&gt;See my work&lt;/a&gt;&lt;a class=&quot;btn&quot; href=&quot;#contact&quot;&gt;Say hi&lt;/a&gt;&lt;a class=&quot;btn&quot; href=&quot;${b.cv}&quot; download&gt;${icon.down}Download CV&lt;/a&gt;&lt;/div&gt;`;
+      case &#x27;about&#x27;:
+        return `&lt;h2 id=&quot;scene-title&quot; class=&quot;scene-h&quot;&gt;&lt;span class=&quot;fig fig--about&quot; data-count=&quot;7&quot; data-suffix=&quot;&quot;&gt;7&lt;/span&gt;&lt;span class=&quot;sr-only&quot;&gt; years building&lt;/span&gt;&lt;/h2&gt;
+          &lt;p class=&quot;cap cap--fig&quot; aria-hidden=&quot;true&quot;&gt;years building. Self-taught.&lt;/p&gt;
+          &lt;p class=&quot;lede&quot;&gt;${esc(scene.body)}&lt;/p&gt;
+          &lt;div class=&quot;pillrow&quot;&gt;${f.slice(1).map((x) =&gt; `&lt;span class=&quot;stat&quot;&gt;&lt;b&gt;${esc(x.value)}&lt;/b&gt;&lt;span&gt;${esc(x.label)}&lt;/span&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+      case &#x27;projects&#x27;:
+        return `&lt;h2 id=&quot;scene-title&quot; class=&quot;scene-h&quot;&gt;&lt;span class=&quot;fig&quot; data-count=&quot;23000&quot; data-suffix=&quot;+&quot;&gt;23,000+&lt;/span&gt;&lt;span class=&quot;cap cap--fig&quot; style=&quot;display:block&quot;&gt;teachers registered on TMIS&lt;/span&gt;&lt;/h2&gt;
+          &lt;p class=&quot;lede&quot;&gt;${esc(scene.body)}&lt;/p&gt;
+          &lt;ul class=&quot;minis&quot;&gt;${S.featured.map((p) =&gt; `&lt;li&gt;&lt;button type=&quot;button&quot; data-project=&quot;${p.id}&quot; aria-pressed=&quot;${p.id === activeProject}&quot;&gt;${esc(p.title.length &gt; 30 ? shortTitle(p) : p.title)}&lt;small&gt;${esc(p.status)}&lt;/small&gt;&lt;/button&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`;
+      case &#x27;skills&#x27;: {
+        const top = [&#x27;Angular&#x27;, &#x27;React&#x27;, &#x27;Vue.js&#x27;, &#x27;Node.js&#x27;, &#x27;PHP / Laravel&#x27;, &#x27;C# / ASP.NET MVC&#x27;, &#x27;Flutter / Dart&#x27;, &#x27;Kotlin (Android)&#x27;, &#x27;PostgreSQL / MySQL&#x27;, &#x27;Docker&#x27;, &#x27;AWS&#x27;, &#x27;CI/CD pipelines&#x27;];
+        return `&lt;h2 id=&quot;scene-title&quot; class=&quot;fig fig--phrase&quot;&gt;Full stack + mobile&lt;/h2&gt;
+          &lt;p class=&quot;lede&quot;&gt;${esc(scene.body)}&lt;/p&gt;
+          &lt;div class=&quot;tags&quot;&gt;${top.map((s) =&gt; `&lt;span class=&quot;tag&quot;&gt;${esc(s)}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+      }
+      default:
+        return `&lt;h2 id=&quot;scene-title&quot; class=&quot;cap&quot;&gt;${esc(scene.title)}&lt;/h2&gt;
+          &lt;a class=&quot;fig fig--mail&quot; href=&quot;mailto:${b.email}&quot;&gt;${esc(b.email).replace(&quot;@&quot;, &quot;&lt;wbr&gt;@&quot;)}&lt;/a&gt;
+          &lt;p class=&quot;lede&quot;&gt;${esc(scene.body)}&lt;/p&gt;
+          &lt;div class=&quot;actions&quot;&gt;&lt;a class=&quot;btn btn--ink&quot; href=&quot;${b.linkedin}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${icon.li}LinkedIn&lt;/a&gt;&lt;a class=&quot;btn&quot; href=&quot;${b.github}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${icon.gh}GitHub&lt;/a&gt;&lt;/div&gt;`;
+    }
+  }
+  const SHORT = { marketsa: &#x27;MarketSA platform&#x27;, akasi: &#x27;Akasi CRM&#x27;, tmis: &#x27;TMIS&#x27;, &#x27;3d&#x27;: &#x27;3D field app&#x27; };
+  const shortTitle = (p) =&gt; SHORT[p.id] || p.title;
+
+  /* Hero figure for each featured project, taken from its achievements. */
+  const ROW_FIG = {
+    marketsa: { big: &#x27;3–5 days → hours&#x27;, text: true, cap: &#x27;New-campaign launch time&#x27; },
+    akasi: { big: &#x27;Any number&#x27;, text: true, cap: &#x27;of campaigns, run from configuration&#x27; },
+    tmis: { big: &#x27;23,000+&#x27;, count: [23000, &#x27;+&#x27;], cap: &#x27;teachers registered since January 2024&#x27; },
+    &#x27;3d&#x27;: { big: &#x27;2 → 1&#x27;, text: true, cap: &#x27;Merging separate Android and iOS codebases into one&#x27; },
+  };
+
+  /* ── Page ── */
+  function pageHTML() {
+    const b = S.bio;
+    const first = S.scenes[0];
+    return `
+    &lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+    &lt;header class=&quot;site-header&quot;&gt;
+      &lt;div class=&quot;wrap&quot;&gt;
+        &lt;a class=&quot;brand&quot; href=&quot;#top&quot;&gt;&lt;span class=&quot;brand-mark&quot;&gt;&lt;img src=&quot;${b.avatar}&quot; alt=&quot;&quot;&gt;&lt;/span&gt;${esc(b.name)}&lt;/a&gt;
+        &lt;button class=&quot;menu-btn&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;site-nav&quot;&gt;Menu&lt;/button&gt;
+        &lt;nav class=&quot;nav&quot; id=&quot;site-nav&quot; aria-label=&quot;Main&quot;&gt;
+          &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#work&quot;&gt;Work&lt;/a&gt;&lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt;&lt;a class=&quot;say-hi&quot; href=&quot;#contact&quot;&gt;Say hi&lt;/a&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main id=&quot;main&quot;&gt;
+      &lt;section class=&quot;hero-track&quot; id=&quot;top&quot; aria-label=&quot;Introduction&quot;&gt;
+        &lt;div class=&quot;hero-sticky&quot;&gt;
+          &lt;div class=&quot;wrap hero-grid&quot;&gt;
+            &lt;div class=&quot;stage&quot;&gt;
+              &lt;div class=&quot;tabs&quot; role=&quot;group&quot; aria-label=&quot;Chapters&quot;&gt;
+                ${S.scenes.map((s, i) =&gt; `&lt;button class=&quot;tab&quot; type=&quot;button&quot; data-scene=&quot;${s.id}&quot; aria-current=&quot;${i === 0}&quot; style=&quot;--tc:${s.colour}&quot;&gt;&lt;span class=&quot;n&quot; aria-hidden=&quot;true&quot;&gt;0${i + 1}&lt;/span&gt;&lt;span&gt;${esc(s.label)}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}
+              &lt;/div&gt;
+              &lt;div class=&quot;block&quot; style=&quot;--scene:${first.colour}&quot;&gt;
+                &lt;div class=&quot;block-bg&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;curtain&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+                &lt;div class=&quot;block-body&quot;&gt;&lt;div class=&quot;scene-copy&quot; aria-live=&quot;polite&quot;&gt;${sceneCopy(first)}&lt;/div&gt;&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;speaker&quot;&gt;
+                &lt;p class=&quot;bubble&quot; role=&quot;status&quot;&gt;${esc(first.avatarLine)}&lt;/p&gt;
+                ${avatarHTML(&#x27;sleep&#x27;)}
+              &lt;/div&gt;
+            &lt;/div&gt;
+            ${chatHTML(MOCK.chatState || (innerWidth &gt; 1100 ? &#x27;open&#x27; : &#x27;closed&#x27;))}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;section&quot; id=&quot;about&quot; aria-labelledby=&quot;about-h&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+          &lt;div class=&quot;section-head&quot;&gt;&lt;h2 id=&quot;about-h&quot;&gt;About me&lt;/h2&gt;&lt;/div&gt;
+          &lt;div class=&quot;spread&quot;&gt;
+            &lt;figure class=&quot;pull&quot;&gt;
+              &lt;blockquote&gt;${esc(b.quote)}&lt;/blockquote&gt;
+              &lt;figcaption class=&quot;who&quot;&gt;&lt;span&gt;&lt;img src=&quot;${b.photo}&quot; alt=&quot;Photo of William Nasoni&quot;&gt;&lt;/span&gt;${esc(b.name)}&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;div class=&quot;copy&quot;&gt;${b.about.map((p) =&gt; `&lt;p&gt;${esc(p)}&lt;/p&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+            &lt;div class=&quot;facts&quot;&gt;${b.facts.map((f) =&gt; `&lt;p class=&quot;fact&quot;&gt;&lt;b data-count=&quot;${parseInt(f.value, 10)}&quot; data-suffix=&quot;${f.value.includes(&#x27;+&#x27;) ? &#x27;+&#x27; : &#x27;&#x27;}&quot;&gt;${esc(f.value)}&lt;/b&gt;&lt;span&gt;${esc(f.label)}&lt;/span&gt;&lt;/p&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;section featured&quot; id=&quot;work&quot; aria-labelledby=&quot;work-h&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+          &lt;div class=&quot;section-head&quot;&gt;&lt;h2 id=&quot;work-h&quot;&gt;Featured work&lt;/h2&gt;&lt;p&gt;Four things I’m proud of. Two are live, two I’m building right now.&lt;/p&gt;&lt;/div&gt;
+          &lt;div class=&quot;rows&quot;&gt;
+            ${S.featured.map((p) =&gt; { const g = ROW_FIG[p.id]; return `
+            &lt;article class=&quot;row&quot; id=&quot;project-${p.id}&quot; aria-labelledby=&quot;p-${p.id}&quot;&gt;
+              &lt;div class=&quot;row-fig&quot;&gt;
+                &lt;span class=&quot;status&quot;&gt;${esc(p.status)}&lt;/span&gt;
+                &lt;p class=&quot;big${g.text ? &#x27; is-text&#x27; : &#x27;&#x27;}&quot;${g.count ? ` data-count=&quot;${g.count[0]}&quot; data-suffix=&quot;${g.count[1]}&quot;` : &#x27;&#x27;}&gt;${esc(g.big)}&lt;/p&gt;
+                &lt;p class=&quot;big-cap&quot;&gt;${esc(g.cap)}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;row-body&quot;&gt;
+                &lt;div&gt;&lt;h3 id=&quot;p-${p.id}&quot;&gt;${esc(p.title)}&lt;/h3&gt;&lt;p class=&quot;meta&quot;&gt;${esc(p.period)}&lt;/p&gt;&lt;/div&gt;
+                &lt;div class=&quot;media&quot;&gt;${p.media.type === &#x27;image&#x27; ? `&lt;img src=&quot;${p.media.src}&quot; alt=&quot;${esc(p.media.alt)}&quot;&gt;` : `&lt;div class=&quot;placeholder&quot;&gt;${esc(p.media.label)}&lt;/div&gt;`}&lt;/div&gt;
+                &lt;p class=&quot;one&quot;&gt;${esc(p.oneLiner)}&lt;/p&gt;
+                &lt;ul class=&quot;wins&quot;&gt;${p.achievements.map((a) =&gt; `&lt;li&gt;${esc(a)}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;
+                &lt;div class=&quot;tags&quot; aria-label=&quot;Tech stack&quot;&gt;${p.tech.map((t) =&gt; `&lt;span class=&quot;tag&quot;&gt;${esc(t)}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+                &lt;div class=&quot;foot&quot;&gt;&lt;button class=&quot;btn btn--ink&quot; type=&quot;button&quot; data-show-project=&quot;${p.id}&quot; aria-label=&quot;Ask me about it: ${esc(p.title)}&quot;&gt;${icon.chat}Ask me about it&lt;/button&gt;&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/article&gt;`; }).join(&#x27;&#x27;)}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;section skills&quot; id=&quot;skills&quot; aria-labelledby=&quot;skills-h&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+          &lt;div class=&quot;section-head&quot;&gt;&lt;h2 id=&quot;skills-h&quot;&gt;What I work with&lt;/h2&gt;&lt;p&gt;Database to API to web to mobile to deployment.&lt;/p&gt;&lt;/div&gt;
+          &lt;div class=&quot;skill-grid&quot;&gt;
+            ${b.skills.map((g) =&gt; `&lt;div class=&quot;skill-group&quot;&gt;&lt;h3&gt;${esc(g.group)}&lt;/h3&gt;&lt;ul&gt;${g.items.map((s) =&gt; `&lt;li&gt;${esc(s)}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;section&quot; id=&quot;more&quot; aria-labelledby=&quot;more-h&quot;&gt;
+        &lt;div class=&quot;wrap&quot;&gt;
+          &lt;div class=&quot;section-head&quot;&gt;&lt;h2 id=&quot;more-h&quot;&gt;More work&lt;/h2&gt;&lt;p&gt;Client systems delivered through CGA Technologies. The code belongs to the clients, so each links to its public project page.&lt;/p&gt;&lt;/div&gt;
+          &lt;ul class=&quot;index&quot;&gt;
+            ${S.more.map((p, i) =&gt; `&lt;li class=&quot;irow&quot;&gt;
+              &lt;span class=&quot;no&quot; aria-hidden=&quot;true&quot;&gt;0${i + 1}&lt;/span&gt;
+              &lt;div&gt;&lt;h3&gt;&lt;a href=&quot;${p.href}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;${esc(p.title)}, project page (opens in a new tab)&quot;&gt;${esc(p.title)}&lt;/a&gt;&lt;/h3&gt;&lt;p class=&quot;where&quot;&gt;${esc(p.where)}, ${esc(p.period)}&lt;/p&gt;&lt;/div&gt;
+              &lt;div class=&quot;detail&quot;&gt;&lt;p class=&quot;line&quot;&gt;${esc(p.line)}&lt;/p&gt;&lt;div class=&quot;tags&quot;&gt;${p.tech.map((t) =&gt; `&lt;span class=&quot;tag&quot;&gt;${esc(t)}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;
+              &lt;span class=&quot;go&quot; aria-hidden=&quot;true&quot;&gt;Project page${icon.out}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;contact&quot; id=&quot;contact&quot; aria-labelledby=&quot;contact-h&quot;&gt;
+        &lt;div class=&quot;wrap contact-grid&quot;&gt;
+          &lt;div&gt;
+            &lt;h2 id=&quot;contact-h&quot;&gt;Say hi.&lt;/h2&gt;
+            &lt;p class=&quot;intro&quot;&gt;Have a project in mind, a role to discuss, or just want to say hi? Drop a message. I read everything.&lt;/p&gt;
+            &lt;a class=&quot;big-email&quot; href=&quot;mailto:${b.email}&quot;&gt;${esc(b.email)}&lt;/a&gt;
+            &lt;div class=&quot;links&quot;&gt;
+              &lt;a class=&quot;btn btn--ink&quot; href=&quot;${b.linkedin}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${icon.li}LinkedIn&lt;/a&gt;
+              &lt;a class=&quot;btn&quot; href=&quot;${b.github}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;${icon.gh}GitHub&lt;/a&gt;
+              &lt;a class=&quot;btn&quot; href=&quot;${b.cv}&quot; download&gt;${icon.down}Download CV&lt;/a&gt;
+            &lt;/div&gt;
+            &lt;p class=&quot;where&quot;&gt;Based in ${esc(b.location)}, working with clients worldwide.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;form class=&quot;form&quot; onsubmit=&quot;event.preventDefault();this.querySelector(&#x27;button&#x27;).textContent=&#x27;Sent (mockup)&#x27;&quot;&gt;
+            &lt;div class=&quot;two&quot;&gt;
+              &lt;div&gt;&lt;label for=&quot;f-name&quot;&gt;Name&lt;/label&gt;&lt;input id=&quot;f-name&quot; autocomplete=&quot;name&quot; required&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;label for=&quot;f-email&quot;&gt;Email&lt;/label&gt;&lt;input id=&quot;f-email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div&gt;&lt;label for=&quot;f-msg&quot;&gt;Message&lt;/label&gt;&lt;textarea id=&quot;f-msg&quot; required placeholder=&quot;Tell me about your project, timeline, or what&#x27;s on your mind&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;button class=&quot;btn btn--ink&quot; type=&quot;submit&quot;&gt;${icon.send}Send message&lt;/button&gt;&lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer class=&quot;site-footer&quot;&gt;
+      &lt;div class=&quot;wrap&quot;&gt;
+        &lt;span&gt;© 2026 ${esc(b.name)}&lt;/span&gt;
+        &lt;nav aria-label=&quot;Footer&quot;&gt;&lt;a href=&quot;${b.github}&quot;&gt;GitHub&lt;/a&gt;&lt;a href=&quot;${b.linkedin}&quot;&gt;LinkedIn&lt;/a&gt;&lt;/nav&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+    ${MOCK.hideRibbon ? &#x27;&#x27; : `&lt;div class=&quot;mock-ribbon&quot;&gt;Mockup: chat replies are scripted &lt;button type=&quot;button&quot; onclick=&quot;this.parentNode.remove()&quot;&gt;Hide&lt;/button&gt;&lt;/div&gt;`}`;
+  }
+
+  /* ── Page behaviour ── */
+  function initPage(root) {
+    root.innerHTML = pageHTML();
+    if (MOCK.heroOnly) document.documentElement.classList.add(&#x27;hero-only&#x27;);
+
+    const block = $(&#x27;.block&#x27;);
+    const curtain = $(&#x27;.curtain&#x27;);
+    const copy = $(&#x27;.scene-copy&#x27;);
+    const bubble = $(&#x27;.bubble&#x27;);
+    const track = $(&#x27;.hero-track&#x27;);
+    const sticky = $(&#x27;.hero-sticky&#x27;);
+    const avatar = makeAvatar($(&#x27;.avatar&#x27;), { idleTimeout: MOCK.idleTimeout || 60000 });
+    let current = &#x27;intro&#x27;;
+    let activeProject = null;
+    let suppressScroll = 0;
+    let paintTimer;
+
+    function say(line) {
+      bubble.hidden = false;
+      bubble.textContent = line;
+      bubble.classList.remove(&#x27;pop&#x27;);
+      void bubble.offsetWidth;
+      bubble.classList.add(&#x27;pop&#x27;);
+    }
+
+    /* The next colour block rises from below like a curtain. */
+    function paint(scene) {
+      clearTimeout(paintTimer);
+      curtain.classList.remove(&#x27;go&#x27;);
+      curtain.style.setProperty(&#x27;--next&#x27;, scene.colour);
+      void curtain.offsetWidth;
+      if (reduce) { block.style.setProperty(&#x27;--scene&#x27;, scene.colour); return; }
+      curtain.classList.add(&#x27;go&#x27;);
+      paintTimer = setTimeout(() =&gt; {
+        block.style.setProperty(&#x27;--scene&#x27;, scene.colour);
+        curtain.classList.remove(&#x27;go&#x27;);
+      }, 740);
+    }
+
+    const seen = new Set([&#x27;intro&#x27;]);
+    function figures(id) {
+      if (seen.has(id) || MOCK.staticAvatar || reduce) return;
+      seen.add(id); // figures count up once per scene
+      $$(&#x27;[data-count]&#x27;, copy).forEach((el) =&gt; { el.textContent = fmt(0, &#x27;&#x27;); countUp(el); });
+    }
+
+    function render(scene) {
+      copy.classList.add(&#x27;out&#x27;);
+      setTimeout(() =&gt; {
+        copy.innerHTML = sceneCopy(scene, activeProject);
+        copy.classList.remove(&#x27;out&#x27;);
+        wireScene();
+        figures(scene.id);
+      }, reduce ? 0 : 200);
+    }
+
+    function showScene(id, { from = &#x27;scroll&#x27;, silent = false } = {}) {
+      const scene = sceneById(id);
+      if (!scene) return;
+      if (from !== &#x27;scroll&#x27;) scrollToScene(id);
+      if (id === current &amp;&amp; from === &#x27;scroll&#x27;) return;
+      const changed = id !== current;
+      current = id;
+      $$(&#x27;.tab&#x27;).forEach((p) =&gt; p.setAttribute(&#x27;aria-current&#x27;, p.dataset.scene === id));
+      if (changed) { paint(scene); render(scene); }
+      if (!silent) { avatar.present(); say(scene.avatarLine); }
+    }
+
+    function showProject(id, { from = &#x27;click&#x27; } = {}) {
+      const p = projectById(id);
+      if (!p) return;
+      activeProject = S.featured.some((f) =&gt; f.id === id) ? id : null;
+      if (current !== &#x27;projects&#x27;) showScene(&#x27;projects&#x27;, { from, silent: true });
+      else $$(&#x27;.minis button&#x27;).forEach((b) =&gt; b.setAttribute(&#x27;aria-pressed&#x27;, b.dataset.project === id));
+      avatar.present();
+      say(p.avatarLine);
+    }
+
+    function scrollToScene(id) {
+      if (MOCK.heroOnly) return;
+      const i = S.scenes.findIndex((s) =&gt; s.id === id);
+      const span = track.offsetHeight - sticky.offsetHeight;
+      const start = track.offsetTop - (parseFloat(getComputedStyle(sticky).top) || 0);
+      suppressScroll = performance.now() + 900;
+      scrollTo({ top: Math.max(0, start + (span * (i + 0.5)) / S.scenes.length), behavior: reduce ? &#x27;auto&#x27; : &#x27;smooth&#x27; });
+    }
+
+    function wireScene() {
+      $$(&#x27;.minis button&#x27;, copy).forEach((b) =&gt; b.addEventListener(&#x27;click&#x27;, () =&gt; { avatar.wake(); showProject(b.dataset.project); }));
+    }
+    wireScene();
+
+    $$(&#x27;.tab&#x27;).forEach((p) =&gt; p.addEventListener(&#x27;click&#x27;, () =&gt; { avatar.wake(); showScene(p.dataset.scene, { from: &#x27;click&#x27; }); }));
+    $$(&#x27;[data-show-project]&#x27;).forEach((b) =&gt; b.addEventListener(&#x27;click&#x27;, () =&gt; { avatar.wake(); showProject(b.dataset.showProject, { from: &#x27;click&#x27; }); }));
+
+    // Native scroll drives the scenes while the hero is pinned.
+    let woke = false;
+    addEventListener(&#x27;scroll&#x27;, () =&gt; {
+      if (!woke &amp;&amp; scrollY &gt; 10) { woke = true; avatar.wake(); }
+      if (performance.now() &lt; suppressScroll || MOCK.heroOnly) return;
+      const span = track.offsetHeight - sticky.offsetHeight;
+      const start = track.offsetTop - (parseFloat(getComputedStyle(sticky).top) || 0);
+      const p = (scrollY - start) / span;
+      if (p &lt; -0.05 || p &gt; 1.05) return;
+      const i = Math.min(S.scenes.length - 1, Math.max(0, Math.floor(p * S.scenes.length)));
+      showScene(S.scenes[i].id, { from: &#x27;scroll&#x27; });
+    }, { passive: true });
+
+    // Keyboard: arrow keys move between the chapter tabs.
+    $(&#x27;.tabs&#x27;).addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+      if (![&#x27;ArrowLeft&#x27;, &#x27;ArrowRight&#x27;].includes(e.key)) return;
+      const tabs = $$(&#x27;.tab&#x27;);
+      const i = tabs.indexOf(document.activeElement);
+      if (i &lt; 0) return;
+      const n = tabs[(i + (e.key === &#x27;ArrowRight&#x27; ? 1 : -1) + tabs.length) % tabs.length];
+      n.focus(); n.click();
+    });
+
+    // Menu (mobile).
+    const menuBtn = $(&#x27;.menu-btn&#x27;);
+    const nav = $(&#x27;#site-nav&#x27;);
+    menuBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      const open = nav.classList.toggle(&#x27;open&#x27;);
+      menuBtn.setAttribute(&#x27;aria-expanded&#x27;, open);
+      menuBtn.textContent = open ? &#x27;Close&#x27; : &#x27;Menu&#x27;;
+    });
+    $$(&#x27;a&#x27;, nav).forEach((a) =&gt; a.addEventListener(&#x27;click&#x27;, () =&gt; { nav.classList.remove(&#x27;open&#x27;); menuBtn.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;); menuBtn.textContent = &#x27;Menu&#x27;; }));
+
+    // Figures below the hero count up once, when they scroll into view.
+    if (io &amp;&amp; !MOCK.heroOnly) $$(&#x27;main [data-count]&#x27;).forEach((el) =&gt; { if (!el.closest(&#x27;.hero-track&#x27;)) io.observe(el); });
+
+    const chat = wireChat($(&#x27;.chat-dock&#x27;), { avatar, showScene, showProject });
+
+    window.showScene = (id) =&gt; showScene(id, { from: &#x27;api&#x27; });
+    window.showProject = (id) =&gt; showProject(id, { from: &#x27;api&#x27; });
+
+    if (MOCK.forceScene) {
+      const s = sceneById(MOCK.forceScene);
+      current = s.id;
+      block.style.setProperty(&#x27;--scene&#x27;, s.colour);
+      copy.innerHTML = sceneCopy(s);
+      wireScene();
+      $$(&#x27;.tab&#x27;).forEach((p) =&gt; p.setAttribute(&#x27;aria-current&#x27;, p.dataset.scene === s.id));
+      say(s.avatarLine);
+      avatar.force(s.id === &#x27;intro&#x27; ? &#x27;idle&#x27; : &#x27;present&#x27;);
+    }
+    return { avatar, chat, showScene, showProject };
+  }
+
+  window.Mock = { initPage, avatarHTML, makeAvatar, chatHTML, wireChat, reply, icon, esc, sceneById, projectById };
+})();
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;&lt;script&gt;Mock.initPage(document.getElementById(&quot;app&quot;))&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+    <ul class="tips">
+      <li>The hero stays pinned while you scroll. Each stretch of scrolling raises the next chapter.</li>
+      <li>The avatar sits on the lower edge of the colour block, with its quote beside it.</li>
+      <li>The chat is a bar under the hero. Tap it and it opens as a sheet from the bottom.</li>
+      <li>On a real phone, open this file and the frame fills the screen.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

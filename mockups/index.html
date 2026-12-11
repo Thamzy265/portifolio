@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio redesign: four directions</title>
+<style>
+  :root { --bg: #f6f6f4; --ink: #1a1a1a; --soft: #4a4a46; --rule: #d4d4cf; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 40px 0 64px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 8px; }
+  .lede { color: var(--soft); max-width: 62ch; margin: 0 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+  .tag { font-size: 14px; color: var(--soft); margin: 0; }
+  .card p { margin: 0; }
+  .links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  a { color: #0b4fd1; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #0b4fd1; outline-offset: 2px; border-radius: 3px; }
+  .more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 15px; }
+  .more summary { cursor: pointer; }
+  footer { margin-top: 28px; color: var(--soft); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portfolio redesign: four directions</h1>
+  <p class="lede">Same content, same structure, same behaviour. Four different looks. Open each direction's home page, its phone view and its five hero scenes. Serve the repo root (for example <code>python3 -m http.server 8772</code>) or open the files from inside the repo, so images and avatar clips load.</p>
+  <div class="grid">
+    <section class="card" aria-labelledby="a-h">
+      <h2 id="a-h">A: Sticker neo-brutalism</h2>
+      <p class="tag">The baseline.</p>
+      <p>Thick ink outlines, hard offset shadows and tilted pill stickers on a bright colour-swept stage.</p>
+      <ul class="links">
+        <li><a href="home-desktop.html">Home, desktop</a></li>
+        <li><a href="home-mobile.html">Home, mobile</a></li>
+        <li><a href="hero-scenes.html">Hero scenes</a></li>
+      </ul>
+      <details class="more"><summary>More from A</summary>
+        <ul class="links"><li><a href="avatar-states.html">Avatar states</a></li><li><a href="chat.html">Chat states</a></li></ul>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="b-h">
+      <h2 id="b-h">B: Field notebook</h2>
+      <p class="tag">Folder: b-notebook</p>
+      <p>His work turns paper forms into live data, so the site is a well-loved field notebook and data-capture form.</p>
+      <ul class="links">
+        <li><a href="b-notebook/home-desktop.html">Home, desktop</a></li>
+        <li><a href="b-notebook/home-mobile.html">Home, mobile</a></li>
+        <li><a href="b-notebook/hero-scenes.html">Hero scenes</a></li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="c-h">
+      <h2 id="c-h">C: The line</h2>
+      <p class="tag">Folder: c-line</p>
+      <p>A transit-line map of his career. The five scenes are stations on one bright line, and the avatar rides along it.</p>
+      <ul class="links">
+        <li><a href="c-line/home-desktop.html">Home, desktop</a></li>
+        <li><a href="c-line/home-mobile.html">Home, mobile</a></li>
+        <li><a href="c-line/hero-scenes.html">Hero scenes</a></li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="d-h">
+      <h2 id="d-h">D: Programme report</h2>
+      <p class="tag">Folder: d-report</p>
+      <p>A joyful annual report with big, confident numbers. The clearest and fastest option for recruiters.</p>
+      <ul class="links">
+        <li><a href="d-report/home-desktop.html">Home, desktop</a></li>
+        <li><a href="d-report/home-mobile.html">Home, mobile</a></li>
+        <li><a href="d-report/hero-scenes.html">Hero scenes</a></li>
+      </ul>
+    </section>
+  </div>
+  <footer>Design note: <code>docs/design/alt-directions.md</code>. Some folders may not exist yet while they are being built.</footer>
+</main>
+</body>
+</html>

@@ -309,8 +309,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -321,12 +321,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: ''; position: absolute; right: -11px; bottom: 14px;
+  content: ''; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -604,13 +604,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -649,10 +650,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -1798,8 +1799,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -1810,12 +1811,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -2093,13 +2094,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -2138,10 +2140,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -3263,8 +3265,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -3275,12 +3277,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -3558,13 +3560,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -3603,10 +3606,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -4728,8 +4731,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -4740,12 +4743,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -5023,13 +5026,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -5068,10 +5072,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -6193,8 +6197,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -6205,12 +6209,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -6488,13 +6492,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -6533,10 +6538,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -7658,8 +7663,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -7670,12 +7675,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -7953,13 +7958,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -7998,10 +8004,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -9125,8 +9131,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -9137,12 +9143,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -9420,13 +9426,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -9465,10 +9472,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -10590,8 +10597,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -10602,12 +10609,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -10885,13 +10892,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -10930,10 +10938,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -12055,8 +12063,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -12067,12 +12075,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -12350,13 +12358,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -12395,10 +12404,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -13520,8 +13529,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -13532,12 +13541,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -13815,13 +13824,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -13860,10 +13870,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -14985,8 +14995,8 @@ button { font: inherit; color: inherit; }
 
 .bubble {
   position: absolute; z-index: 3;
-  top: 4%; right: 70%;
-  width: max-content; max-width: 250px;
+  top: 0; left: 0;
+  width: max-content; max-width: min(250px, 100%);
   padding: 14px 18px;
   border: var(--line) solid var(--ink);
   border-radius: 22px 22px 6px 22px;
@@ -14997,12 +15007,12 @@ button { font: inherit; color: inherit; }
   transform: rotate(-3deg);
 }
 .bubble::after {
-  content: &#x27;&#x27;; position: absolute; right: -11px; bottom: 14px;
+  content: &#x27;&#x27;; position: absolute; right: auto; left: 22px; bottom: -11px;
   width: 18px; height: 18px;
   background: var(--paper);
   border: var(--line) solid var(--ink); border-left: 0; border-bottom: 0;
   border-radius: 0 4px 0 0;
-  transform: rotate(45deg) skew(12deg, 12deg);
+  transform: rotate(135deg) skew(12deg, 12deg);
 }
 .bubble.pop { animation: pop .55s var(--spring); }
 @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-3deg); opacity: 1; } }
@@ -15280,13 +15290,14 @@ button { font: inherit; color: inherit; }
   .scene-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px 18px 20px; gap: 10px; align-content: start; }
   .avatar-stage { order: -1; height: auto; justify-items: end; place-items: start end; margin-bottom: 14px; }
   .avatar { width: 128px; border-radius: 20px; box-shadow: 4px 4px 0 var(--ink), 0 0 0 var(--pulse) var(--paper); }
-  .bubble { top: 10px; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
+  .bubble::after { left: auto; right: -11px; bottom: 14px; transform: rotate(45deg) skew(12deg, 12deg); }
+  .bubble { top: 10px; left: auto; right: 148px; max-width: min(200px, calc(100vw - 210px)); font-size: 15px; padding: 10px 14px; }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 12px; }
   .scene-copy .lede { font-size: 16px; }
   .scene-copy .actions { margin-top: 18px; }
   .scene-copy .actions .btn { padding: 10px 16px; font-size: 15px; }
-  .pills { padding: 12px 12px 0; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .pill { padding: 6px 12px; font-size: 14px; flex: none; }
+  .pills { padding: 12px 12px 0; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pill { padding: 6px 7px; font-size: 13px; flex: none; }
   .pill .swatch { display: none; }
   .panel-deco { display: none; }
   .scene-stickers { gap: 10px; margin-top: 16px; }
@@ -15325,10 +15336,10 @@ button { font: inherit; color: inherit; }
 
 /* ───────────── Mockup chrome (not part of the design) ───────────── */
 .mock-ribbon {
-  position: fixed; z-index: 90; right: 12px; bottom: 12px;
+  position: fixed; z-index: 90; left: 8px; bottom: 3px;
   display: flex; gap: 8px; align-items: center;
-  padding: 6px 8px 6px 14px; border: 2px dashed var(--ink); border-radius: 999px; background: #fff;
-  font: 600 13px/1.2 var(--body);
+  padding: 2px 4px 2px 10px; border: 1.5px dashed var(--ink); border-radius: 999px; background: #fff;
+  font: 600 11.5px/1.2 var(--body);
 }
 .mock-ribbon a { font-weight: 700; }
 .mock-ribbon button { border: 2px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 2px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }

@@ -1,0 +1,4 @@
+const { chromium, exe, open } = require('./lib');
+(async () => { const b = await chromium.launch({ executablePath: exe });
+ for (const d of ['A','B','C','D']) for (const [w,h] of [[1280,800],[1100,700]]) { const o = await open(b, d, 'home-desktop.html', { w, h }); const r = await o.p.evaluate(() => { window.scrollTo(30, 0); const x = scrollX; window.scrollTo(0,0); return { over: document.documentElement.scrollWidth - innerWidth, scrollXreachable: x, off: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed').slice(0, 4).map(e => e.tagName + '.' + e.className.toString().slice(0, 25) + ' ' + Math.round(e.getBoundingClientRect().right)) }; }); console.log(d, w, JSON.stringify(r)); await o.ctx.close(); }
+ await b.close(); })();
