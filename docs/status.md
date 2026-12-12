@@ -1,5 +1,26 @@
 # Status log
 
+## 2026-12-12 — Phase 1 mockups — combined options QA
+- Changed: QA ran all 9 criteria on options 1–3: all pass. Evidence `docs/qa/phase1-combined.md`, `docs/qa/phase1-combined/screens/` (7 files).
+- Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA pass · PM chooses an option
+- Open findings: 5 Minor: option 3 empty colour under tags (1440); option 3 titles wrap beside the pill (390); option 2 colour band stops short and long serif outcome headlines (390); focus ring on the dark "Ask me about it" button reads as a halo; mockup banner overlaps cards while scrolling. Fix in Phase 2 for the chosen option.
+- Decisions: none new
+- Blockers: Developer none · Tester none · Reviewer none · QA none · Marketer none · Lead: PM option choice, iPad clip playback check, fact confirmations
+
+## 2026-12-12 — Phase 1 mockups — combined options built
+- Changed: `mockups/e-combined/` options 1–3 (+ mobile, featured-compare.html), link block in `mockups/index.html`. Developer: no console errors, no sideways scroll at 390/1100/1280/1440, lowest contrast 5.41:1, one contrast fix (ink-soft on tang 4.85 → ink 7.72). Avatar fixes applied at build time: talk and present clips enabled, present now returns to idle, sequence guard in play(). D's non-figures ("Any number", "2 → 1") dropped.
+- Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA running · PM chooses an option
+- Open findings: none yet. Developer notes: option 3 leaves empty colour under tags next to the screenshot; real iPad clip playback not tested.
+- Decisions: none new
+- Blockers: Developer none · Tester none · Reviewer none · QA running · Marketer none · Lead: fact confirmations (PM)
+
+## 2026-12-12 — Phase 1 mockups — combined A hero + D sections started
+- Changed: PM picked A's hero and D's sections, and added talk.mp4 and present.mp4 (1280×720, 10 s, same as the others). Brief: `docs/design/combined-directions.md` (3 options that make each featured project one unit). Developer building in `mockups/e-combined/`.
+- Gates: developer in progress · tester n/a (design mockups) · reviewer n/a (design mockups) · QA screenshots after build · PM chooses an option
+- Open findings: 1 Minor carried (A About stickers scroll sideways at 1280/1100; must be fixed in these options)
+- Decisions: PM said (2026-12-12): "i like hero for A and the bottom below hero section for D ... i like the simplicity of D showing numbers only part that can seem confusing is on featured projects we have numbers and then on the other side description but they dont seem together"
+- Blockers: Developer none · Tester none · Reviewer none · QA none · Marketer none · Lead: fact confirmations still open (PM)
+
 ## 2026-12-11 — Phase 1 mockups — directions B, C, D ready for the PM
 - Changed: B `mockups/b-notebook/`, C `mockups/c-line/`, D `mockups/d-report/`, comparison page `mockups/index.html`. QA first run: A 7/8, B 8/8, C 7/8, D 7/8. Fixes: C art/text collision (Major), A bubble over the About heading (Major), A Contact pill cut off at 390, A ribbon over the chat panel, D comma touching the W plus 3 observations, B flip widening the page at 390. QA re-check: all pass, no regressions. Evidence: `docs/qa/phase1-directions.md`, `docs/qa/phase1-directions/screens/` (3.6 MB); the rest is in the git-ignored `qa-artifacts/`.
 - Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA pass · PM direction choice waiting
