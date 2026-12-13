@@ -62,6 +62,8 @@ export function createHeroController({
 
 /** Scene index for a scroll position through the pinned hero (0..1), or null outside it. */
 export function sceneIndexAt(progress: number, count: number): number | null {
+  // A track with no scroll span gives NaN or Infinity: there is no scene to pick.
+  if (!Number.isFinite(progress) || count < 1) return null;
   if (progress < -0.05 || progress > 1.05) return null;
   return Math.min(count - 1, Math.max(0, Math.floor(progress * count)));
 }
