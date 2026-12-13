@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-13 — Phase 2 — PM approved the deck
+- Changed: none (approval only). Developer briefed on `feat/phase2-rebrand` (from `redesign`), starting on opus because the work spans several modules and changes the content model.
+- Gates: design approved · developer in progress · tester, reviewer, QA, PM merge to come
+- Open findings: none new
+- Decisions: PM said (2026-12-13): "I have permissions to use the avatar, you can proceed with the recommendation". Applied to the deck's decisions: 1 motion Option A (hooks + CSS); 2 avatar clips folded into Phase 2; 4 portrait and clip rights confirmed by PM; 5 install Vitest and @playwright/test as dev dependencies. Decision 3 (facts) not answered: sixth country, "10+ production systems" and the 300+ schools attribution ship as `[PLACEHOLDER]` until the PM confirms.
+- Blockers: Lead: the three facts (PM)
+
 ## 2026-12-13 — Phase 2 — design and deck ready for the PM
 - Changed: size large (many modules, all content moves to new JSON files, font change; no new data store or personal data). Design note `docs/design/phase2-rebrand.md`, UI spec `docs/ui/phase2-home.md`, deck `docs/slides/phase2-rebrand.html`.
 - Gates: design waiting for PM approval · developer not briefed
