@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-13 — Phase 1 mockups — PM chose combined Option 2
+- Changed: PM viewed the combined options on the local server.
+- Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA pass · PM approved the design
+- Open findings: 5 Minor from QA (see 2026-12-12), fix in Phase 2 for Option 2 where they apply.
+- Decisions: PM said (2026-12-13): "Let's go with this design", then chose "Option 2 (Recommended)" when asked which option. PM chose "Commit them (Recommended)" for the avatar photo and five clips in `public/avatar/`.
+- Blockers: Lead: Phase 2 design and deck need PM approval; open decisions 2 and 3 and the fact confirmations (PM)
+
 ## 2026-12-12 — Phase 1 mockups — combined options QA
 - Changed: QA ran all 9 criteria on options 1–3: all pass. Evidence `docs/qa/phase1-combined.md`, `docs/qa/phase1-combined/screens/` (7 files).
 - Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA pass · PM chooses an option
