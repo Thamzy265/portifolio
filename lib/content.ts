@@ -160,13 +160,25 @@ function parseProject(o: Obj, path: string): Project {
     const f = obj(o.figure, `${path}.figure`);
     return { value: str(f, 'value', `${path}.figure`), caption: str(f, 'caption', `${path}.figure`) };
   })();
+  const achievements = strs(o, 'achievements', path);
+  if (figure) {
+    // A figure is a real number from the achievements: it needs a digit, and
+    // every number in it must appear in at least one achievement.
+    const numbers = figure.value.match(/\d(?:[\d.,–-]*\d)?/g);
+    if (!numbers) throw new ContentError(`${path}.figure.value must contain a number (got "${figure.value}")`);
+    for (const n of numbers) {
+      if (!achievements.some((a) => a.includes(n))) {
+        throw new ContentError(`${path}.figure.value "${figure.value}": ${n} appears in no achievement`);
+      }
+    }
+  }
   const p: Project = {
     id: str(o, 'id', path),
     title: str(o, 'title', path),
     status: oneOf(o, 'status', STATUSES, path),
     period: str(o, 'period', path),
     summary: str(o, 'summary', path),
-    achievements: strs(o, 'achievements', path),
+    achievements,
     figure,
     tags: strs(o, 'tags', path),
     screenshot: parseScreenshot(o.screenshot, `${path}.screenshot`),
