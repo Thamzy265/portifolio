@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+import bio from '../../data/bio.json';
+import projects from '../../data/projects.json';
+
+test.describe('/projects', () => {
+  test('lists every project', async ({ page }) => {
+    await page.goto('/projects');
+    for (const p of projects) {
+      const card = page.locator(`#project-${p.id}`);
+      await expect(card, p.id).toBeVisible();
+      await expect(card).toContainText(p.title);
+    }
+  });
+
+  test('contains the sections moved from the homepage', async ({ page }) => {
+    await page.goto('/projects');
+    await expect(page.locator('#showcase h2')).toHaveText(bio.showcase.title);
+    await expect(page.locator('#industries h2')).toHaveText(bio.industriesSection.title);
+    await expect(page.locator('#capabilities h2')).toHaveText(bio.capabilitiesSection.title);
+    await expect(page.locator('#experience h2')).toHaveText(bio.experienceSection.title);
+    await expect(page.locator('#industries article')).toHaveCount(bio.industries.length);
+    await expect(page.locator('#capabilities li')).toHaveCount(bio.capabilities.length);
+    await expect(page.locator('#experience li')).toHaveCount(bio.experience.length);
+    for (const e of bio.experience) await expect(page.locator('#experience')).toContainText(e.company);
+  });
+
+  test('keeps the MarketSA case study and the Akasi walkthrough', async ({ page }) => {
+    await page.goto('/projects');
+    for (const block of projects.find((p) => p.id === 'marketsa')!.caseStudy!.story) {
+      await expect(page.locator('#featured')).toContainText(block.label);
+    }
+    await expect(page.getByRole('button', { name: /^Play the walkthrough/ })).toBeVisible();
+  });
+
+  test('has one h1 and external links open safely', async ({ page }) => {
+    await page.goto('/projects');
+    await expect(page.locator('h1')).toHaveCount(1);
+    const rels = await page.locator('a[target="_blank"]').evaluateAll((as) => as.map((a) => a.getAttribute('rel')));
+    for (const r of rels) expect(r).toBe('noopener noreferrer');
+  });
+});

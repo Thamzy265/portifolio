@@ -1,0 +1,54 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/** "23,000+" → { to: 23000, suffix: "+" }. Anything that isn't a plain count returns null. */
+export function parseCount(value: string): { to: number; suffix: string } | null {
+  const m = /^([\d,]+)(\+?)$/.exec(value);
+  return m ? { to: Number(m[1].replace(/,/g, '')), suffix: m[2] } : null;
+}
+
+const fmt = (n: number) => n.toLocaleString('en-GB');
+
+/**
+ * Counts a figure up once when it scrolls into view. The server renders the
+ * final value, and reduced motion keeps it, so the number is always readable.
+ */
+export default function CountUp({ value, className, as: Tag = 'b' }: { value: string; className?: string; as?: 'b' | 'span' }) {
+  const ref = useRef<HTMLElement>(null);
+  const [text, setText] = useState(value);
+
+  useEffect(() => {
+    const count = parseCount(value);
+    const el = ref.current;
+    if (!count || !el || !('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const k = Math.min(1, (t - t0) / 1100);
+          const eased = 1 - Math.pow(1 - k, 3);
+          setText(k < 1 ? fmt(Math.round(count.to * eased)) : value);
+          if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+
+  return (
+    <Tag ref={ref as React.RefObject<HTMLElement & HTMLSpanElement>} className={className}>
+      {text}
+    </Tag>
+  );
+}

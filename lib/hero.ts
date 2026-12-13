@@ -23,7 +23,7 @@ export function createHeroController({
   onChange,
 }: {
   scenes: Scene[];
-  projects: Project[];
+  projects: Pick<Project, 'id' | 'avatarLine'>[];
   avatar: { present(): Promise<void> };
   scrollToScene: (id: SceneId) => void;
   onChange: (s: HeroState) => void;
