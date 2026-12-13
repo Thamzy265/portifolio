@@ -1,0 +1,224 @@
+{
+  "name": "William Nasoni",
+  "role": "Senior Full Stack & Mobile Developer",
+  "location": "Manchester, UK",
+  "email": "william5nasoni@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/william-nasoni",
+  "github": "https://github.com/thamzy265",
+  "cv": "/cv/William-Nasoni-CV.pdf",
+  "photo": "/profile.jpg",
+  "avatar": "/avatar/avatar.jpeg",
+  "seo": {
+    "siteUrl": "https://wnasoni.com",
+    "title": "William Nasoni — Senior Full Stack & Mobile Developer",
+    "description": "Senior Full Stack & Mobile Developer in Manchester, UK — 8 years, 10+ production systems across 6 countries. Building data-driven platforms for education, finance, and customer engagement.",
+    "keywords": ["William Nasoni", "Senior Full Stack Developer", "Mobile Developer", "Flutter", "Angular", "Node.js", "Manchester", "Software Engineer"],
+    "jobTitle": "Senior Full Stack Engineer",
+    "projectsTitle": "William Nasoni – Selected Projects",
+    "projectsDescription": "Client projects by William Nasoni, full stack engineer — national teacher and attendance systems, cash-transfer and M&E platforms across six countries, with a product walkthrough.",
+    "projectsImage": "/video/campaign-platform-poster.jpg"
+  },
+  "summary": "I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.",
+  "about": {
+    "title": "About me",
+    "paragraphs": [
+      "Software development is like being an artist: you start with nothing and build something people actually use.",
+      "I'm self-taught, and what started as a joke has turned into 8 years of delivering production systems for organisations across the world: the World Bank, Corus International, and government agencies across Africa.",
+      "What keeps me going is curiosity. That's how I've gone from Java and C# to Kotlin, Flutter, and writing JavaScript and TypeScript every day, and I'm still learning. Right now I'm exploring how to leverage AI in the products I build, because I think that's where things get interesting.",
+      "Some of my best work has come from the hardest situations: inheriting broken legacy systems, stepping into complex problems mid-flight, and delivering under pressure. That's where I'm most comfortable.",
+      "I work across the full stack and mobile (Angular, Node.js, Flutter, Vue.js, Laravel, Docker) and I adapt to whatever the project needs.",
+      "These days, I'm building a multi-campaign call-centre platform as a product, and rebuilding a cross-platform field data-capture app in Flutter."
+    ],
+    "quote": "My code has gone where I haven't, and I'm proud of that.",
+    "stack": "Web + Mobile"
+  },
+  "facts": [
+    { "value": "8", "label": "years building" },
+    { "value": "10+", "label": "production systems" },
+    { "value": "6", "label": "countries" }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "label": "Intro",
+      "colour": "#FFD23F",
+      "ink": "#161616",
+      "title": "Hi, I'm William.",
+      "body": "Senior Full Stack & Mobile Developer in Manchester. I build data-driven systems and apps across education, finance and customer engagement, from field data capture to the dashboards that make sense of it.",
+      "avatarLine": "Hi! Scroll down and I'll show you around."
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "colour": "#8BE3C0",
+      "ink": "#161616",
+      "title": "Self-taught, and 8 years in.",
+      "body": "What started as a joke turned into production systems for the World Bank, Corus International and government agencies across Africa. I'm happiest inheriting the hard problems.",
+      "avatarLine": "My code has gone where I haven't, and I'm proud of that."
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "colour": "#3355FF",
+      "ink": "#FFFFFF",
+      "title": "Things I’ve built.",
+      "body": "Call-centre platforms, national education systems and offline-first field apps. Pick one and I’ll tell you about it.",
+      "avatarLine": "Pick a project and I’ll tell you the story behind it."
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "colour": "#C9B6FF",
+      "ink": "#161616",
+      "title": "Full stack, plus mobile.",
+      "body": "Database to API to web to mobile to deployment. I adapt to whatever the project needs.",
+      "avatarLine": "Front end, back end, mobile, and the pipeline that ships them."
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "colour": "#FF6B4A",
+      "ink": "#161616",
+      "title": "Let’s talk.",
+      "body": "Have a project in mind, a role to discuss, or just want to say hi? Drop me a message. I read everything.",
+      "avatarLine": "Drop me a message. I read everything."
+    }
+  ],
+  "heroSkills": ["Angular", "React", "Vue.js", "Node.js", "PHP / Laravel", "C# / ASP.NET MVC", "Flutter / Dart", "Kotlin (Android)", "PostgreSQL / MySQL", "Docker", "AWS", "CI/CD pipelines"],
+  "featured": {
+    "title": "Featured work",
+    "intro": "Four things I’m proud of. Two are live, two I’m building right now."
+  },
+  "skills": {
+    "title": "What I work with",
+    "intro": "Database to API to web to mobile to deployment.",
+    "groups": [
+      { "group": "Frontend", "items": ["Angular", "React", "Vue.js", "JavaScript / TypeScript", "Bootstrap / Tailwind"] },
+      { "group": "Backend", "items": ["Node.js", "PHP / Laravel", "C# / ASP.NET MVC", "RESTful API design", "GraphQL"] },
+      { "group": "Mobile", "items": ["Flutter / Dart", "Java (Android)", "Kotlin (Android)"] },
+      { "group": "Databases", "items": ["MSSQL / SQL Server", "PostgreSQL / MySQL", "MongoDB"] },
+      { "group": "DevOps & tooling", "items": ["Docker", "CI/CD pipelines", "AWS", "Linux", "Git / GitHub / GitLab", "npm / Vite / Webpack"] },
+      { "group": "Ways of working", "items": ["Agile / Scrum", "UI/UX design", "Hosting & deployment"] }
+    ],
+    "attributes": ["Team player", "Excellent communicator", "Self-starter", "Strong leadership", "Problem solver", "Attention to detail"]
+  },
+  "more": {
+    "title": "More work",
+    "intro": "Client systems delivered through CGA Technologies. The code belongs to the clients, so each links to its public project page.",
+    "seeAll": "See all projects"
+  },
+  "contact": {
+    "title": "Say hi.",
+    "intro": "Have a project in mind, a role to discuss, or just want to say hi? Drop a message. I read everything.",
+    "where": "Based in Manchester, UK, working with clients worldwide."
+  },
+  "projectsPage": {
+    "title": "Selected Projects",
+    "lede": "Eight years embedded with clients across six countries, building the systems that capture data in the field and turn it into decisions.",
+    "paragraphs": [
+      "I build the apps that capture data and the dashboards and reports that turn it into information.",
+      "I run discovery with non-technical stakeholders, ship, and hand over so the client’s own team can run the system without me.",
+      "I have joined projects mid-stream and taken them to the end."
+    ],
+    "allTitle": "Every project",
+    "allIntro": "The code for client projects belongs to the clients, so each links to the public project page; my role is stated under each.",
+    "codeTitle": "Code and CV",
+    "closing": "The common thread: sit with the client, work out what they actually need, build it, and hand it over so their own team can run it."
+  },
+  "showcase": {
+    "title": "Mobile data capture, web dashboards, the works.",
+    "intro": "A typical day: a Flutter or Android app collecting data in the field, a React or Angular dashboard turning it into something people can act on, and the API and database holding it together.",
+    "points": [
+      { "label": "Field-ready mobile apps", "body": "Built for offline use and slow networks — sync when there's signal, never lose data." },
+      { "label": "Dashboards that get used", "body": "Real-time charts and reports that operations teams open every morning — not just on launch day." },
+      { "label": "One codebase, two stores", "body": "Flutter for cross-platform mobile, native Android where it earns its place." },
+      { "label": "Owned end-to-end", "body": "Database → API → web → mobile → deployment. I build the whole loop, so the pieces fit." }
+    ],
+    "logos": ["Android", "Flutter", "Angular", "Vue.js", "React", "Node.js", "Laravel", "Docker", "AWS", "PostgreSQL"]
+  },
+  "industriesSection": {
+    "title": "Where my work lives.",
+    "intro": "Three sectors where I've built and shipped production systems — each with its own constraints, and a common thread: turning data into something people can actually act on."
+  },
+  "industries": [
+    {
+      "id": "education",
+      "name": "Education",
+      "headline": { "value": "300+", "label": "Schools served" },
+      "build": "Data-management and reporting systems for ministries, schools, and development organisations — national teacher registries, school and early-childhood data platforms, and tablet-based field data collection that works in low-connectivity settings.",
+      "proof": "A national system covering 300+ schools, a paper-to-digital data platform running in 3 countries, and systems delivered for the World Bank and international education organisations."
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "headline": { "value": "3-level", "label": "Approval workflow" },
+      "build": "Payment and accounting systems — multi-level approval workflows, automated accounting-system integration, and compliant document generation such as tax certificates, bank letters, and cheques.",
+      "proof": "End-to-end payment processing with a 3-level approval workflow and automated Sage 50 integration — no manual re-entry."
+    },
+    {
+      "id": "customer-engagement",
+      "name": "Call Centre & Customer Engagement",
+      "headline": { "value": "300+", "label": "Agents served" },
+      "build": "Dynamic campaign-management platforms that let teams configure and launch new campaigns without rebuilding anything — plus call-QA, audit trails, and agent scorecards so managers can track agent performance on calls.",
+      "proof": "A platform serving 300+ agents, moved off per-PC installs into the browser so every agent runs the same version, with campaign launches cut from 3–5 days to hours."
+    }
+  ],
+  "capabilitiesSection": {
+    "title": "What I do — across all of it.",
+    "intro": "The cross-cutting work that turns up in every project, regardless of industry."
+  },
+  "capabilities": [
+    { "title": "Analytics & reporting", "body": "Dashboards, charts, and real-time reports that turn raw operational data into decisions — including replacing manual ministry report compilation with on-demand reporting." },
+    { "title": "Mobile data capture", "body": "Android and Flutter apps that collect data in the field — offline-first, low-connectivity-ready — and feed straight into the dashboards. I build both ends." },
+    { "title": "Legacy modernisation", "body": "Rebuilding outdated systems to modern standards: a Microsoft Access frontend used by 300+ agents migrated to Angular; a Java/Android platform rebuilt in Flutter, consolidating 2 codebases into 1." },
+    { "title": "Configurable platforms", "body": "Dynamic forms and configuration engines so non-technical teams run systems themselves — cutting developer involvement per campaign by ~90%." },
+    { "title": "Automation & documents", "body": "One-click generation of compliant documents and reports — Excel exports, tax certificates, cheques, formatted bank letters." },
+    { "title": "System integration", "body": "Making separate systems talk to each other (e.g. payments flowing straight into Sage 50) so data moves without manual re-entry." },
+    { "title": "End-to-end delivery", "body": "Database → API → web → mobile → deployment (Docker, CI/CD, AWS). From nothing to live, in peer-reviewed, QA-driven teams." }
+  ],
+  "experienceSection": {
+    "title": "Where I've worked."
+  },
+  "experience": [
+    {
+      "company": "CGA Technologies UK",
+      "role": "Full Stack Developer / IT Associate (Contract)",
+      "location": "Remote",
+      "period": "2020 – Present",
+      "summary": "Delivering full stack web and mobile software for clients worldwide using modern JS frameworks; CI/CD pipelines, Docker, AWS deployment, Linux server/hosting/DNS management."
+    },
+    {
+      "company": "MarketSA",
+      "role": "Full Stack Developer (Contract)",
+      "location": "Remote",
+      "period": "2024 – Jul 2026",
+      "summary": "Angular · Node.js · MSSQL · Docker. Moved a legacy Microsoft Access desktop install to browser-based Angular/Node.js front ends, plus a dynamic forms engine."
+    },
+    {
+      "company": "Computer Accountant",
+      "role": "Software Developer (Full-time)",
+      "location": "Malawi",
+      "period": "2019 – 2020",
+      "summary": "Accounting & business-management software for SME clients; SQL-driven features; UI/UX and new modules."
+    },
+    {
+      "company": "Trinitatis Tech",
+      "role": "Full Stack Web Developer (Full-time)",
+      "location": "Malawi",
+      "period": "2018 – 2019",
+      "summary": "Full stack web apps, frontend + backend APIs, database design and deployment."
+    }
+  ],
+  "selectedWorkSection": {
+    "title": "A few representative builds.",
+    "intro": "Supporting evidence, kept understated. The industries and capabilities above are the point."
+  },
+  "selectedWork": [
+    { "what": "National Teacher Management Information System", "detail": "300+ schools; real-time dashboards, teacher licensing module, and on-demand ministry reporting.", "tech": ["Vue.js", "Laravel", "GraphQL", "Docker"] },
+    { "what": "Cross-platform field data-capture app rebuild (Java/Android → Flutter)", "detail": "2 codebases consolidated into 1, adding iOS support; delivered for an international development organisation.", "tech": ["Flutter", "Dart"] },
+    { "what": "Education data-management application", "detail": "Near-real-time monitoring app, dashboard, and a Ministry-hosted community platform; delivered for the World Bank.", "tech": ["PHP", "JavaScript"] },
+    { "what": "Call-centre campaign management platform", "detail": "300+ agents moved from a per-campaign desktop install to the browser; launches cut from 3–5 days to hours; call-QA, audit, and agent scorecard modules.", "tech": ["Angular", "Node.js", "MSSQL", "Docker"] },
+    { "what": "Tablet-based early-childhood data system", "detail": "Replaced paper-based collection across 3 countries, publishing data in real time as it's collected.", "tech": ["Node.js", "Vue.js", "Android"] },
+    { "what": "Multi-tier payment system", "detail": "3-level approval workflow with automated accounting integration and document generation.", "tech": ["VB.NET", "SQL Server", "Sage 50"] }
+  ]
+}
