@@ -1,5 +1,19 @@
 # Status log
 
+## 2026-12-13 — Phase 2 — design and deck ready for the PM
+- Changed: size large (many modules, all content moves to new JSON files, font change; no new data store or personal data). Design note `docs/design/phase2-rebrand.md`, UI spec `docs/ui/phase2-home.md`, deck `docs/slides/phase2-rebrand.html`.
+- Gates: design waiting for PM approval · developer not briefed
+- Open findings: none new
+- Decisions: none new
+- Blockers: Lead: PM approval of the deck plus 5 decisions (motion approach, fold in the clips, facts, portrait rights, test tool install)
+
+## 2026-12-13 — Phase 2 — content decisions
+- Changed: none (decisions only).
+- Gates: n/a — decisions before the Phase 2 design
+- Open findings: none new
+- Decisions (PM, 2026-12-13, chosen answers word for word): projects "Mockup set + /projects (Recommended)"; old sections "Move to /projects (Recommended)"; years "8 years"; countries "Keep 6" (the sixth country is not named yet).
+- Blockers: Lead: name of the sixth country, "10+ production systems" count, 300+ schools attribution (PM); Phase 2 deck approval (PM)
+
 ## 2026-12-13 — Phase 1 mockups — PM chose combined Option 2
 - Changed: PM viewed the combined options on the local server.
 - Gates: developer pass · tester n/a (design mockups) · reviewer n/a (design mockups) · QA pass · PM approved the design

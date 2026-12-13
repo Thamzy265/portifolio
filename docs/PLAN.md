@@ -23,8 +23,8 @@
 ## Open decisions (PM)
 
 1. ~~Which design direction~~ Decided 2026-12-13: combined Option 2.
-2. Featured 4 projects and the 3 for "More work".
-3. What happens to Industries, Capabilities, Experience and Showcase (drop, fold in, or another page).
+2. ~~Featured and More~~ Decided 2026-12-13: Featured MarketSA, Akasi CRM, TMIS, 3D; More Perivoli, Wi De Ya, Social Cash Transfer; all projects stay on /projects.
+3. ~~Old sections~~ Decided 2026-12-13: Industries, Capabilities, Experience and Showcase move to /projects. Nothing deleted.
 4. ~~Avatar clips~~ Decided 2026-12-13: PM supplied all five clips (1280×720, 10 s); commit them to the repo.
 5. Chat backend route on a static Netlify site: Netlify Function proxy (recommended) or a direct call to the tunnel.
 
