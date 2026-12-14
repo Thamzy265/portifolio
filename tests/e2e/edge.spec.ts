@@ -210,6 +210,31 @@ test.describe('avatar failures', () => {
     }
   });
 
+  test('when play() is refused (iPhone Low Power Mode) the avatar leaves "wake" and no paused frame covers the still (F2)', async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = function () {
+        return Promise.reject(new DOMException('play() refused', 'NotAllowedError'));
+      };
+    });
+    await goHome(page);
+    await pill(page, 'About').click();
+    await expect.poll(() => page.locator('.avatar').getAttribute('data-state'), { timeout: 6000 }).not.toBe('wake');
+    await expect(page.locator('.avatar video.show')).toHaveCount(0);
+    await expect(page.getByRole('img', { name: 'William Nasoni, illustrated portrait' })).toBeVisible();
+    await pill(page, 'Skills').click();
+    await expect(page.locator('.bubble')).toHaveText(scenes[3].avatarLine);
+  });
+
+  test('when a clip request never answers the avatar leaves "wake" after the clip timeout and shows the still (F2)', async ({ page }) => {
+    await page.route('**/avatar/*.mp4', () => {}); // never answered
+    await goHome(page);
+    await pill(page, 'About').click();
+    await expect(page.locator('.avatar')).toHaveAttribute('data-state', 'wake');
+    await expect.poll(() => page.locator('.avatar').getAttribute('data-state'), { timeout: 15_000 }).not.toBe('wake');
+    await expect(page.locator('.avatar video.show')).toHaveCount(0);
+    await expect(page.getByRole('img', { name: 'William Nasoni, illustrated portrait' })).toBeVisible();
+  });
+
   test('a failed first load does not freeze the hero page itself', async ({ page }) => {
     await page.route('**/avatar/*.mp4', (r) => r.abort());
     const errors: string[] = [];

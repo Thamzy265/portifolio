@@ -8,49 +8,75 @@ export type AvatarHandle = Pick<AvatarMachine, 'wake' | 'present' | 'talk' | 'st
 
 const clipSrc = (name: AvatarState) => `/avatar/${name}.mp4`;
 
+/** A clip that is not playing this long after it was asked for counts as failed. */
+export const CLIP_TIMEOUT_MS = 8000;
+
 /**
  * Two stacked videos crossfade between clips; the still portrait sits under them.
  * Reduced motion: no clip is ever loaded, so only the still shows.
+ * A clip only shows once it is really playing. If it fails to load, play() is
+ * refused (autoplay blocked, iPhone Low Power Mode) or it is still not playing
+ * after CLIP_TIMEOUT_MS, the still stands in and onEnded falls back to a timer,
+ * so the state machine keeps moving.
  */
 function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolean): AvatarPlayer {
   let front = 0;
   let seq = 0; // newest play() wins: a slow, stale clip must not flip the videos
-  let failed = false; // the newest clip could not load: the still stands in for it
+  let failed = false; // the newest clip could not play: the still stands in for it
+  let blocked = false; // the browser refuses to play video: stop loading clips
 
   return {
     play(name, loop) {
-      if (reduced) {
+      if (reduced || blocked) {
         vids.forEach((v) => v.classList.remove('show'));
+        failed = blocked;
         return Promise.resolve();
       }
       const back = vids[1 - front];
       const mine = ++seq;
       return new Promise<void>((resolve) => {
-        const go = () => {
-          if (mine !== seq) return resolve();
-          failed = false;
-          back.play().catch(() => {});
-          back.classList.add('show');
-          vids[front].classList.remove('show');
-          front = 1 - front;
+        let done = false;
+        const finish = (ok: boolean) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          back.removeEventListener('canplay', onCanPlay);
+          back.removeEventListener('error', onError);
+          if (mine !== seq) return resolve(); // a newer clip took over
+          if (ok) {
+            failed = false;
+            back.classList.add('show');
+            vids[front].classList.remove('show');
+            front = 1 - front;
+          } else {
+            failed = true;
+            vids.forEach((v) => v.classList.remove('show'));
+            back.pause();
+          }
           resolve();
         };
+        const onCanPlay = () => {
+          back.play().then(
+            () => finish(true),
+            (e: unknown) => {
+              if (e instanceof DOMException && e.name === 'NotAllowedError') blocked = true;
+              finish(false);
+            },
+          );
+        };
+        const onError = () => finish(false);
+        const timer = setTimeout(() => {
+          finish(false);
+          // Stop the stalled download; the next play() sets a new src.
+          if (mine === seq) {
+            back.removeAttribute('src');
+            back.load();
+          }
+        }, CLIP_TIMEOUT_MS);
         back.loop = loop;
         back.src = clipSrc(name);
-        back.addEventListener('canplay', go, { once: true });
-        back.addEventListener(
-          'error',
-          () => {
-            // A clip that 404s or aborts falls back to the still, and onEnded
-            // below still ends the step, so the state machine keeps moving.
-            if (mine === seq) {
-              failed = true;
-              vids.forEach((v) => v.classList.remove('show'));
-            }
-            resolve();
-          },
-          { once: true },
-        );
+        back.addEventListener('canplay', onCanPlay);
+        back.addEventListener('error', onError);
         back.load();
       });
     },
