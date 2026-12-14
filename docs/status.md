@@ -1,5 +1,19 @@
 # Status log
 
+## 2026-12-14 — Phase 2 — reviewer re-check: approve with notes
+- Changed: reviewer re-check. F1–F13 and the F14 header link fixed; regression tests confirmed failing on the old code. Check command passes (Vitest 126, Playwright 132).
+- Gates: developer small round next (N1–N3) · tester pass · reviewer approve with notes · QA after · PM merge waiting
+- Open findings: 4 Low new: N1 contact form fails on Safari before 16 (no AbortSignal.timeout); N2 placeholder in the SEO/social description; N3 rare pause race in the avatar; N4 avatar stays on still if it woke before the first interaction (Later line added). Cleanup: substring figure match, failure path doesn't pause, serve-out path with spaces. Dependencies: D1 eslint chain (dev only) and D2 next 15.1.4 (pre-existing) added as dated tasks in docs/PLAN.md. UI spec h1 line updated.
+- Decisions: none new
+- Blockers: Lead (PM): facts, statuses, removed content, ffmpeg, next upgrade approval
+
+## 2026-12-14 — Phase 2 — developer fix round 2
+- Changed: 15 commits (6cd07dd..9bf0432) fixing F1–F13 and the header Projects link (F14 partial). Check command exit 0: Vitest 126/126, Playwright 132/132. vitest 4.1.12 (tinypool gone). Later line added by developer: avatar step stuck when a clip stalls after starting (trigger: one report of >20 s in wake/present).
+- Gates: developer pass · tester pass (round 1) · reviewer re-check running · QA after · PM merge waiting
+- Open findings: npm audit dev-only eslint 9.17 / typescript-eslint chain (cross-spawn critical, brace-expansion and js-yaml high); prod next 15.1.4 (pre-existing). Awaiting the reviewer on how to handle them.
+- Decisions: none new. The PM stopped the mockup server on port 8000.
+- Blockers: Lead (PM): F5 statuses, F6 facts, F14 removed content, clip re-encoding (ffmpeg), next upgrade
+
 ## 2026-12-14 — Phase 2 — reviewer: block
 - Changed: reviewer branch review. Check command passes. Verdict: block, 14 findings.
 - Gates: developer fix round 2 (escalated to high effort, per the escalation rule) · tester pass · reviewer block · QA after · PM merge waiting

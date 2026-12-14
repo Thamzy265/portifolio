@@ -46,7 +46,7 @@ flowchart LR
 
 ## Accessibility notes
 
-- **Landmarks:** `header`, `nav`, `main` and `footer`. There is one `h1` (the name in the Intro scene) and each section has an `h2`.
+- **Landmarks:** `header`, `nav`, `main` and `footer`. There is one `h1`: a visually hidden "name, role" (changed 2026-12-14 after review F7); scene titles are `h2` and each section has an `h2`.
 - **Keyboard:**
   - Tab order is skip link, nav, pills, sections, then form.
   - Arrow keys move between pills.

@@ -31,6 +31,11 @@
 - [ ] Phase 5: voice (STT, TTS)
 - [ ] Phase 6: hosting docs (Ollama, whisper, TTS, Cloudflare Tunnel)
 
+## Tasks (dated)
+
+- [ ] Upgrade eslint 9.17 chain to the non-breaking fix (eslint 9.39.x + typescript-eslint) — reviewer D1 (dev-only advisories: cross-spawn, brace-expansion, js-yaml, minimatch) — owner: developer — due 2026-12-21
+- [ ] Upgrade next 15.1.4 to the latest 15.5.x — reviewer D2 (pre-existing advisories incl. GHSA-9qr9-h5gf-34mp; static export not affected, `next dev`/`next start` are) — owner: developer — due before the next release to main. Until then run `npm run dev` bound to 127.0.0.1 only. Needs PM OK (asked 2026-12-14).
+
 ## Open decisions (PM)
 
 1. ~~Which design direction~~ Decided 2026-12-13: combined Option 2.
@@ -41,4 +46,6 @@
 
 ## Later
 
-- Avatar: end a wake or present step when its clip stalls after it has started playing (today only clips that never start are timed out, F2) — rare, and the still or last frame stays on screen meanwhile — trigger: one report from QA, the PM or a visitor of the avatar staying in "wake" or "present" for more than 20 s — noted 2026-12-14 by developer
+- Avatar: replay the current state's clip when clips arm after a wake that happened before the first interaction (N4) — cosmetic, the still shows until the next scene change — trigger: one report of the avatar showing the still after interaction for more than one scene — noted 2026-12-14 by lead
+
+- Avatar: end a wake or present step when its clip stalls after it has started playing (today only clips that never start are timed out, F2) — rare; while stuck in wake, later scene changes don't move the avatar until 60 s pass with no scene change (scenes and bubble still work), and the still or last frame stays on screen meanwhile — trigger: one report from QA, the PM or a visitor of the avatar staying in "wake" or "present" for more than 20 s — noted 2026-12-14 by developer
