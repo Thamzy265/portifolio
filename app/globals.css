@@ -286,8 +286,9 @@ ul { margin: 0; padding: 0; }
 .contact-links .actions { margin-top: 6px; }
 
 /* Avatar. From 1100px the bubble sits on the avatar's top edge in the side column. */
-.hero-side { position: relative; min-height: 0; display: grid; }
-.avatar-stage { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; height: 100%; }
+.hero-side { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+/* min-width: 0 keeps a playing clip's 1280x720 intrinsic size from widening the column (QA B1). */
+.avatar-stage { position: relative; min-width: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; height: 100%; }
 .avatar-stage .bubble { position: relative; align-self: flex-start; margin-bottom: -14px; }
 .avatar {
   --pulse: 0px;
@@ -304,7 +305,7 @@ ul { margin: 0; padding: 0; }
   overflow: hidden;
 }
 .avatar img, .avatar video {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: 100%;
   object-fit: cover; object-position: 50% 62%;
 }
 /* Alt text shows on the tinted background if the portrait fails to load. */
@@ -426,7 +427,7 @@ ul { margin: 0; padding: 0; }
 .more-all { margin-top: 32px; }
 
 /* Contact block, full width */
-.contact { margin-top: clamp(64px, 8vw, 112px); background: var(--tang); border-top: 3px solid var(--ink); border-radius: 44px 44px 0 0; padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 100px); }
+.contact { margin-top: clamp(64px, 8vw, 112px); background: var(--tang); border: 3px solid var(--ink); border-bottom: 0; /* full border so the ink line keeps its 3px round the curved corners */ border-radius: 44px 44px 0 0; padding: clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 100px); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; }
 .contact h2 { font-size: clamp(88px, 15vw, 230px); line-height: .84; letter-spacing: -.045em; }
 .contact .intro { font-size: 21px; max-width: 34ch; margin-top: 40px; }
@@ -455,6 +456,7 @@ ul { margin: 0; padding: 0; }
 
 /* Footer */
 .site-footer { background: var(--ink); color: var(--paper); padding: 24px 0 32px; }
+.site-footer .credit { display: block; font-weight: 500; font-size: 15px; }
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-weight: 600; }
 .site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .site-footer a { display: inline-flex; min-height: 44px; align-items: center; }
@@ -611,6 +613,37 @@ ul { margin: 0; padding: 0; }
   .contact h2 { font-size: 72px; }
 }
 
+/* Short phone screens (QA B3): a smaller avatar and type steps so every
+   scene's last line stays on the first screen. */
+@media (max-width: 860px) and (max-height: 700px) {
+  .hero-sticky { padding: 8px 0 10px; }
+  .pills { padding-top: 8px; }
+  .hero-side { margin-top: 58px; }
+  .avatar { width: 84px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .bubble { top: 4px; right: 98px; max-width: calc(100vw - 150px); font-size: 13px; line-height: 1.3; padding: 7px 10px; border-radius: 16px 16px 5px 16px; }
+  .bubble::after { width: 14px; height: 14px; right: -9px; bottom: 10px; }
+  .scene-body { padding: 118px 16px 12px; }
+  .scene-copy h1, .scene-copy h2 { font-size: clamp(28px, 8.6vw, 40px); margin-bottom: 8px; }
+  .underline-doodle { display: none; }
+  .scene-copy .lede { font-size: 15px; line-height: 1.45; }
+  .scene-copy .actions { margin-top: 12px; gap: 8px; }
+  .scene-copy .actions .btn { padding: 7px 14px; font-size: 14px; }
+  .scene-stickers { margin-top: 12px; gap: 8px; }
+  .scene-stickers .sticker { font-size: 13px; padding: 4px 10px; }
+  .scene-stickers .sticker b { font-size: 16px; }
+  .mini-projects { margin-top: 10px; gap: 6px; }
+  .mini-projects button { padding: 6px 8px; font-size: 13px; }
+  .skill-chips { margin-top: 10px; gap: 5px; }
+  .skill-chips .tag { font-size: 12px; padding: 2px 8px; }
+  .contact-links { margin-top: 12px; gap: 6px; }
+  .contact-links .email { font-size: 19px; }
+}
+@media (max-width: 860px) and (max-height: 600px) {
+  .scene-copy .lede { font-size: 14px; line-height: 1.4; }
+  .scene-copy h1, .scene-copy h2 { font-size: clamp(26px, 8vw, 34px); }
+  /* Status is still shown on each Featured row below the hero. */
+  .mini-projects .sticker { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .sweep.go { transition: none; }
