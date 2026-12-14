@@ -630,7 +630,7 @@ ul { margin: 0; padding: 0; }
   .underline-doodle { display: none; }
   .scene-copy .lede { font-size: 15px; line-height: 1.45; }
   .scene-copy .actions { margin-top: 12px; gap: 8px; }
-  .scene-copy .actions .btn { padding: 7px 14px; font-size: 14px; }
+  .scene-copy .actions .btn { min-height: 44px; padding: 6px 14px; font-size: 14px; }
   .scene-stickers { margin-top: 12px; gap: 8px; }
   .scene-stickers .sticker { font-size: 13px; padding: 4px 10px; }
   .scene-stickers .sticker b { font-size: 16px; }

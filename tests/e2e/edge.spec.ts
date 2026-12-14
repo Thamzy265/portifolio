@@ -469,21 +469,42 @@ test.describe('accessibility', () => {
     });
   }
 
+  const targetSizes = (page: Page) =>
+    page.evaluate(() => {
+      const box = (e: HTMLElement) => e.getBoundingClientRect();
+      const name = (e: HTMLElement) => `${e.tagName}.${e.className} ${(e.textContent ?? '').trim().slice(0, 24)}`;
+      const small = [...document.querySelectorAll<HTMLElement>('button, input:not([type=hidden]), textarea, nav a, .btn, .pill')]
+        .filter((e) => !e.closest('.hp') && !e.classList.contains('skip'))
+        .map((e) => ({ n: name(e), w: box(e).width, h: box(e).height }))
+        .filter((x) => x.w > 0 && (x.w < 24 || x.h < 24)); // w=0: collapsed menu items
+      const short = [...document.querySelectorAll<HTMLElement>('.pill, .btn, form button')]
+        .map((e) => ({ n: name(e), h: box(e).height }))
+        .filter((x) => x.h < 44);
+      return { small, short };
+    });
+
   test('interactive controls are at least 24x24 CSS px (2.5.8), and 44px high on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await goHome(page);
-    const small = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('button, input:not([type=hidden]), textarea, nav a, .btn, .pill')]
-        .filter((e) => !e.closest('.hp') && !e.classList.contains('skip'))
-        .map((e) => ({ n: `${e.tagName}.${e.className} ${(e.textContent ?? '').trim().slice(0, 24)}`, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height }))
-        .filter((x) => x.w > 0 && (x.w < 24 || x.h < 24)), // w=0: collapsed menu items
-    );
+    const { small, short } = await targetSizes(page);
     expect(small).toEqual([]);
-    const short = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('.pill, .btn, form button')].map((e) => ({ n: (e.textContent ?? '').trim().slice(0, 24), h: e.getBoundingClientRect().height })).filter((x) => x.h < 44),
-    );
     expect(short, 'phone targets under 44px high').toEqual([]);
   });
+
+  for (const [w, h] of [[390, 667], [320, 568]] as const) {
+    for (const label of ['Intro', 'Projects', 'Contact']) {
+      test(`${w}x${h} ${label} scene: controls at least 24x24, buttons and pills 44px high (F8)`, async ({ page }) => {
+        await page.setViewportSize({ width: w, height: h });
+        await goHome(page);
+        await pill(page, label).click();
+        await expect(pill(page, label)).toHaveAttribute('aria-current', 'true');
+        await page.waitForTimeout(500);
+        const { small, short } = await targetSizes(page);
+        expect(small).toEqual([]);
+        expect(short, 'phone targets under 44px high').toEqual([]);
+      });
+    }
+  }
 
   test('form fields have labels and every error is announced via aria-describedby', async ({ page }) => {
     await goHome(page);
