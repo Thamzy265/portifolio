@@ -108,7 +108,8 @@ describe('data/bio.json', () => {
   it('the unconfirmed "production systems" count is a [PLACEHOLDER] everywhere (F6)', () => {
     const fact = bio.facts.find((f) => /production systems/.test(f.label))!;
     expect(fact.value).toMatch(/^\[PLACEHOLDER: [^\]]+\]$/);
-    expect(bio.seo.description).toMatch(/\[PLACEHOLDER: [^\]]+\] production systems/);
+    // Search and share previews don't carry the count at all until it is confirmed (N2).
+    expect(bio.seo.description).not.toMatch(/production systems/);
     expect(JSON.stringify(bioJson)).not.toMatch(/10\+/);
   });
 
@@ -121,6 +122,10 @@ describe('data/bio.json', () => {
     expect(edu.headline.value).toMatch(/^\[PLACEHOLDER: [^\]]+\]$/);
     expect(edu.proof).toMatch(/\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
     expect(bio.selectedWork[0].detail).toMatch(/^\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
+  });
+
+  it('search and share text (meta, Open Graph, Twitter) has no [PLACEHOLDER] (N2)', () => {
+    for (const [k, v] of Object.entries(bio.seo)) expect(JSON.stringify(v), `seo.${k}`).not.toMatch(/PLACEHOLDER/);
   });
 
   it('keeps the sections that move to /projects', () => {
