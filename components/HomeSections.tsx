@@ -1,4 +1,4 @@
-import type { Bio, Project } from '@/lib/content';
+import { figureNumbers, type Bio, type Project } from '@/lib/content';
 import CountUp from './CountUp';
 import Icon from './Icon';
 import Screenshot from './Screenshot';
@@ -46,7 +46,11 @@ export function About({ bio }: { bio: Bio }) {
 
 /** Option 2: the number is the headline. No real number → the first achievement is the headline. */
 function FeaturedRow({ p, i }: { p: Project; i: number }) {
-  const rest = p.achievements.slice(1);
+  // The headline stands in for the first achievement only when it is that
+  // achievement: no figure, or a figure whose numbers all come from it.
+  const first = p.achievements[0];
+  const headlineIsFirst = !p.figure || figureNumbers(p.figure.value).every((n) => first.includes(n));
+  const rest = headlineIsFirst ? p.achievements.slice(1) : p.achievements;
   const isCount = p.figure && /^[\d,]+\+?$/.test(p.figure.value);
   return (
     <article className="row2" id={`project-${p.id}`} style={{ '--c': BANDS[i % BANDS.length] } as React.CSSProperties} aria-labelledby={`p-${p.id}`}>

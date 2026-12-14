@@ -111,6 +111,9 @@ export type Bio = {
   selectedWork: { what: string; detail: string; tech: string[] }[];
 };
 
+/** The numbers in a figure value: "23,000+" → ["23,000"], "3–5" → ["3–5"]. */
+export const figureNumbers = (value: string): string[] => value.match(/\d(?:[\d.,–-]*\d)?/g) ?? [];
+
 /** An unconfirmed fact, written as `[PLACEHOLDER: …]` until the PM confirms it. */
 export const isPlaceholder = (v: string) => /^\[PLACEHOLDER: [^\]]*\]$/.test(v.trim());
 
@@ -169,8 +172,8 @@ function parseProject(o: Obj, path: string): Project {
   if (figure) {
     // A figure is a real number from the achievements: it needs a digit, and
     // every number in it must appear in at least one achievement.
-    const numbers = figure.value.match(/\d(?:[\d.,–-]*\d)?/g);
-    if (!numbers) throw new ContentError(`${path}.figure.value must contain a number (got "${figure.value}")`);
+    const numbers = figureNumbers(figure.value);
+    if (numbers.length === 0) throw new ContentError(`${path}.figure.value must contain a number (got "${figure.value}")`);
     for (const n of numbers) {
       if (!achievements.some((a) => a.includes(n))) {
         throw new ContentError(`${path}.figure.value "${figure.value}": ${n} appears in no achievement`);
