@@ -1,5 +1,26 @@
 # Status log
 
+## 2026-12-14 — Phase 2 — developer fix round 1
+- Changed: commits 42d67c6 (B4), 57a8d1a (B5), 4238481 (B2), 049783a (B1, B3, contact border), 4d946a9 (footer credit restored). Check command exit 0: Vitest 112/112, Playwright 109/109.
+- Gates: developer pass · tester findings fixed (all repros pass) · reviewer next · QA · PM merge waiting
+- Open findings: none open from the tester. Developer design call: mini-project status stickers hidden on phones ≤600px tall.
+- Decisions: none new
+- Blockers: Lead (PM): removed content (stat, hero drawing, intro-video setting), "Shipped" statuses, two facts, sixth country
+
+## 2026-12-13 — Phase 2 — tester hand-off
+- Changed: tester commit e2c8352: 152 new tests (78 unit, 74 e2e). Suite: Vitest 109 pass / 3 fail, Playwright 100 pass / 9 fail; all failures are intentional repros.
+- Gates: developer fixing · tester findings open · reviewer next · QA · PM merge waiting
+- Open findings: 3 Major: B1 sideways scroll at ≥1101px while a clip shows; B2 a failed clip leaves the avatar stuck in "wake"; B3 short phones (320×640, 320×568, 390×667) cut off scene content. 3 Minor: B4 figure validation doesn't check achievements; B5 NaN scene index when the track has no scroll span; Impeccable hook: border on rounded Contact corners. Sent back to the developer (same effort, first fix round).
+- Decisions: none new
+- Blockers: Tester none · Lead (PM): removed content, "Shipped" statuses, the two facts, the sixth country
+
+## 2026-12-13 — Phase 2 — developer hand-off
+- Changed: 5 commits on `feat/phase2-rebrand` (data JSON + validators, avatar state machine, hero controller, homepage + /projects rebuild, clips committed, lib/site.ts removed after move). Check command exit 0: lint clean, build OK, Vitest 34 passed, Playwright 32 passed. Tailwind, postcss, autoprefixer and lucide-react uninstalled (unused after the CSS port); vitest pinned 3.2.7.
+- Gates: developer pass · tester next · reviewer · QA · PM merge waiting
+- Open findings: developer-reported risks: Intro buttons cut off at 320×640; avatar shadow past content width at 1440 (no scroll).
+- Decisions: none new. Lead brief conflicted with the 2026-12-13 entry on "10+ production systems" / "300+ schools": developer kept the existing live wording (lead brief); PM to confirm.
+- Blockers: Lead (PM): content removed without PM approval — footer line "Designed & built by William Nasoni", the "Web + Mobile" stat (kept in JSON, not shown), the decorative hero illustration, the unused IntroVideo placeholder; 6 projects set to "Shipped" by assumption (MESIP, PROSPER, MEL, Perivoli, Wi De Ya, SCTP); 3 new avatarLines (MESIP, PROSPER, MEL); facts.
+
 ## 2026-12-13 — Phase 2 — PM approved the deck
 - Changed: none (approval only). Developer briefed on `feat/phase2-rebrand` (from `redesign`), starting on opus because the work spans several modules and changes the content model.
 - Gates: design approved · developer in progress · tester, reviewer, QA, PM merge to come
