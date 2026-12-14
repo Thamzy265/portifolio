@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-14 — Phase 2 — QA pass, waiting for PM merge approval
+- Changed: reviewer narrow re-check approved N1–N3 and cleanup (6 commits e1b283d..dab1e7b), check command passes (Vitest 129, Playwright 136). QA: 9/9 criteria pass; evidence `docs/qa/phase2.md`, `docs/qa/phase2/screens/` (12 files), video `qa-artifacts/phase2/video/phase2-main-flow.webm` (git-ignored). LCP on throttled mobile 1.55–2.15 s.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`)
+- Open findings: none blocking. Carried: D1 eslint (due 2026-12-21), D2 next upgrade (before release to main), N4 Later line. QA info: 1.26 MB mobile load without clips; real Netlify form delivery and real iOS playback not observed.
+- Decisions: none new
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; facts, statuses, removed content, ffmpeg, next upgrade
+
 ## 2026-12-14 — Phase 2 — reviewer re-check: approve with notes
 - Changed: reviewer re-check. F1–F13 and the F14 header link fixed; regression tests confirmed failing on the old code. Check command passes (Vitest 126, Playwright 132).
 - Gates: developer small round next (N1–N3) · tester pass · reviewer approve with notes · QA after · PM merge waiting
