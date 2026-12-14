@@ -157,7 +157,8 @@ test.describe('without JavaScript', () => {
 
   test('the Intro scene and every section below it are rendered and readable', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText(scenes[0].title);
+    await expect(page.locator('h1')).toHaveText(`${bio.name}, ${bio.role}`);
+    await expect(page.locator('#scene-title')).toHaveText(scenes[0].title);
     await expect(page.locator('.bubble')).toContainText(scenes[0].avatarLine);
     await expect(page.getByRole('link', { name: 'Download CV' }).first()).toBeVisible();
     for (const id of ['about', 'work', 'skills', 'more', 'contact']) {

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { isPlaceholder, type Bio, type Project, type Scene, type SceneId } from '@/lib/content';
 
 /** Only what the hero needs, so the client bundle doesn't carry the whole bio. */
-export type HeroBio = Pick<Bio, 'scenes' | 'facts' | 'heroSkills' | 'email' | 'linkedin' | 'github' | 'cv' | 'avatar'>;
+export type HeroBio = Pick<Bio, 'name' | 'role' | 'scenes' | 'facts' | 'heroSkills' | 'email' | 'linkedin' | 'github' | 'cv' | 'avatar'>;
 export type HeroProject = Pick<Project, 'id' | 'title' | 'status' | 'avatarLine' | 'placement'>;
 import { createHeroController, nextPillIndex, sceneIndexAt, type From, type HeroState } from '@/lib/hero';
 import Avatar, { type AvatarHandle } from './Avatar';
@@ -30,10 +30,9 @@ function SceneCopy({ scene, bio, featured, project, onProject }: {
   project: string | null;
   onProject: (id: string) => void;
 }) {
-  const H = scene.id === 'intro' ? 'h1' : 'h2';
   return (
     <>
-      <H id="scene-title">{scene.title}</H>
+      <h2 id="scene-title">{scene.title}</h2>
       {scene.id === 'intro' && (
         <svg className="underline-doodle" viewBox="0 0 330 22" aria-hidden="true">
           <path d="M3 14c22-10 40 8 62 0s40-10 62 0 40 9 62 0 40-10 62 0 40 8 62-2" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
@@ -274,6 +273,8 @@ export default function Hero({ bio, projects }: { bio: HeroBio; projects: HeroPr
 
   return (
     <section className="hero-track" id="top" aria-label="Introduction" ref={track}>
+      {/* The page's one h1 stays put while the scene titles (h2) change. */}
+      <h1 className="sr-only">{`${bio.name}, ${bio.role}`}</h1>
       <div className="hero-sticky">
         <div className="wrap hero-grid">
           <div className="panel" ref={panel} style={{ '--scene': scenes[0].colour, '--fg': scenes[0].ink } as React.CSSProperties}>

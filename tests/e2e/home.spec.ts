@@ -25,8 +25,22 @@ test.describe('hero scenes', () => {
     await goHome(page);
     await expect(pills(page)).toHaveCount(5);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText(scenes[0].title);
+    await expect(page.locator('h1')).toHaveText(`${bio.name}, ${bio.role}`);
+    await expect(page.locator('#scene-title')).toHaveText(scenes[0].title);
     await expect(bubble(page)).toHaveText(scenes[0].avatarLine);
+  });
+
+  test('the page keeps exactly one h1 (name and role) after a scene change and at the bottom of the page (F7)', async ({ page }) => {
+    await goHome(page);
+    const h1 = page.locator('h1');
+    await page.evaluate(() => (window as unknown as { showScene: (id: string) => void }).showScene('about'));
+    await expect.poll(() => currentScene(page)).toBe('about');
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText(`${bio.name}, ${bio.role}`);
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(300);
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText(`${bio.name}, ${bio.role}`);
   });
 
   test('every scene is reachable by its pill', async ({ page }) => {

@@ -13,7 +13,7 @@ export default function Home() {
       <SiteHeader home name={bio.name} avatar={bio.avatar} />
       <main id="main">
         <Hero
-          bio={{ scenes: bio.scenes, facts: bio.facts, heroSkills: bio.heroSkills, email: bio.email, linkedin: bio.linkedin, github: bio.github, cv: bio.cv, avatar: bio.avatar }}
+          bio={{ name: bio.name, role: bio.role, scenes: bio.scenes, facts: bio.facts, heroSkills: bio.heroSkills, email: bio.email, linkedin: bio.linkedin, github: bio.github, cv: bio.cv, avatar: bio.avatar }}
           projects={projects.map(({ id, title, status, avatarLine, placement }) => ({ id, title, status, avatarLine, placement }))}
         />
         <About bio={bio} />
