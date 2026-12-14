@@ -34,7 +34,10 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
     play(name, loop) {
       if (reduced || blocked || !armed) {
         seq++; // a clip still loading must not show up later
-        vids.forEach((v) => v.classList.remove('show'));
+        vids.forEach((v) => {
+          v.classList.remove('show');
+          v.pause();
+        });
         failed = !reduced; // onEnded falls back to its timer
         return Promise.resolve();
       }
@@ -55,9 +58,11 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
             back.classList.add('show');
             old.classList.remove('show');
             front = 1 - front;
-            // Once the 0.45 s crossfade is over, the hidden clip stops playing.
+            // Once the 0.45 s crossfade is over, the hidden clip stops playing,
+            // unless a newer play() has started since: it may be starting a clip on
+            // that very element, and pausing it would leave a frozen frame.
             setTimeout(() => {
-              if (!old.classList.contains('show')) old.pause();
+              if (seq === mine && !old.classList.contains('show')) old.pause();
             }, 500);
           } else {
             failed = true;

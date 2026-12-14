@@ -351,6 +351,29 @@ test.describe('avatar clips and data use (F3)', () => {
     const hidden = await page.locator('.avatar video:not(.show)').evaluateAll((vs) => vs.map((v) => ({ src: (v as HTMLVideoElement).currentSrc.split('/').pop(), paused: (v as HTMLVideoElement).paused })));
     expect(hidden).toEqual([{ src: 'idle.mp4', paused: true }]);
   });
+
+  test('a new clip that starts within the 0.5 s crossfade is not paused by the old clip\'s timer (N3)', async ({ page }) => {
+    test.setTimeout(60_000);
+    // play() resolves 700 ms after playback starts, so the next clip is still
+    // starting on the faded-out element when its 0.5 s pause timer fires.
+    await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        return play.call(this).then(() => new Promise<void>((r) => setTimeout(r, 700)));
+      };
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goHome(page);
+    const shown = () => page.locator('.avatar video.show').evaluateAll((vs) => vs.map((v) => ({ src: (v as HTMLVideoElement).currentSrc.split('/').pop(), paused: (v as HTMLVideoElement).paused })));
+    await pill(page, 'About').click();
+    await expect.poll(() => page.locator('.avatar').getAttribute('data-state'), { timeout: 30_000 }).toBe('idle');
+    await expect.poll(shown, { timeout: 10_000 }).toEqual([{ src: 'idle.mp4', paused: false }]);
+    await pill(page, 'Skills').click(); // present on the other element; idle's pause timer starts when it shows
+    await expect.poll(shown, { timeout: 10_000, intervals: [20] }).toEqual([{ src: 'present.mp4', paused: false }]);
+    await pill(page, 'Contact').click(); // present again, on the element the timer is about to pause
+    await page.waitForTimeout(1500);
+    expect(await shown()).toEqual([{ src: 'present.mp4', paused: false }]);
+  });
 });
 
 const SHORT: [number, number][] = [
