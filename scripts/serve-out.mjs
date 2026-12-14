@@ -4,8 +4,9 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.env.SERVE_ROOT ? resolve(process.env.SERVE_ROOT) + sep : new URL('../out/', import.meta.url).pathname;
+const ROOT = process.env.SERVE_ROOT ? resolve(process.env.SERVE_ROOT) + sep : fileURLToPath(new URL('../out/', import.meta.url));
 const PORT = Number(process.argv[2] || process.env.PORT || 4321);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',

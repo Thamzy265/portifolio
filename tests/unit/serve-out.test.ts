@@ -1,7 +1,7 @@
 // scripts/serve-out.mjs serves the static export to the e2e tests. Bad input must
 // get an HTTP error, never crash the server, and ranges must follow RFC 9110.
 import { spawn, type ChildProcess } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -75,5 +75,34 @@ describe('scripts/serve-out.mjs (F13)', () => {
     const r = await get('/clip.txt', { range: 'bytes=50-' });
     expect(r.status).toBe(416);
     expect(r.headers.get('content-range')).toBe('bytes */20');
+  });
+});
+
+describe('scripts/serve-out.mjs default root (cleanup)', () => {
+  it('serves out/ next to the script even when the path has a space in it', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'serve out '));
+    try {
+      mkdirSync(join(root, 'scripts'));
+      mkdirSync(join(root, 'out'));
+      copyFileSync('scripts/serve-out.mjs', join(root, 'scripts', 'serve-out.mjs'));
+      writeFileSync(join(root, 'out', 'index.html'), 'home');
+      const port = await freePort();
+      const env = { ...process.env };
+      delete env.SERVE_ROOT;
+      const child = spawn(process.execPath, [join(root, 'scripts', 'serve-out.mjs'), String(port)], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+      try {
+        await new Promise<void>((resolve, reject) => {
+          child.stdout!.on('data', (d) => String(d).includes('Serving') && resolve());
+          child.on('exit', (code) => reject(new Error(`server exited ${code}`)));
+        });
+        const r = await fetch(`http://127.0.0.1:${port}/`);
+        expect(r.status).toBe(200);
+        expect(await r.text()).toBe('home');
+      } finally {
+        child.kill();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
