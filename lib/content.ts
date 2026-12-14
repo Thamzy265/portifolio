@@ -25,7 +25,8 @@ export type StoryBlock = { label: string; body: string };
 export type Project = {
   id: string;
   title: string;
-  status: Status;
+  /** Only when a source confirms it; no status renders no sticker. */
+  status?: Status;
   period: string;
   summary: string;
   achievements: string[];
@@ -176,7 +177,6 @@ function parseProject(o: Obj, path: string): Project {
   const p: Project = {
     id: str(o, 'id', path),
     title: str(o, 'title', path),
-    status: oneOf(o, 'status', STATUSES, path),
     period: str(o, 'period', path),
     summary: str(o, 'summary', path),
     achievements,
@@ -186,6 +186,7 @@ function parseProject(o: Obj, path: string): Project {
     avatarLine: str(o, 'avatarLine', path),
     placement: oneOf(o, 'placement', PLACEMENTS, path),
   };
+  if (o.status !== undefined) p.status = oneOf(o, 'status', STATUSES, path);
   const client = optStr(o, 'client', path);
   const where = optStr(o, 'where', path);
   const href = optStr(o, 'href', path);

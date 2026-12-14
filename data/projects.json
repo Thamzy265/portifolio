@@ -117,7 +117,6 @@
   {
     "id": "perivoli",
     "title": "Perivoli early-childhood data system",
-    "status": "Shipped",
     "period": "2020 – 2025",
     "summary": "Offline-first tablet app that replaced paper forms, with 5,000+ historic records digitised.",
     "achievements": [
@@ -139,7 +138,6 @@
   {
     "id": "wideya",
     "title": "Wi De Ya: one tablet per school",
-    "status": "Shipped",
     "period": "2022 – 2023",
     "summary": "Daily teacher and pupil attendance from 300 primary schools, linked to payroll.",
     "achievements": [
@@ -161,7 +159,6 @@
   {
     "id": "sctp",
     "title": "Social Cash Transfer Programme MIS",
-    "status": "Shipped",
     "period": "2020 – 2023",
     "summary": "Rebuilt the system behind a cash transfer programme reaching 300,000+ households.",
     "achievements": [
@@ -183,7 +180,6 @@
   {
     "id": "mesip",
     "title": "Malawi Education Sector Improvement Programme",
-    "status": "Shipped",
     "period": "2021",
     "summary": "Tablet-based real-time monitoring for zonal officers, and a Community Dialogue Platform for school communities.",
     "achievements": [
@@ -205,7 +201,6 @@
   {
     "id": "prosper",
     "title": "PROSPER Monitoring & Reporting MIS",
-    "status": "Shipped",
     "period": "2021",
     "summary": "A shared reporting platform for a resilience programme, used by INGO and UN partners.",
     "achievements": [
@@ -226,7 +221,6 @@
   {
     "id": "mel",
     "title": "Monitoring, Evaluation & Learning Platform",
-    "status": "Shipped",
     "period": "2021 – 2022",
     "summary": "A cloud-based M&E platform for the Ethiopian Ministry of Education, with an offline mobile app.",
     "achievements": [

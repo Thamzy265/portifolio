@@ -10,7 +10,7 @@ describe('data/projects.json', () => {
 
   it('gives every project the required fields', () => {
     for (const p of projects) {
-      for (const key of ['id', 'title', 'status', 'period', 'summary', 'avatarLine', 'placement'] as const) {
+      for (const key of ['id', 'title', 'period', 'summary', 'avatarLine', 'placement'] as const) {
         expect(typeof p[key], `${p.id}.${key}`).toBe('string');
         expect((p[key] as string).trim().length, `${p.id}.${key}`).toBeGreaterThan(0);
       }
@@ -63,6 +63,22 @@ describe('data/projects.json', () => {
     delete broken[0].avatarLine;
     expect(() => parseProjects(broken)).toThrow(ContentError);
     expect(() => parseProjects(broken)).toThrow(/avatarLine/);
+  });
+
+  it('status is optional: a project with no status parses and has none (F5)', () => {
+    const p = clone(projectsJson) as Record<string, unknown>[];
+    delete p[0].status;
+    const parsed = parseProjects(p);
+    expect(parsed[0].status).toBeUndefined();
+    expect('status' in parsed[0]).toBe(false);
+  });
+
+  it('only the four featured projects carry a status; the six with no source have none (F5)', () => {
+    const withStatus = Object.fromEntries(projects.filter((p) => p.status).map((p) => [p.id, p.status]));
+    expect(withStatus).toEqual({ marketsa: 'Shipped', akasi: 'Building now', tmis: 'Shipped', '3d': 'Building now' });
+    for (const id of ['perivoli', 'wideya', 'sctp', 'mesip', 'prosper', 'mel']) {
+      expect(projects.find((p) => p.id === id)!.status, id).toBeUndefined();
+    }
   });
 
   it('rejects an unknown placement or status', () => {

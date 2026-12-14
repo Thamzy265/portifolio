@@ -32,6 +32,15 @@ test.describe('/projects', () => {
     await expect(page.getByRole('button', { name: /^Play the walkthrough/ })).toBeVisible();
   });
 
+  test('a project with no sourced status shows no status sticker; the featured four keep theirs (F5)', async ({ page }) => {
+    await page.goto('/projects');
+    for (const p of projects) {
+      const sticker = page.locator(`#project-${p.id} .pj-top .status`);
+      if (['marketsa', 'akasi', 'tmis', '3d'].includes(p.id)) await expect(sticker, p.id).toHaveCount(1);
+      else await expect(sticker, p.id).toHaveCount(0);
+    }
+  });
+
   test('has one h1 and external links open safely', async ({ page }) => {
     await page.goto('/projects');
     await expect(page.locator('h1')).toHaveCount(1);
