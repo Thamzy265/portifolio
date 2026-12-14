@@ -591,6 +591,21 @@ test.describe('contact form', () => {
     expect(await page.locator('.form-status b').count(), 'message must not be injected as HTML').toBe(0);
   });
 
+  test('posts trimmed values: spaces around the name, email and message are not sent (F12)', async ({ page }) => {
+    let body = '';
+    await page.route('**/__forms.html', async (r) => {
+      if (r.request().method() !== 'POST') return r.continue();
+      body = r.request().postData() ?? '';
+      await r.fulfill({ status: 200, body: 'ok' });
+    });
+    await goHome(page);
+    await fill(page, { name: '  Ada Lovelace  ', email: ' ada@example.com  ', message: '\n  Hello,\n  there  \n' });
+    await send(page).click();
+    await expect(page.locator('.form-status')).toContainText('Thanks');
+    const p = Object.fromEntries(new URLSearchParams(body));
+    expect(p).toMatchObject({ name: 'Ada Lovelace', email: 'ada@example.com', message: 'Hello,\n  there' });
+  });
+
   test('a network failure shows an error, keeps every field, and lets the visitor retry', async ({ page }) => {
     let fail = true;
     let posts = 0;

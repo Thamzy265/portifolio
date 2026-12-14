@@ -53,7 +53,13 @@ export default function Contact({ bio }: { bio: Bio }) {
       const res = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...values }).toString(),
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': botField,
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+        }).toString(),
         signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
