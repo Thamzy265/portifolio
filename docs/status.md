@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-14 — Phase 2 — reviewer: block
+- Changed: reviewer branch review. Check command passes. Verdict: block, 14 findings.
+- Gates: developer fix round 2 (escalated to high effort, per the escalation rule) · tester pass · reviewer block · QA after · PM merge waiting
+- Open findings: Major F1 (Ask me about it from far down the page loses the project; no scroll when already on Projects). Medium F2 (avatar stuck when play() rejects or a clip stalls: Low Power Mode iPhones), F3 (clips load on page load on phones, ~0.5–1.5 MB before any interaction), F4 (contact POST has no timeout). Content F5 (six "Shipped" statuses not in any source), F6 ("10+ production systems" and 300+ schools shipped as live wording against the 2026-12-13 entry). Low F7 (no h1 after scene change), F8 (38px buttons on short phones), F9 (vitest 3.2.7 pulls tinypool advisories, dev only), F10–F13 (duplicate ids risk, first achievement always dropped, untrimmed email posted, test server crash on bad URL), F14 (old content no longer shown: list for the PM; header Projects link missing). Pre-existing: next 15.1.4 advisories (static export, not reachable), upgrade advised.
+- Decisions: none new. Lead applies the recorded 2026-12-13 rule for unanswered facts: F6 numbers become [PLACEHOLDER] and the six statuses render no sticker until the PM confirms.
+- Blockers: Lead (PM): F5 statuses, F6 facts, F14 removed content, whether clips may be re-encoded smaller (needs ffmpeg install), next upgrade as a separate item
+
 ## 2026-12-14 — Phase 2 — developer fix round 1
 - Changed: commits 42d67c6 (B4), 57a8d1a (B5), 4238481 (B2), 049783a (B1, B3, contact border), 4d946a9 (footer credit restored). Check command exit 0: Vitest 112/112, Playwright 109/109.
 - Gates: developer pass · tester findings fixed (all repros pass) · reviewer next · QA · PM merge waiting
