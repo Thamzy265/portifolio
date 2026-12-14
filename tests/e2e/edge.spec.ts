@@ -615,6 +615,24 @@ test.describe('contact form', () => {
     expect(posts).toBe(2);
   });
 
+  test('a POST that never answers times out after 15 s: error shown, fields kept, button enabled again (F4)', async ({ page }) => {
+    await page.clock.install();
+    await page.route('**/__forms.html', (r) => (r.request().method() === 'POST' ? undefined : r.continue())); // POST hangs
+    await goHome(page);
+    await fill(page, { name: 'Ada', email: 'ada@example.com', message: 'Please keep this text' });
+    await send(page).click();
+    await expect(page.getByRole('button', { name: /Sending/ })).toBeDisabled();
+    await page.clock.runFor(14_000);
+    await expect(page.getByRole('button', { name: /Sending/ })).toBeDisabled();
+    await page.clock.runFor(1_500);
+    await expect(page.locator('.form-status')).toContainText('Something went wrong');
+    await expect(page.locator('.form-status')).toHaveAttribute('data-kind', 'error');
+    await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
+    await expect(page.locator('#f-name')).toHaveValue('Ada');
+    await expect(page.locator('#f-email')).toHaveValue('ada@example.com');
+    await expect(page.locator('#f-msg')).toHaveValue('Please keep this text');
+  });
+
   for (const status of [400, 404, 500, 503]) {
     test(`an HTTP ${status} answer is treated as a failure, not success`, async ({ page }) => {
       await page.route('**/__forms.html', (r) => (r.request().method() === 'POST' ? r.fulfill({ status, body: 'x' }) : r.continue()));

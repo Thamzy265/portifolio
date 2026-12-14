@@ -12,6 +12,9 @@ type Field = 'name' | 'email' | 'message';
 type Errors = Partial<Record<Field, string>>;
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
+/** A POST with no answer by then counts as failed, so "Sending…" never hangs. */
+export const SEND_TIMEOUT_MS = 15_000;
+
 const IDS: Record<Field, string> = { name: 'f-name', email: 'f-email', message: 'f-msg' };
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
@@ -51,12 +54,13 @@ export default function Contact({ bio }: { bio: Bio }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ 'form-name': 'contact', 'bot-field': botField, ...values }).toString(),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
       setValues({ name: '', email: '', message: '' });
     } catch {
-      // The form keeps what was typed, so nothing is lost.
+      // Network error, HTTP error or timeout. The form keeps what was typed, so nothing is lost.
       setStatus('failed');
     }
   }
