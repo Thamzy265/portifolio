@@ -41,6 +41,20 @@ test.describe('/projects', () => {
     }
   });
 
+  test('the unconfirmed 300+ schools attribution shows as [PLACEHOLDER] text, inside its card at 320px (F6)', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/projects');
+    const edu = bio.industries.find((i) => i.id === 'education')!;
+    const num = page.locator('#industries .num').first();
+    await expect(num.locator('b')).toHaveText(edu.headline.value);
+    expect(edu.headline.value).toMatch(/^\[PLACEHOLDER: /);
+    const r = await num.locator('b').evaluate((b) => ({ right: b.getBoundingClientRect().right, card: b.closest('.ind')!.getBoundingClientRect().right }));
+    expect(r.right).toBeLessThanOrEqual(r.card);
+    await expect(page.locator('#selected-work')).toContainText('[PLACEHOLDER: confirm 300+ schools attribution]');
+    const outside = (await page.locator('body').innerText()).replace(/\[PLACEHOLDER: [^\]]*\]/g, '');
+    expect(outside).not.toMatch(/300\+ schools/i);
+  });
+
   test('has one h1 and external links open safely', async ({ page }) => {
     await page.goto('/projects');
     await expect(page.locator('h1')).toHaveCount(1);

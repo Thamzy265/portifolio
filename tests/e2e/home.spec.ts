@@ -115,6 +115,26 @@ test.describe('page content', () => {
     await expect(page.locator('#about .stat').first()).toContainText('8');
   });
 
+  for (const width of [320, 1280]) {
+    test(`unconfirmed facts show as plain [PLACEHOLDER] text in About and the hero, inside the window at ${width}px (F6)`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.setViewportSize({ width, height: 800 });
+      await goHome(page);
+      const fact = bio.facts.find((f) => /production systems/.test(f.label))!;
+      const stat = page.locator('#about .stat').filter({ hasText: fact.label });
+      await stat.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1300); // any count-up would have finished
+      await expect(stat.locator('b')).toHaveText(fact.value);
+      expect(fact.value).toMatch(/^\[PLACEHOLDER: /);
+      const box = await stat.locator('b').evaluate((b) => ({ right: b.getBoundingClientRect().right, parent: b.parentElement!.getBoundingClientRect().right }));
+      expect(box.right, 'placeholder stays inside its card').toBeLessThanOrEqual(box.parent + 1);
+      await pill(page, 'About').click();
+      await expect(page.locator('.scene-stickers')).toContainText(`${fact.value} ${fact.label}`);
+      expect(errors).toEqual([]);
+    });
+  }
+
   test('contact form posts the same fields Netlify detects in __forms.html', async ({ page }) => {
     const forms = readFileSync('public/__forms.html', 'utf8');
     const expected = [...forms.matchAll(/name="([^"]+)"/g)].map((m) => m[1]).filter((n) => n !== 'contact').sort();

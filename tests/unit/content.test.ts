@@ -105,6 +105,24 @@ describe('data/bio.json', () => {
     expect(JSON.stringify(bioJson)).not.toMatch(/\b7 years\b|\bSeven years\b|7 years in/i);
   });
 
+  it('the unconfirmed "production systems" count is a [PLACEHOLDER] everywhere (F6)', () => {
+    const fact = bio.facts.find((f) => /production systems/.test(f.label))!;
+    expect(fact.value).toMatch(/^\[PLACEHOLDER: [^\]]+\]$/);
+    expect(bio.seo.description).toMatch(/\[PLACEHOLDER: [^\]]+\] production systems/);
+    expect(JSON.stringify(bioJson)).not.toMatch(/10\+/);
+  });
+
+  it('the unconfirmed 300+ schools attribution is a [PLACEHOLDER] everywhere (F6)', () => {
+    const text = JSON.stringify(bioJson);
+    // Every "300+" next to schools sits inside a placeholder; "300+ agents" is sourced and stays.
+    const outside = text.replace(/\[PLACEHOLDER: [^\]]*\]/g, '');
+    expect(outside).not.toMatch(/300\+[^"]{0,3}schools/i);
+    const edu = bio.industries.find((i) => i.id === 'education')!;
+    expect(edu.headline.value).toMatch(/^\[PLACEHOLDER: [^\]]+\]$/);
+    expect(edu.proof).toMatch(/\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
+    expect(bio.selectedWork[0].detail).toMatch(/^\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
+  });
+
   it('keeps the sections that move to /projects', () => {
     expect(bio.industries.length).toBe(3);
     expect(bio.capabilities.length).toBe(7);

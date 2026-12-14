@@ -12,7 +12,7 @@
   "seo": {
     "siteUrl": "https://wnasoni.com",
     "title": "William Nasoni — Senior Full Stack & Mobile Developer",
-    "description": "Senior Full Stack & Mobile Developer in Manchester, UK — 8 years, 10+ production systems across 6 countries. Building data-driven platforms for education, finance, and customer engagement.",
+    "description": "Senior Full Stack & Mobile Developer in Manchester, UK — 8 years, [PLACEHOLDER: count] production systems across 6 countries. Building data-driven platforms for education, finance, and customer engagement.",
     "keywords": ["William Nasoni", "Senior Full Stack Developer", "Mobile Developer", "Flutter", "Angular", "Node.js", "Manchester", "Software Engineer"],
     "jobTitle": "Senior Full Stack Engineer",
     "projectsTitle": "William Nasoni – Selected Projects",
@@ -35,7 +35,7 @@
   },
   "facts": [
     { "value": "8", "label": "years building" },
-    { "value": "10+", "label": "production systems" },
+    { "value": "[PLACEHOLDER: count]", "label": "production systems" },
     { "value": "6", "label": "countries" }
   ],
   "scenes": [
@@ -145,9 +145,9 @@
     {
       "id": "education",
       "name": "Education",
-      "headline": { "value": "300+", "label": "Schools served" },
+      "headline": { "value": "[PLACEHOLDER: confirm 300+]", "label": "Schools served" },
       "build": "Data-management and reporting systems for ministries, schools, and development organisations — national teacher registries, school and early-childhood data platforms, and tablet-based field data collection that works in low-connectivity settings.",
-      "proof": "A national system covering 300+ schools, a paper-to-digital data platform running in 3 countries, and systems delivered for the World Bank and international education organisations."
+      "proof": "A national system covering [PLACEHOLDER: confirm 300+ schools attribution], a paper-to-digital data platform running in 3 countries, and systems delivered for the World Bank and international education organisations."
     },
     {
       "id": "finance",
@@ -215,7 +215,7 @@
     "intro": "Supporting evidence, kept understated. The industries and capabilities above are the point."
   },
   "selectedWork": [
-    { "what": "National Teacher Management Information System", "detail": "300+ schools; real-time dashboards, teacher licensing module, and on-demand ministry reporting.", "tech": ["Vue.js", "Laravel", "GraphQL", "Docker"] },
+    { "what": "National Teacher Management Information System", "detail": "[PLACEHOLDER: confirm 300+ schools attribution]; real-time dashboards, teacher licensing module, and on-demand ministry reporting.", "tech": ["Vue.js", "Laravel", "GraphQL", "Docker"] },
     { "what": "Cross-platform field data-capture app rebuild (Java/Android → Flutter)", "detail": "2 codebases consolidated into 1, adding iOS support; delivered for an international development organisation.", "tech": ["Flutter", "Dart"] },
     { "what": "Education data-management application", "detail": "Near-real-time monitoring app, dashboard, and a Ministry-hosted community platform; delivered for the World Bank.", "tech": ["PHP", "JavaScript"] },
     { "what": "Call-centre campaign management platform", "detail": "300+ agents moved from a per-campaign desktop install to the browser; launches cut from 3–5 days to hours; call-QA, audit, and agent scorecard modules.", "tech": ["Angular", "Node.js", "MSSQL", "Docker"] },

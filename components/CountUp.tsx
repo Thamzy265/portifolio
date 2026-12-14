@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { isPlaceholder } from '@/lib/content';
 
 /** "23,000+" → { to: 23000, suffix: "+" }. Anything that isn't a plain count returns null. */
 export function parseCount(value: string): { to: number; suffix: string } | null {
@@ -13,6 +14,7 @@ const fmt = (n: number) => n.toLocaleString('en-GB');
 /**
  * Counts a figure up once when it scrolls into view. The server renders the
  * final value, and reduced motion keeps it, so the number is always readable.
+ * A `[PLACEHOLDER: …]` is not a count: it renders as plain text.
  */
 export default function CountUp({ value, className, as: Tag = 'b' }: { value: string; className?: string; as?: 'b' | 'span' }) {
   const ref = useRef<HTMLElement>(null);
@@ -47,7 +49,7 @@ export default function CountUp({ value, className, as: Tag = 'b' }: { value: st
   }, [value]);
 
   return (
-    <Tag ref={ref as React.RefObject<HTMLElement & HTMLSpanElement>} className={className}>
+    <Tag ref={ref as React.RefObject<HTMLElement & HTMLSpanElement>} className={[className, isPlaceholder(value) && 'is-placeholder'].filter(Boolean).join(' ') || undefined}>
       {text}
     </Tag>
   );

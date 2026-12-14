@@ -368,6 +368,9 @@ ul { margin: 0; padding: 0; }
 .stat:nth-child(1) { background: var(--tang); } .stat:nth-child(2) { background: var(--grass); } .stat:nth-child(3) { background: var(--sky); }
 .stat b { font: 800 clamp(72px, 9vw, 132px)/.85 var(--display); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 .stat span { font-weight: 700; font-size: 20px; }
+/* Unconfirmed facts read as plain text, sized to fit their card. */
+.stat b.is-placeholder, .ind .num b.is-placeholder { font: 800 24px/1.15 var(--display); letter-spacing: 0; overflow-wrap: anywhere; }
+.scene-stickers .sticker b.is-placeholder { font: 700 1em/1.2 var(--body); }
 
 /* Screenshots */
 .shot { border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #fff; display: flex; flex-direction: column; aspect-ratio: 4 / 3; margin: 0; }

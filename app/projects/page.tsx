@@ -4,7 +4,7 @@ import ProjectVideo from '@/components/ProjectVideo';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import StatusSticker from '@/components/StatusSticker';
-import type { Project } from '@/lib/content';
+import { isPlaceholder, type Project } from '@/lib/content';
 import { bio, projects } from '@/lib/data';
 
 const PAGE_PATH = '/projects';
@@ -183,7 +183,7 @@ export default function ProjectsPage() {
                 <article className="ind" key={ind.id} aria-labelledby={`ind-${ind.id}`}>
                   <h3 id={`ind-${ind.id}`}>{ind.name}</h3>
                   <p className="num">
-                    <b>{ind.headline.value}</b>
+                    <b className={isPlaceholder(ind.headline.value) ? 'is-placeholder' : undefined}>{ind.headline.value}</b>
                     <span>{ind.headline.label}</span>
                   </p>
                   <p>{ind.build}</p>

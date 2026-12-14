@@ -111,6 +111,9 @@ export type Bio = {
   selectedWork: { what: string; detail: string; tech: string[] }[];
 };
 
+/** An unconfirmed fact, written as `[PLACEHOLDER: …]` until the PM confirms it. */
+export const isPlaceholder = (v: string) => /^\[PLACEHOLDER: [^\]]*\]$/.test(v.trim());
+
 /* ── Small checkers. Each takes the value and its path for the error. ── */
 
 type Obj = Record<string, unknown>;

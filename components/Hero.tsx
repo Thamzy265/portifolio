@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Bio, Project, Scene, SceneId } from '@/lib/content';
+import { isPlaceholder, type Bio, type Project, type Scene, type SceneId } from '@/lib/content';
 
 /** Only what the hero needs, so the client bundle doesn't carry the whole bio. */
 export type HeroBio = Pick<Bio, 'scenes' | 'facts' | 'heroSkills' | 'email' | 'linkedin' | 'github' | 'cv' | 'avatar'>;
@@ -51,7 +51,7 @@ function SceneCopy({ scene, bio, featured, project, onProject }: {
         <div className="scene-stickers">
           {bio.facts.map((f, i) => (
             <span key={f.label} className="sticker" style={{ '--tilt': `${[-4, 3, -2][i % 3]}deg` } as React.CSSProperties}>
-              <b>{f.value}</b> {f.label}
+              <b className={isPlaceholder(f.value) ? 'is-placeholder' : undefined}>{f.value}</b> {f.label}
             </span>
           ))}
         </div>
