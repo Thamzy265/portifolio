@@ -20,6 +20,9 @@ declare global {
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Longest a programmatic scroll may mute scroll-driven scene changes, if neither scrollend nor reaching the target ends it first. */
+export const SCROLL_MUTE_CAP_MS = 3000;
+
 function SceneCopy({ scene, bio, featured, project, onProject }: {
   scene: Scene;
   bio: HeroBio;
@@ -109,7 +112,9 @@ export default function Hero({ bio, projects }: { bio: HeroBio; projects: HeroPr
   const pillsRef = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLParagraphElement>(null);
   const avatar = useRef<AvatarHandle>(null);
-  const suppressScroll = useRef(0);
+  // While the page scrolls itself to a scene, the scroll events on the way must not
+  // change the scene (that would clear the project "Ask me about it" just picked).
+  const muted = useRef<{ target: number; until: number } | null>(null);
   const controller = useRef<ReturnType<typeof createHeroController> | null>(null);
   const painted = useRef<SceneId>('intro');
 
@@ -120,8 +125,11 @@ export default function Hero({ bio, projects }: { bio: HeroBio; projects: HeroPr
       const i = scenes.findIndex((s) => s.id === id);
       const span = t.offsetHeight - innerHeight;
       const y = t.offsetTop + (span * (i + 0.5)) / scenes.length;
-      suppressScroll.current = performance.now() + 900;
-      scrollTo({ top: Math.max(0, y - 1), behavior: reducedMotion() ? 'auto' : 'smooth' });
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const target = Math.min(max, Math.max(0, y - 1));
+      if (Math.abs(scrollY - target) <= 2) return; // already there: no scroll, nothing to mute
+      muted.current = { target, until: performance.now() + SCROLL_MUTE_CAP_MS };
+      scrollTo({ top: target, behavior: reducedMotion() ? 'auto' : 'smooth' });
     },
     [scenes],
   );
@@ -166,20 +174,51 @@ export default function Hero({ bio, projects }: { bio: HeroBio; projects: HeroPr
   // Scrolling through the pinned hero drives the scenes.
   useEffect(() => {
     let woke = false;
-    const onScroll = () => {
-      if (!woke && scrollY > 10) {
-        woke = true;
-        void avatar.current?.wake();
-      }
-      if (performance.now() < suppressScroll.current) return;
+    let lastScroll = 0;
+    let check: ReturnType<typeof setTimeout> | undefined;
+    const follow = () => {
       const t = track.current;
       if (!t) return;
       const span = t.offsetHeight - innerHeight;
       const i = sceneIndexAt((scrollY - t.offsetTop) / span, scenes.length);
       if (i !== null) ctl.showScene(scenes[i].id, { from: 'scroll' });
     };
+    const onScroll = () => {
+      lastScroll = performance.now();
+      if (!woke && scrollY > 10) {
+        woke = true;
+        void avatar.current?.wake();
+      }
+      const m = muted.current;
+      if (m) {
+        // Unmute once the programmatic scroll reaches its target (this also covers
+        // browsers without scrollend) or the safety cap runs out.
+        if (Math.abs(scrollY - m.target) > 2 && performance.now() < m.until) return;
+        muted.current = null;
+      }
+      follow();
+    };
+    // The scroll ended short of its target: the visitor took over. A scrollend left
+    // over from an earlier scroll can arrive just after ours starts, so it only
+    // counts if no scroll event follows it.
+    const onScrollEnd = () => {
+      const m = muted.current;
+      if (!m) return;
+      const ended = performance.now();
+      clearTimeout(check);
+      check = setTimeout(() => {
+        if (muted.current !== m || lastScroll > ended) return;
+        muted.current = null;
+        follow();
+      }, 150);
+    };
     addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    addEventListener('scrollend', onScrollEnd);
+    return () => {
+      clearTimeout(check);
+      removeEventListener('scroll', onScroll);
+      removeEventListener('scrollend', onScrollEnd);
+    };
   }, [ctl, scenes]);
 
   // Colour sweep from the active pill when the scene changes.

@@ -51,7 +51,10 @@ export function createHeroController({
   function showProject(id: string, { from = 'api' }: { from?: From } = {}): boolean {
     const p = projects.find((x) => x.id === id);
     if (!p) return false;
+    // Always bring the hero back into view, even when the scene is already Projects
+    // (for example after the header's Work link scrolled the page down).
     if (state.scene !== 'projects') showScene('projects', { from, silent: true });
+    else if (from !== 'scroll') scrollToScene('projects');
     void avatar.present();
     emit({ project: p.id, line: p.avatarLine, said: state.said + 1 });
     return true;

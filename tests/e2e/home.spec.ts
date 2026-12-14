@@ -89,6 +89,74 @@ test.describe('hero scenes', () => {
   });
 });
 
+/** Wait until a smooth scroll has stopped: scrollY is the same twice, 300 ms apart. */
+async function settle(page: Page) {
+  let last = -1;
+  await expect
+    .poll(async () => {
+      const y = await page.evaluate(() => scrollY);
+      const same = y === last;
+      last = y;
+      return same;
+    }, { intervals: [300], timeout: 10_000 })
+    .toBe(true);
+}
+
+const heroInView = (page: Page) =>
+  page.evaluate(() => {
+    const t = document.querySelector('.hero-track') as HTMLElement;
+    return scrollY >= t.offsetTop - 1 && scrollY <= t.offsetTop + t.offsetHeight - innerHeight + 1;
+  });
+
+test.describe('"Ask me about it" from far down the page (F1)', () => {
+  test('390x844: Ask on the last Featured row (3D) shows 3D in the hero once the scroll ends', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await goHome(page);
+    const p3d = projects.find((p) => p.id === '3d')!;
+    const ask = page.getByRole('button', { name: `Ask me about it: ${p3d.title}` });
+    await ask.scrollIntoViewIfNeeded();
+    await settle(page);
+    await ask.click();
+    await settle(page);
+    await page.waitForTimeout(400);
+    expect(await heroInView(page)).toBe(true);
+    expect(await currentScene(page)).toBe('projects');
+    await expect(bubble(page)).toHaveText(p3d.avatarLine);
+    await expect(page.locator('.mini-projects').getByRole('button', { name: new RegExp(`^${p3d.title}`) })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('1280x800: window.showProject from the Contact section keeps the project once the scroll ends', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goHome(page);
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await settle(page);
+    const tmis = projects.find((p) => p.id === 'tmis')!;
+    await page.evaluate(() => (window as unknown as { showProject: (id: string) => void }).showProject('tmis'));
+    await settle(page);
+    await page.waitForTimeout(400);
+    expect(await heroInView(page)).toBe(true);
+    await expect(bubble(page)).toHaveText(tmis.avatarLine);
+    await expect(page.locator('.mini-projects [aria-pressed="true"]')).toHaveCount(1);
+  });
+
+  test('1280x800: Projects pill, then the header Work link, then Ask on TMIS brings the hero back with the TMIS line', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goHome(page);
+    await pill(page, 'Projects').click();
+    await settle(page);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Work', exact: true }).click();
+    await settle(page);
+    expect(await heroInView(page)).toBe(false);
+    const tmis = projects.find((p) => p.id === 'tmis')!;
+    await page.getByRole('button', { name: `Ask me about it: ${tmis.title}` }).click();
+    await settle(page);
+    expect(await heroInView(page)).toBe(true);
+    await expect(bubble(page)).toHaveText(tmis.avatarLine);
+    await expect(page.locator('.mini-projects').getByRole('button', { name: new RegExp(`^${tmis.title}`) })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
 test.describe('page content', () => {
   test('sections in order: About, Featured, Skills, More work, Contact', async ({ page }) => {
     await goHome(page);

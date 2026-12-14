@@ -58,6 +58,15 @@ describe('hero controller (window.showScene / window.showProject)', () => {
     expect(avatar.present).toHaveBeenCalledTimes(1);
   });
 
+  it('showProject scrolls the hero back into view even when already on the Projects scene (F1)', () => {
+    const { hero, scrollToScene } = setup();
+    hero.showScene('projects', { from: 'scroll' });
+    expect(scrollToScene).not.toHaveBeenCalled();
+    hero.showProject('tmis', { from: 'click' });
+    expect(scrollToScene).toHaveBeenCalledWith('projects');
+    expect(hero.getState()).toMatchObject({ scene: 'projects', project: 'tmis' });
+  });
+
   it('showProject works for a More project too, with its own line', () => {
     const { hero } = setup();
     hero.showProject('perivoli');
