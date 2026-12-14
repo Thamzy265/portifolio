@@ -41,4 +41,4 @@
 
 ## Later
 
-(none yet)
+- Avatar: end a wake or present step when its clip stalls after it has started playing (today only clips that never start are timed out, F2) — rare, and the still or last frame stays on screen meanwhile — trigger: one report from QA, the PM or a visitor of the avatar staying in "wake" or "present" for more than 20 s — noted 2026-12-14 by developer
