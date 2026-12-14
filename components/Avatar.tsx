@@ -15,6 +15,7 @@ const clipSrc = (name: AvatarState) => `/avatar/${name}.mp4`;
 function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolean): AvatarPlayer {
   let front = 0;
   let seq = 0; // newest play() wins: a slow, stale clip must not flip the videos
+  let failed = false; // the newest clip could not load: the still stands in for it
 
   return {
     play(name, loop) {
@@ -27,6 +28,7 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
       return new Promise<void>((resolve) => {
         const go = () => {
           if (mine !== seq) return resolve();
+          failed = false;
           back.play().catch(() => {});
           back.classList.add('show');
           vids[front].classList.remove('show');
@@ -36,12 +38,24 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
         back.loop = loop;
         back.src = clipSrc(name);
         back.addEventListener('canplay', go, { once: true });
-        back.addEventListener('error', () => resolve(), { once: true });
+        back.addEventListener(
+          'error',
+          () => {
+            // A clip that 404s or aborts falls back to the still, and onEnded
+            // below still ends the step, so the state machine keeps moving.
+            if (mine === seq) {
+              failed = true;
+              vids.forEach((v) => v.classList.remove('show'));
+            }
+            resolve();
+          },
+          { once: true },
+        );
         back.load();
       });
     },
     onEnded(cb) {
-      if (reduced) {
+      if (reduced || failed) {
         setTimeout(cb, 1600);
         return;
       }
