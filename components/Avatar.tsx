@@ -66,8 +66,10 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
             }, 500);
           } else {
             failed = true;
-            vids.forEach((v) => v.classList.remove('show'));
-            back.pause();
+            vids.forEach((v) => {
+              v.classList.remove('show');
+              v.pause();
+            });
           }
           resolve();
         };

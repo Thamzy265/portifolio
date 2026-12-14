@@ -374,6 +374,20 @@ test.describe('avatar clips and data use (F3)', () => {
     await page.waitForTimeout(1500);
     expect(await shown()).toEqual([{ src: 'present.mp4', paused: false }]);
   });
+
+  test('when a clip fails, the clip it was replacing is hidden and paused too', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.route('**/avatar/present.mp4', (r) => r.fulfill({ status: 404, body: 'nope' }));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goHome(page);
+    const videos = () => page.locator('.avatar video').evaluateAll((vs) => vs.map((v) => ({ src: (v as HTMLVideoElement).currentSrc.split('/').pop(), show: v.classList.contains('show'), paused: (v as HTMLVideoElement).paused })));
+    await pill(page, 'About').click(); // wake → present (fails) → idle
+    await expect.poll(async () => (await videos()).filter((v) => v.show), { timeout: 30_000 }).toEqual([{ src: 'idle.mp4', show: true, paused: false }]);
+    await pill(page, 'Skills').click(); // present fails again while idle is on screen
+    await expect.poll(async () => (await videos()).filter((v) => v.show).length).toBe(0);
+    await page.waitForTimeout(300);
+    for (const v of await videos()) expect(v, 'hidden clip still playing').toMatchObject({ show: false, paused: true });
+  });
 });
 
 const SHORT: [number, number][] = [
