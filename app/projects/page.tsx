@@ -30,7 +30,12 @@ export const metadata: Metadata = {
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-function ProjectCard({ p }: { p: Project }) {
+/**
+ * #featured and #platform are old /projects links (the MarketSA case study and the
+ * Akasi walkthrough). Only the first project with a case study or a product gets
+ * the id, so a second one can never duplicate it.
+ */
+function ProjectCard({ p, ids }: { p: Project; ids: { caseStudy?: string; product?: string } }) {
   return (
     <li className="pj" id={`project-${p.id}`} aria-labelledby={`pj-${p.id}`}>
       <div className="band" aria-hidden="true" />
@@ -54,7 +59,7 @@ function ProjectCard({ p }: { p: Project }) {
           ))}
         </ul>
         {p.caseStudy && (
-          <div id="featured">
+          <div id={ids.caseStudy}>
             <h4>{`${p.caseStudy.title} (${p.caseStudy.period})`}</h4>
             <dl className="story-grid">
               {p.caseStudy.story.map((b) => (
@@ -67,7 +72,7 @@ function ProjectCard({ p }: { p: Project }) {
           </div>
         )}
         {p.product && (
-          <div id="platform" style={{ display: 'grid', gap: 14 }}>
+          <div id={ids.product} style={{ display: 'grid', gap: 14 }}>
             <h4>{p.product.title}</h4>
             <p>{p.product.status}</p>
             <ProjectVideo video={p.product.video} label={p.product.title} />
@@ -106,6 +111,8 @@ function ProjectCard({ p }: { p: Project }) {
 
 export default function ProjectsPage() {
   const pp = bio.projectsPage;
+  const firstCaseStudy = projects.find((p) => p.caseStudy)?.id;
+  const firstProduct = projects.find((p) => p.product)?.id;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -144,7 +151,11 @@ export default function ProjectsPage() {
             </div>
             <ol className="pj-list">
               {projects.map((p) => (
-                <ProjectCard key={p.id} p={p} />
+                <ProjectCard
+                  key={p.id}
+                  p={p}
+                  ids={{ caseStudy: p.id === firstCaseStudy ? 'featured' : undefined, product: p.id === firstProduct ? 'platform' : undefined }}
+                />
               ))}
             </ol>
           </div>
