@@ -114,6 +114,10 @@ export type Bio = {
 /** The numbers in a figure value: "23,000+" → ["23,000"], "3–5" → ["3–5"]. */
 export const figureNumbers = (value: string): string[] => value.match(/\d(?:[\d.,–-]*\d)?/g) ?? [];
 
+/** True when text contains n as a whole number: "200" is in "200 schools" but not in "1,200". */
+export const hasNumber = (text: string, n: string): boolean =>
+  new RegExp(`(?<!\\d[.,]?)${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![.,]?\\d)`).test(text);
+
 /** An unconfirmed fact, written as `[PLACEHOLDER: …]` until the PM confirms it. */
 export const isPlaceholder = (v: string) => /^\[PLACEHOLDER: [^\]]*\]$/.test(v.trim());
 

@@ -1,4 +1,4 @@
-import { figureNumbers, type Bio, type Project } from '@/lib/content';
+import { figureNumbers, hasNumber, type Bio, type Project } from '@/lib/content';
 import CountUp from './CountUp';
 import Icon from './Icon';
 import Screenshot from './Screenshot';
@@ -49,7 +49,7 @@ function FeaturedRow({ p, i }: { p: Project; i: number }) {
   // The headline stands in for the first achievement only when it is that
   // achievement: no figure, or a figure whose numbers all come from it.
   const first = p.achievements[0];
-  const headlineIsFirst = !p.figure || figureNumbers(p.figure.value).every((n) => first.includes(n));
+  const headlineIsFirst = !p.figure || figureNumbers(p.figure.value).every((n) => hasNumber(first, n));
   const rest = headlineIsFirst ? p.achievements.slice(1) : p.achievements;
   const isCount = p.figure && /^[\d,]+\+?$/.test(p.figure.value);
   return (

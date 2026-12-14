@@ -48,6 +48,12 @@ describe('Featured row', () => {
     expect(html).toContain('Live in every district since 2024');
   });
 
+  it('matches whole numbers only: a figure of 200 is not taken from "1,200" (cleanup)', async () => {
+    const p: Project = { ...base, achievements: ['Grew from 1,200 users to a national roll-out', '200 schools added in 2024'], figure: { value: '200', caption: 'schools added in 2024' } };
+    const html = await render(p);
+    expect(html).toContain('Grew from 1,200 users to a national roll-out');
+  });
+
   it('drops the first achievement when the figure was taken from it', async () => {
     const html = await render(base);
     expect(count(html, new RegExp(base.achievements[0].replace(/[+]/g, '\\+'), 'g'))).toBe(0);
