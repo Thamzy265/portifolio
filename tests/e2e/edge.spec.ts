@@ -292,6 +292,66 @@ test.describe('avatar failures', () => {
   });
 });
 
+test.describe('avatar clips and data use (F3)', () => {
+  const clipRequests = (page: Page) => {
+    const clips: string[] = [];
+    page.on('request', (r) => /\/avatar\/.*\.mp4/.test(r.url()) && clips.push(r.url()));
+    return clips;
+  };
+
+  test('390x844: no clip is requested on page load, only after the first interaction', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const clips = clipRequests(page);
+    await goHome(page);
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500);
+    expect(clips, 'clips before any interaction').toEqual([]);
+    await expect(page.getByRole('img', { name: 'William Nasoni, illustrated portrait' })).toBeVisible();
+    await pill(page, 'About').click();
+    await expect.poll(() => clips.length, { timeout: 5000 }).toBeGreaterThan(0);
+  });
+
+  test('a deep link that scrolls the page on load requests no clip by itself', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const clips = clipRequests(page);
+    await goHome(page, '#work');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500);
+    expect(clips).toEqual([]);
+  });
+
+  test('Save-Data: no clip is ever requested, scenes still change', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'connection', { configurable: true, get: () => ({ saveData: true }) });
+    });
+    const clips = clipRequests(page);
+    await goHome(page);
+    for (const s of scenes) {
+      await pill(page, s.label).click();
+      await expect(page.locator('.bubble')).toHaveText(s.avatarLine);
+    }
+    await page.waitForTimeout(2000);
+    expect(clips).toEqual([]);
+    await expect(page.locator('.avatar video.show')).toHaveCount(0);
+  });
+
+  test('the clip that fades out is paused, so only the visible clip plays', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goHome(page);
+    const shown = () => page.locator('.avatar video.show').evaluateAll((vs) => vs.map((v) => (v as HTMLVideoElement).currentSrc.split('/').pop()));
+    await pill(page, 'About').click();
+    // wake → present → idle (loops). Then a new scene presents over the looping idle.
+    await expect.poll(() => page.locator('.avatar').getAttribute('data-state'), { timeout: 30_000 }).toBe('idle');
+    await expect.poll(shown, { timeout: 10_000 }).toEqual(['idle.mp4']);
+    await pill(page, 'Skills').click();
+    await expect.poll(shown, { timeout: 10_000 }).toEqual(['present.mp4']);
+    await page.waitForTimeout(1200); // the 0.45 s crossfade is over
+    const hidden = await page.locator('.avatar video:not(.show)').evaluateAll((vs) => vs.map((v) => ({ src: (v as HTMLVideoElement).currentSrc.split('/').pop(), paused: (v as HTMLVideoElement).paused })));
+    expect(hidden).toEqual([{ src: 'idle.mp4', paused: true }]);
+  });
+});
+
 const SHORT: [number, number][] = [
   [320, 640], // flagged by the developer
   [320, 568],

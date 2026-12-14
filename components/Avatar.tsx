@@ -11,25 +11,31 @@ const clipSrc = (name: AvatarState) => `/avatar/${name}.mp4`;
 /** A clip that is not playing this long after it was asked for counts as failed. */
 export const CLIP_TIMEOUT_MS = 8000;
 
+/** The still stands in until the visitor does something, so page load downloads no clip. */
+const FIRST_INTERACTION = ['pointerdown', 'keydown', 'touchstart', 'wheel'] as const;
+
 /**
  * Two stacked videos crossfade between clips; the still portrait sits under them.
- * Reduced motion: no clip is ever loaded, so only the still shows.
+ * Reduced motion or Save-Data: no clip is ever loaded, so only the still shows.
+ * Before arm() (the first interaction) play() loads nothing and the still shows.
  * A clip only shows once it is really playing. If it fails to load, play() is
  * refused (autoplay blocked, iPhone Low Power Mode) or it is still not playing
  * after CLIP_TIMEOUT_MS, the still stands in and onEnded falls back to a timer,
  * so the state machine keeps moving.
  */
-function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolean): AvatarPlayer {
+function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolean): AvatarPlayer & { arm(): void } {
   let front = 0;
+  let armed = false; // the visitor has interacted: clips may load
   let seq = 0; // newest play() wins: a slow, stale clip must not flip the videos
   let failed = false; // the newest clip could not play: the still stands in for it
   let blocked = false; // the browser refuses to play video: stop loading clips
 
   return {
     play(name, loop) {
-      if (reduced || blocked) {
+      if (reduced || blocked || !armed) {
+        seq++; // a clip still loading must not show up later
         vids.forEach((v) => v.classList.remove('show'));
-        failed = blocked;
+        failed = !reduced; // onEnded falls back to its timer
         return Promise.resolve();
       }
       const back = vids[1 - front];
@@ -45,9 +51,14 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
           if (mine !== seq) return resolve(); // a newer clip took over
           if (ok) {
             failed = false;
+            const old = vids[front];
             back.classList.add('show');
-            vids[front].classList.remove('show');
+            old.classList.remove('show');
             front = 1 - front;
+            // Once the 0.45 s crossfade is over, the hidden clip stops playing.
+            setTimeout(() => {
+              if (!old.classList.contains('show')) old.pause();
+            }, 500);
           } else {
             failed = true;
             vids.forEach((v) => v.classList.remove('show'));
@@ -80,6 +91,9 @@ function videoPlayer(vids: [HTMLVideoElement, HTMLVideoElement], reduced: boolea
         back.load();
       });
     },
+    arm() {
+      armed = true;
+    },
     onEnded(cb) {
       if (reduced || failed) {
         setTimeout(cb, 1600);
@@ -100,14 +114,25 @@ const Avatar = forwardRef<AvatarHandle, { portrait: string }>(function Avatar({ 
     const el = root.current;
     if (!el || !v0.current || !v1.current) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const player = videoPlayer([v0.current, v1.current], reduced || saveData);
+    // Real input only: a scroll on load (a deep link, scroll restoration) is not
+    // the visitor, so it doesn't arm the clips.
+    const opts = { capture: true, passive: true };
+    const arm = () => {
+      player.arm();
+      FIRST_INTERACTION.forEach((t) => removeEventListener(t, arm, opts));
+    };
+    FIRST_INTERACTION.forEach((t) => addEventListener(t, arm, opts));
     const m = createAvatar({
-      player: videoPlayer([v0.current, v1.current], reduced),
+      player,
       onState: (s) => {
         el.dataset.state = s;
       },
     });
     machine.current = m;
     return () => {
+      FIRST_INTERACTION.forEach((t) => removeEventListener(t, arm, opts));
       m.destroy();
       machine.current = null;
     };

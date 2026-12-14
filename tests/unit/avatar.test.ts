@@ -30,11 +30,11 @@ describe('avatar state machine', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it('starts asleep and loops the sleep clip', () => {
+  it('starts asleep on the still portrait: no clip is loaded until something happens (F3)', () => {
     const f = fakePlayer();
     const a = createAvatar({ player: f.player });
     expect(a.state).toBe('sleep');
-    expect(f.last()).toEqual({ name: 'sleep', loop: true });
+    expect(f.plays).toEqual([]);
   });
 
   it('goes sleep → wake → idle', async () => {

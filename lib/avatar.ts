@@ -3,7 +3,7 @@
 //
 //   sleep → wake → idle; present on a scene or project change, then idle;
 //   talk (for the Phase 4 chat) until stopTalk, then idle;
-//   60 s with nothing happening → sleep.
+//   60 s with nothing happening → sleep (the sleep clip; at page load, the still).
 //
 // It knows nothing about the DOM: a player plays clips and reports when one ends.
 
@@ -120,7 +120,8 @@ export function createAvatar({
     clearTimeout(quietTimer);
   }
 
-  void player.play('sleep', true);
+  // Asleep at first means the still portrait: no clip loads until something
+  // happens (the first wake), so a phone downloads nothing on page load.
 
   return {
     get state() {
