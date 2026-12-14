@@ -670,6 +670,41 @@ test.describe('contact form', () => {
     await expect(page.locator('#f-msg')).toHaveValue('Please keep this text');
   });
 
+  test.describe('without AbortSignal.timeout (Safari/iOS before 16) (N1)', () => {
+    // Runs after page.clock.install(), which would otherwise put a fake one back.
+    const removeTimeout = (page: Page) =>
+      page.addInitScript(() => {
+        delete (AbortSignal as unknown as { timeout?: unknown }).timeout;
+      });
+
+    test('a valid submit is still sent and says thanks', async ({ page }) => {
+      await removeTimeout(page);
+      let posts = 0;
+      await page.route('**/__forms.html', (r) => (r.request().method() === 'POST' ? (posts++, r.fulfill({ status: 200, body: 'ok' })) : r.continue()));
+      await goHome(page);
+      expect(await page.evaluate(() => typeof (AbortSignal as unknown as { timeout?: unknown }).timeout)).toBe('undefined');
+      await fill(page, { name: 'Ada', email: 'ada@example.com', message: 'Hello' });
+      await send(page).click();
+      await expect(page.locator('.form-status')).toContainText('Thanks');
+      expect(posts).toBe(1);
+    });
+
+    test('a POST that never answers still times out after 15 s', async ({ page }) => {
+      await page.clock.install();
+      await removeTimeout(page);
+      await page.route('**/__forms.html', (r) => (r.request().method() === 'POST' ? undefined : r.continue()));
+      await goHome(page);
+      expect(await page.evaluate(() => typeof (AbortSignal as unknown as { timeout?: unknown }).timeout)).toBe('undefined');
+      await fill(page, { name: 'Ada', email: 'ada@example.com', message: 'Hello' });
+      await send(page).click();
+      await page.clock.runFor(14_000);
+      await expect(page.getByRole('button', { name: /Sending/ })).toBeDisabled();
+      await page.clock.runFor(1_500);
+      await expect(page.locator('.form-status')).toContainText('Something went wrong');
+      await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
+    });
+  });
+
   for (const status of [400, 404, 500, 503]) {
     test(`an HTTP ${status} answer is treated as a failure, not success`, async ({ page }) => {
       await page.route('**/__forms.html', (r) => (r.request().method() === 'POST' ? r.fulfill({ status, body: 'x' }) : r.continue()));

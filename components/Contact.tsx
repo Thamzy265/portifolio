@@ -15,6 +15,17 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed';
 /** A POST with no answer by then counts as failed, so "Sending…" never hangs. */
 export const SEND_TIMEOUT_MS = 15_000;
 
+/**
+ * An abort signal that fires after ms. AbortSignal.timeout is missing on
+ * Safari/iOS before 16, so fall back to a controller and a timer; done() clears it.
+ */
+function timeoutSignal(ms: number): { signal: AbortSignal; done: () => void } {
+  if (typeof AbortSignal.timeout === 'function') return { signal: AbortSignal.timeout(ms), done: () => {} };
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  return { signal: c.signal, done: () => clearTimeout(t) };
+}
+
 const IDS: Record<Field, string> = { name: 'f-name', email: 'f-email', message: 'f-msg' };
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
@@ -49,6 +60,7 @@ export default function Contact({ bio }: { bio: Bio }) {
       return;
     }
     setStatus('sending');
+    const timeout = timeoutSignal(SEND_TIMEOUT_MS);
     try {
       const res = await fetch('/__forms.html', {
         method: 'POST',
@@ -60,7 +72,7 @@ export default function Contact({ bio }: { bio: Bio }) {
           email: values.email.trim(),
           message: values.message.trim(),
         }).toString(),
-        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+        signal: timeout.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
@@ -68,6 +80,8 @@ export default function Contact({ bio }: { bio: Bio }) {
     } catch {
       // Network error, HTTP error or timeout. The form keeps what was typed, so nothing is lost.
       setStatus('failed');
+    } finally {
+      timeout.done();
     }
   }
 
