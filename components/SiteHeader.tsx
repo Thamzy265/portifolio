@@ -39,6 +39,9 @@ export default function SiteHeader({ home, name, avatar }: { home: boolean; name
               {l.label}
             </a>
           ))}
+          <a href="/projects" onClick={close}>
+            Projects
+          </a>
           <a className="say-hi" href={to('#contact')} onClick={close}>
             Say hi
           </a>

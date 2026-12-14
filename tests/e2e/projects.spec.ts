@@ -55,6 +55,19 @@ test.describe('/projects', () => {
     expect(outside).not.toMatch(/300\+ schools/i);
   });
 
+  test('the header nav links to /projects on both pages, and it opens there (F14)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    for (const path of ['/', '/projects']) {
+      await page.goto(path);
+      const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects', exact: true });
+      await expect(link, path).toHaveAttribute('href', '/projects');
+    }
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.locator('h1')).toHaveText(bio.projectsPage.title);
+  });
+
   test('has one h1 and external links open safely', async ({ page }) => {
     await page.goto('/projects');
     await expect(page.locator('h1')).toHaveCount(1);
