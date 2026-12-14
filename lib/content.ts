@@ -70,6 +70,7 @@ export type Bio = {
   cv: string;
   photo: string;
   avatar: string;
+  footerCredit: string;
   seo: {
     siteUrl: string;
     title: string;
@@ -273,6 +274,7 @@ export function parseBio(input: unknown): Bio {
     cv: str(o, 'cv', b),
     photo: str(o, 'photo', b),
     avatar: str(o, 'avatar', b),
+    footerCredit: str(o, 'footerCredit', b),
     seo: {
       siteUrl: str(seo, 'siteUrl', `${b}.seo`),
       title: str(seo, 'title', `${b}.seo`),

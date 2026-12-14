@@ -4,9 +4,10 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <span>
+        <p>
           © {new Date().getFullYear()} {bio.name}
-        </span>
+          <span className="credit">{bio.footerCredit}</span>
+        </p>
         <nav aria-label="Footer">
           <a href="/projects">All projects</a>
           <a href={bio.github} target="_blank" rel="noopener noreferrer">
