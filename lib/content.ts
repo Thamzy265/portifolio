@@ -331,12 +331,22 @@ export function parseBio(input: unknown): Bio {
     industriesSection: titled(o, 'industriesSection', b),
     industries: list(o, 'industries', b, (i, ip) => {
       const h = obj(i.headline, `${ip}.headline`);
+      const headline = { value: str(h, 'value', `${ip}.headline`), label: str(h, 'label', `${ip}.headline`) };
+      const proof = str(i, 'proof', ip);
+      // A real headline number must be backed by the proof text beside it.
+      if (!isPlaceholder(headline.value)) {
+        for (const n of figureNumbers(headline.value)) {
+          if (!hasNumber(proof, n)) {
+            throw new ContentError(`${ip}.headline.value "${headline.value}" (${str(i, 'name', ip)}): ${n} appears nowhere in its proof`);
+          }
+        }
+      }
       return {
         id: str(i, 'id', ip),
         name: str(i, 'name', ip),
-        headline: { value: str(h, 'value', `${ip}.headline`), label: str(h, 'label', `${ip}.headline`) },
+        headline,
         build: str(i, 'build', ip),
-        proof: str(i, 'proof', ip),
+        proof,
       };
     }),
     capabilitiesSection: titled(o, 'capabilitiesSection', b),

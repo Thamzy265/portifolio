@@ -135,6 +135,24 @@ describe('data/bio.json', () => {
     expect(bio.showcase.points.length).toBe(4);
   });
 
+  it('every non-placeholder industry headline number appears in its proof', () => {
+    // "3-level", "300" and "300+" each have their number in the proof today.
+    expect(() => parseBio(clone(bioJson))).not.toThrow();
+    expect(bio.industries.map((i) => i.headline.value)).toEqual(['300', '3-level', '300+']);
+  });
+
+  it('rejects an industry headline whose number is not in its proof', () => {
+    const broken = clone(bioJson) as { industries: { headline: { value: string } }[] };
+    broken.industries[0].headline.value = '301';
+    expect(() => parseBio(broken)).toThrow(/industries\[0\].*headline.*301.*proof/);
+  });
+
+  it('accepts a [PLACEHOLDER: …] industry headline without a number check', () => {
+    const ok = clone(bioJson) as { industries: { headline: { value: string } }[] };
+    ok.industries[0].headline.value = '[PLACEHOLDER: school count]';
+    expect(() => parseBio(ok)).not.toThrow();
+  });
+
   it('fails loudly when a scene loses its avatarLine', () => {
     const broken = clone(bioJson) as { scenes: Record<string, unknown>[] };
     delete broken.scenes[2].avatarLine;
