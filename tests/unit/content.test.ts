@@ -113,15 +113,15 @@ describe('data/bio.json', () => {
     expect(JSON.stringify(bioJson)).not.toMatch(/10\+/);
   });
 
-  it('the unconfirmed 300+ schools attribution is a [PLACEHOLDER] everywhere (F6)', () => {
+  it('the school figures are the CGA-sourced numbers, with no 300+ schools claim (PM decision 2026-12-17)', () => {
     const text = JSON.stringify(bioJson);
-    // Every "300+" next to schools sits inside a placeholder; "300+ agents" is sourced and stays.
-    const outside = text.replace(/\[PLACEHOLDER: [^\]]*\]/g, '');
-    expect(outside).not.toMatch(/300\+[^"]{0,3}schools/i);
+    expect(text).not.toMatch(/300\+[^"]{0,3}schools/i);
     const edu = bio.industries.find((i) => i.id === 'education')!;
-    expect(edu.headline.value).toMatch(/^\[PLACEHOLDER: [^\]]+\]$/);
-    expect(edu.proof).toMatch(/\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
-    expect(bio.selectedWork[0].detail).toMatch(/^\[PLACEHOLDER: [^\]]*300\+ schools[^\]]*\]/);
+    expect(edu.headline.value).toBe('300');
+    expect(edu.proof).toContain('300 primary schools');
+    expect(edu.proof).toContain('23,000 teachers');
+    expect(bio.selectedWork[0].detail.startsWith('23,000+ teachers registered')).toBe(true);
+    for (const f of [edu.headline.value, edu.headline.label, edu.proof, bio.selectedWork[0].detail]) expect(f).not.toMatch(/PLACEHOLDER/);
   });
 
   it('search and share text (meta, Open Graph, Twitter) has no [PLACEHOLDER] (N2)', () => {

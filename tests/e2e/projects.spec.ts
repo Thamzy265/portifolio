@@ -41,18 +41,22 @@ test.describe('/projects', () => {
     }
   });
 
-  test('the unconfirmed 300+ schools attribution shows as [PLACEHOLDER] text, inside its card at 320px (F6)', async ({ page }) => {
+  test('the school figures show the sourced numbers inside their card at 320px, no 300+ schools (F6)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/projects');
     const edu = bio.industries.find((i) => i.id === 'education')!;
     const num = page.locator('#industries .num').first();
-    await expect(num.locator('b')).toHaveText(edu.headline.value);
-    expect(edu.headline.value).toMatch(/^\[PLACEHOLDER: /);
-    const r = await num.locator('b').evaluate((b) => ({ right: b.getBoundingClientRect().right, card: b.closest('.ind')!.getBoundingClientRect().right }));
+    await expect(num.locator('b')).toHaveText('300');
+    await expect(num).toContainText(edu.headline.label);
+    const r = await num.evaluate((n) => ({ right: n.querySelector('b')!.getBoundingClientRect().right, labelRight: n.querySelector('span')!.getBoundingClientRect().right, card: n.closest('.ind')!.getBoundingClientRect().right }));
     expect(r.right).toBeLessThanOrEqual(r.card);
-    await expect(page.locator('#selected-work')).toContainText('[PLACEHOLDER: confirm 300+ schools attribution]');
-    const outside = (await page.locator('body').innerText()).replace(/\[PLACEHOLDER: [^\]]*\]/g, '');
-    expect(outside).not.toMatch(/300\+ schools/i);
+    expect(r.labelRight).toBeLessThanOrEqual(r.card + 1);
+    await expect(page.locator('#industries')).toContainText('300 primary schools');
+    await expect(page.locator('#industries')).toContainText('23,000 teachers');
+    await expect(page.locator('#selected-work')).toContainText('23,000+ teachers registered');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    expect(await page.locator('body').innerText()).not.toMatch(/300\+ schools/i);
   });
 
   test('the header nav links to /projects on both pages, and it opens there (F14)', async ({ page }) => {
