@@ -1,5 +1,26 @@
 # Status log
 
+## 2026-12-17 — Phase 2 — CGA figures: QA pass, waiting for PM merge approval
+- Changed: QA 5/5 criteria pass, all automated, on the built site (5ad2559). Evidence: docs/qa/phase2.md ("2026-12-17 CGA figures re-check"; criterion 6 rewritten), screens docs/qa/phase2/screens/cga-education-card-320.png, cga-education-card-1440.png, cga-selected-work-tmis-1440.png. Contrast 9.96:1. Build fails with a clear message on a headline "301". No video (no new user flow).
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`, no push)
+- Open findings: N1–N3 Low notes (non-blocking). QA note: one muddled sentence about 200% zoom in the new QA section (wording only).
+- Decisions: none new
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; production systems count; sixth country; statuses; removed content; ffmpeg; next upgrade
+
+## 2026-12-17 — Phase 2 — CGA figures: reviewer re-check approve with notes
+- Changed: reviewer narrow re-check of 23d68b0 and 70d6691; all prior items fixed. Check command exit 0 after the final commit: Vitest 138, Playwright 144.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
+- Open findings: 3 Low notes, non-blocking, left as is by lead: N1 build check compares digits only, so "300+" vs "300" is caught by the unit and built-page tests, not by parseBio; N2 a headline with no digits skips the check (no current data affected); N3 single-digit numbers are a weak match ("3-level" is in its proof today).
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: developer cleanup round
+- Changed: 23d68b0 industry headline numbers must appear in their proof (build error otherwise; failing test shown first). 70d6691 fixes T1 (removed), T2 (head check only near "school"), T3 (select by #ind-education, values from bio). Check command exit 0: Vitest 138, Playwright 144.
+- Gates: developer pass · tester pass · reviewer re-check next · QA after · PM merge waiting
+- Open findings: none open (T1–T4 and headline check fixed)
+- Decisions: none new
+- Blockers: none new
+
 ## 2026-12-17 — Phase 2 — CGA figures: reviewer approve with notes
 - Changed: reviewer checked 43c02e7 and 235bbd0 against the CGA quotes: all three wordings supported. Check command exit 0 (Vitest 135, Playwright 145).
 - Gates: developer small cleanup round next (T1–T3 and headline check) · tester pass · reviewer approve with notes · QA after · PM merge waiting
