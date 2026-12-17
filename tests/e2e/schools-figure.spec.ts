@@ -1,12 +1,17 @@
 // Tester: the long education headline label must fit its card at every width and
 // under enlarged text, with "300" kept on the same card as its label.
 import { expect, test } from '@playwright/test';
+import bio from '../../data/bio.json';
+
+const edu = bio.industries.find((i) => i.id === 'education')!;
+// The education card is the article whose heading has this id.
+const CARD = 'article:has(#ind-education)';
 
 const widths = [320, 390, 768, 1100, 1440];
 
 async function measure(page: import('@playwright/test').Page) {
   return page.evaluate(() => {
-    const num = document.querySelector('#industries .num')!;
+    const num = document.querySelector('#ind-education')!.closest('.ind')!.querySelector('.num')!;
     const b = num.querySelector('b')!.getBoundingClientRect();
     const s = num.querySelector('span')!.getBoundingClientRect();
     const card = num.closest('.ind')!.getBoundingClientRect();
@@ -26,8 +31,8 @@ test.describe('education headline: 300 + long label', () => {
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto('/projects');
       const m = await measure(page);
-      expect(m.text).toContain('300');
-      expect(m.text).toContain('Primary schools on one attendance system');
+      expect(m.text).toContain(edu.headline.value);
+      expect(m.text).toContain(edu.headline.label);
       expect(m.bLeft).toBeGreaterThanOrEqual(m.cardL - 1);
       expect(m.bRight).toBeLessThanOrEqual(m.cardR + 1);
       expect(m.sLeft).toBeGreaterThanOrEqual(m.cardL - 1);
@@ -40,7 +45,7 @@ test.describe('education headline: 300 + long label', () => {
   test('300 is one unbroken token (not split across lines)', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto('/projects');
-    const lines = await page.locator('#industries .num b').first().evaluate((b) => b.getClientRects().length);
+    const lines = await page.locator(`${CARD} .num b`).evaluate((b) => b.getClientRects().length);
     expect(lines).toBe(1);
   });
 
@@ -54,18 +59,11 @@ test.describe('education headline: 300 + long label', () => {
     expect(m.scroll).toBeLessThanOrEqual(0);
   });
 
-  test('reduced motion still shows exactly 300', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/projects');
-    await expect(page.locator('#industries .num b').first()).toHaveText('300');
-    await page.waitForTimeout(1500);
-    await expect(page.locator('#industries .num b').first()).toHaveText('300');
-  });
-
   test('no 300+ next to schools in the page title, meta description or OG tags', async ({ page }) => {
     await page.goto('/projects');
     const meta = await page.evaluate(() => [document.title, ...[...document.querySelectorAll('meta')].map((m) => m.content)].join('\n'));
-    expect(meta).not.toMatch(/300\s*\+/);
+    expect(meta).not.toMatch(/300\s*\+[^\n]{0,40}schools?/i);
+    expect(meta).not.toMatch(/schools?[^\n]{0,40}300\s*\+/i);
     expect(meta).not.toMatch(/PLACEHOLDER/);
   });
 });

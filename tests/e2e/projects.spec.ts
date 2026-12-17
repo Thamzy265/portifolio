@@ -45,8 +45,8 @@ test.describe('/projects', () => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/projects');
     const edu = bio.industries.find((i) => i.id === 'education')!;
-    const num = page.locator('#industries .num').first();
-    await expect(num.locator('b')).toHaveText('300');
+    const num = page.locator('article:has(#ind-education) .num');
+    await expect(num.locator('b')).toHaveText(edu.headline.value);
     await expect(num).toContainText(edu.headline.label);
     const r = await num.evaluate((n) => ({ right: n.querySelector('b')!.getBoundingClientRect().right, labelRight: n.querySelector('span')!.getBoundingClientRect().right, card: n.closest('.ind')!.getBoundingClientRect().right }));
     expect(r.right).toBeLessThanOrEqual(r.card);

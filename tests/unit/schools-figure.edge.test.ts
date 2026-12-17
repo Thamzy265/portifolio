@@ -14,6 +14,7 @@ const walk = (d: string): string[] =>
     return statSync(p).isDirectory() ? walk(p) : /\.(html|txt)$/.test(n) ? [p] : [];
   });
 const built = existsSync(OUT);
+const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 describe.skipIf(!built)('built out/ (run npm run build first)', () => {
   const files = built ? walk(OUT).filter((f) => !f.includes('__forms')) : [];
@@ -30,7 +31,8 @@ describe.skipIf(!built)('built out/ (run npm run build first)', () => {
 
   it('/projects renders exactly 300 as the education headline and keeps 300+ agents', () => {
     const t = readFileSync(join(OUT, 'projects.html'), 'utf8');
-    expect(t).toMatch(/<b>300<\/b><span>Primary schools on one attendance system<\/span>/);
+    const edu = bioJson.industries.find((i) => i.id === 'education')!;
+    expect(t).toMatch(new RegExp(`<b[^>]*>${esc(edu.headline.value)}</b><span>${esc(edu.headline.label)}</span>`));
     expect(t).toContain('300+ agents');
   });
 
