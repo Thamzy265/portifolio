@@ -1,5 +1,33 @@
 # Status log
 
+## 2026-12-17 — Phase 2 — CGA figures: reviewer approve with notes
+- Changed: reviewer checked 43c02e7 and 235bbd0 against the CGA quotes: all three wordings supported. Check command exit 0 (Vitest 135, Playwright 145).
+- Gates: developer small cleanup round next (T1–T3 and headline check) · tester pass · reviewer approve with notes · QA after · PM merge waiting
+- Open findings: 4 Low/cleanup: T1 reduced-motion test cannot fail (no animation) — T2 head test would fail on a true "300+ agents" — T3 tests depend on industry order and exact label — T4 log wording (fixed by lead). Pre-existing Low: industry headline values are not checked against their proof at build time; lead schedules the fix in the same round (data integrity is never deferred).
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: tester pass
+- Changed: 235bbd0 adds 15 tests (tests/unit/schools-figure.edge.test.ts, tests/e2e/schools-figure.spec.ts), the data-driven ones shown failing on the old data (the hasNumber and production-systems tests are regression locks, not red-then-green; corrected after review T4). Covers 320–1440px fit, 200% root font, reduced motion, no "300+ schools" or PLACEHOLDER in built pages and head. Check command exit 0.
+- Gates: developer pass · tester pass · reviewer next · QA after · PM merge waiting
+- Open findings: none. Tester note: industry headlines are not checked by hasNumber at build time (pre-existing gap); sent to the reviewer to weigh.
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: developer pass
+- Changed: 43c02e7 fix(content): use the CGA-sourced school and teacher figures. data/bio.json education headline "300" / "Primary schools on one attendance system", proof and TMIS detail reworded; tests updated (failing first at content.test.ts:118). Check command exit 0: Vitest 129, Playwright 136.
+- Gates: developer pass · tester next · reviewer after · QA after · PM merge waiting
+- Open findings: none
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — PM decision: school figures from the CGA website
+- Changed: lead checked the 8 CGA project pages linked from data/projects.json. "300 schools" belongs to Wi De Ya ("rollout of Wi De Ya to 300 primary schools in Sierra Leone"), not TMIS. TMIS figures are teachers: over 23,400 registered (CGA, as of Dec 2025). MESIP: 1,200 primary schools.
+- Gates: developer next (content fix, small: one data file, no new data or integration) · tester · reviewer · QA · PM merge waiting
+- Open findings: none
+- Decisions: PM approved the three wording changes proposed on 2026-12-17 (Education headline "300" primary schools; Education proof line with 300 primary schools and 23,000+ teachers registered; TMIS detail with 23,000+ teachers registered). PM said: "Make those changes". Still open: "10+ production systems" (stays [PLACEHOLDER]), sixth country.
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; production systems count; sixth country; statuses; removed content; ffmpeg; next upgrade
+
 ## 2026-12-14 — Phase 2 — QA pass, waiting for PM merge approval
 - Changed: reviewer narrow re-check approved N1–N3 and cleanup (6 commits e1b283d..dab1e7b), check command passes (Vitest 129, Playwright 136). QA: 9/9 criteria pass; evidence `docs/qa/phase2.md`, `docs/qa/phase2/screens/` (12 files), video `qa-artifacts/phase2/video/phase2-main-flow.webm` (git-ignored). LCP on throttled mobile 1.55–2.15 s.
 - Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`)
