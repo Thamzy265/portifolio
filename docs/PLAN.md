@@ -37,7 +37,7 @@
 
 - [ ] Upgrade eslint 9.17 chain to the non-breaking fix (eslint 9.39.x + typescript-eslint) — reviewer D1 (dev-only advisories: cross-spawn, brace-expansion, js-yaml, minimatch) — owner: developer — due 2026-12-21
 - [ ] Upgrade next 15.1.4 to the latest 15.5.x — reviewer D2 (pre-existing advisories incl. GHSA-9qr9-h5gf-34mp; static export not affected, `next dev`/`next start` are) — owner: developer — due before the next release to main. Until then run `npm run dev` bound to 127.0.0.1 only. PM approved 2026-12-21.
-- [ ] Move Netlify builds from Node 20 (end of life 2026-04-30) to a supported LTS (22 or 24) in netlify.toml, checked with a Netlify deploy preview — reviewer R5 — owner: developer — due before the next release to main. Needs PM OK (deploy config on the current host).
+- [ ] Move Netlify builds from Node 20 (end of life 2026-04-30) to a supported LTS (22 or 24) in netlify.toml, checked with a Netlify deploy preview — reviewer R5 — owner: developer — due before the next release to main. PM approved 2026-12-21 ("node upgrade"). Deploy preview needs a push: ask the PM first.
 - [ ] Add app/not-found.tsx with its own title and robots noindex, so 404.html has one title and no "index, follow" — reviewer R3 (pre-existing) — owner: developer — due before the next release to main.
 
 ## Open decisions (PM)

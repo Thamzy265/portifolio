@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps: cleanup round done; Node upgrade added
+- Changed: 518d912 (R4 dev binds 127.0.0.1), 633e568 (R2 serve-out returns 404.html with 404, R7 exact-case names, R9 font filter), 9878af2 (R8 stale-build guard, R6 head snapshot rename). Failing runs shown for R4 and R2; R7 cannot fail first on Linux. Check command exit 0: Vitest 161, Playwright 156. PM approved the Node upgrade (R5), recorded in fix/content-countries' log entry "2026-12-21 — PM decisions: CV, production systems, Node upgrade, clips sign-off": PM said "… and node upgrade …". R5 is added to this branch.
+- Gates: developer (R5) next · tester pass (round 1) · reviewer re-check after (cleanup + R5) · QA after · PM merge waiting
+- Open findings: none open apart from R5 in progress; R1 Later line; R3 dated task
+- Decisions: PM (2026-12-21) approved the Node upgrade
+- Blockers: Lead (PM): a push for a Netlify deploy preview will need approval
+
 ## 2026-12-21 — Maintain — deps (D1, D2): reviewer approve with notes
 - Changed: reviewer approved bb56b6c and 77fed7e; supply chain clean (all registry.npmjs.org, sha512, exact pins). Check command exit 0: Vitest 158, Playwright 152. Lead added the R1 Later line (next 16) and two dated tasks (R5 Node 20 on Netlify, R3 not-found page) to docs/PLAN.md.
 - Gates: developer cleanup round next (R2, R4, R6–R9) · tester pass · reviewer approve with notes · QA after · PM merge waiting
