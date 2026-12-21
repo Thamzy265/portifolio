@@ -42,3 +42,7 @@ qa-artifacts/
 
 # Local Claude Code settings (machine-specific hooks)
 .claude/settings.local.json
+
+# Playwright output
+/test-results/
+/playwright-report/

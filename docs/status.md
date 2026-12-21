@@ -1,5 +1,117 @@
 # Status log
 
+## 2026-12-21 — Phase 2 — PM merge approval
+- Changed: PM approved the merge of feat/phase2-rebrand into redesign (local `git merge --no-ff`, no push). Plan box stays unticked until redesign merges to main (per docs/PLAN.md).
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge approved
+- Open findings: N1–N3 Low notes (non-blocking)
+- Decisions: PM merge approval (2026-12-21). PM said: "you can go ahead and merge". Countries (2026-12-21), PM said: "I have worked on projects that have been used in Malawi, Botswana, Namibia, Zimbabwe, Ethiopia, Sierra Leona, South Africa". That is 7 countries against "6 countries" on the site; wording change waits for PM confirmation (whether the UK counts, and Zambia, which data/projects.json lists for Perivoli).
+- Blockers: Lead (PM): country count wording; production systems count; statuses; removed content; ffmpeg; next upgrade (D2). D1 eslint upgrade is due today.
+
+## 2026-12-17 — Phase 2 — CGA figures: QA pass, waiting for PM merge approval
+- Changed: QA 5/5 criteria pass, all automated, on the built site (5ad2559). Evidence: docs/qa/phase2.md ("2026-12-17 CGA figures re-check"; criterion 6 rewritten), screens docs/qa/phase2/screens/cga-education-card-320.png, cga-education-card-1440.png, cga-selected-work-tmis-1440.png. Contrast 9.96:1. Build fails with a clear message on a headline "301". No video (no new user flow).
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`, no push)
+- Open findings: N1–N3 Low notes (non-blocking). QA note: one muddled sentence about 200% zoom in the new QA section (wording only).
+- Decisions: none new
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; production systems count; sixth country; statuses; removed content; ffmpeg; next upgrade
+
+## 2026-12-17 — Phase 2 — CGA figures: reviewer re-check approve with notes
+- Changed: reviewer narrow re-check of 23d68b0 and 70d6691; all prior items fixed. Check command exit 0 after the final commit: Vitest 138, Playwright 144.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
+- Open findings: 3 Low notes, non-blocking, left as is by lead: N1 build check compares digits only, so "300+" vs "300" is caught by the unit and built-page tests, not by parseBio; N2 a headline with no digits skips the check (no current data affected); N3 single-digit numbers are a weak match ("3-level" is in its proof today).
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: developer cleanup round
+- Changed: 23d68b0 industry headline numbers must appear in their proof (build error otherwise; failing test shown first). 70d6691 fixes T1 (removed), T2 (head check only near "school"), T3 (select by #ind-education, values from bio). Check command exit 0: Vitest 138, Playwright 144.
+- Gates: developer pass · tester pass · reviewer re-check next · QA after · PM merge waiting
+- Open findings: none open (T1–T4 and headline check fixed)
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: reviewer approve with notes
+- Changed: reviewer checked 43c02e7 and 235bbd0 against the CGA quotes: all three wordings supported. Check command exit 0 (Vitest 135, Playwright 145).
+- Gates: developer small cleanup round next (T1–T3 and headline check) · tester pass · reviewer approve with notes · QA after · PM merge waiting
+- Open findings: 4 Low/cleanup: T1 reduced-motion test cannot fail (no animation) — T2 head test would fail on a true "300+ agents" — T3 tests depend on industry order and exact label — T4 log wording (fixed by lead). Pre-existing Low: industry headline values are not checked against their proof at build time; lead schedules the fix in the same round (data integrity is never deferred).
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: tester pass
+- Changed: 235bbd0 adds 15 tests (tests/unit/schools-figure.edge.test.ts, tests/e2e/schools-figure.spec.ts), the data-driven ones shown failing on the old data (the hasNumber and production-systems tests are regression locks, not red-then-green; corrected after review T4). Covers 320–1440px fit, 200% root font, reduced motion, no "300+ schools" or PLACEHOLDER in built pages and head. Check command exit 0.
+- Gates: developer pass · tester pass · reviewer next · QA after · PM merge waiting
+- Open findings: none. Tester note: industry headlines are not checked by hasNumber at build time (pre-existing gap); sent to the reviewer to weigh.
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — CGA figures: developer pass
+- Changed: 43c02e7 fix(content): use the CGA-sourced school and teacher figures. data/bio.json education headline "300" / "Primary schools on one attendance system", proof and TMIS detail reworded; tests updated (failing first at content.test.ts:118). Check command exit 0: Vitest 129, Playwright 136.
+- Gates: developer pass · tester next · reviewer after · QA after · PM merge waiting
+- Open findings: none
+- Decisions: none new
+- Blockers: none new
+
+## 2026-12-17 — Phase 2 — PM decision: school figures from the CGA website
+- Changed: lead checked the 8 CGA project pages linked from data/projects.json. "300 schools" belongs to Wi De Ya ("rollout of Wi De Ya to 300 primary schools in Sierra Leone"), not TMIS. TMIS figures are teachers: over 23,400 registered (CGA, as of Dec 2025). MESIP: 1,200 primary schools.
+- Gates: developer next (content fix, small: one data file, no new data or integration) · tester · reviewer · QA · PM merge waiting
+- Open findings: none
+- Decisions: PM approved the three wording changes proposed on 2026-12-17 (Education headline "300" primary schools; Education proof line with 300 primary schools and 23,000+ teachers registered; TMIS detail with 23,000+ teachers registered). PM said: "Make those changes". Still open: "10+ production systems" (stays [PLACEHOLDER]), sixth country.
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; production systems count; sixth country; statuses; removed content; ffmpeg; next upgrade
+
+## 2026-12-14 — Phase 2 — QA pass, waiting for PM merge approval
+- Changed: reviewer narrow re-check approved N1–N3 and cleanup (6 commits e1b283d..dab1e7b), check command passes (Vitest 129, Playwright 136). QA: 9/9 criteria pass; evidence `docs/qa/phase2.md`, `docs/qa/phase2/screens/` (12 files), video `qa-artifacts/phase2/video/phase2-main-flow.webm` (git-ignored). LCP on throttled mobile 1.55–2.15 s.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`)
+- Open findings: none blocking. Carried: D1 eslint (due 2026-12-21), D2 next upgrade (before release to main), N4 Later line. QA info: 1.26 MB mobile load without clips; real Netlify form delivery and real iOS playback not observed.
+- Decisions: none new
+- Blockers: Lead (PM): merge approval; iPhone/iPad check; facts, statuses, removed content, ffmpeg, next upgrade
+
+## 2026-12-14 — Phase 2 — reviewer re-check: approve with notes
+- Changed: reviewer re-check. F1–F13 and the F14 header link fixed; regression tests confirmed failing on the old code. Check command passes (Vitest 126, Playwright 132).
+- Gates: developer small round next (N1–N3) · tester pass · reviewer approve with notes · QA after · PM merge waiting
+- Open findings: 4 Low new: N1 contact form fails on Safari before 16 (no AbortSignal.timeout); N2 placeholder in the SEO/social description; N3 rare pause race in the avatar; N4 avatar stays on still if it woke before the first interaction (Later line added). Cleanup: substring figure match, failure path doesn't pause, serve-out path with spaces. Dependencies: D1 eslint chain (dev only) and D2 next 15.1.4 (pre-existing) added as dated tasks in docs/PLAN.md. UI spec h1 line updated.
+- Decisions: none new
+- Blockers: Lead (PM): facts, statuses, removed content, ffmpeg, next upgrade approval
+
+## 2026-12-14 — Phase 2 — developer fix round 2
+- Changed: 15 commits (6cd07dd..9bf0432) fixing F1–F13 and the header Projects link (F14 partial). Check command exit 0: Vitest 126/126, Playwright 132/132. vitest 4.1.12 (tinypool gone). Later line added by developer: avatar step stuck when a clip stalls after starting (trigger: one report of >20 s in wake/present).
+- Gates: developer pass · tester pass (round 1) · reviewer re-check running · QA after · PM merge waiting
+- Open findings: npm audit dev-only eslint 9.17 / typescript-eslint chain (cross-spawn critical, brace-expansion and js-yaml high); prod next 15.1.4 (pre-existing). Awaiting the reviewer on how to handle them.
+- Decisions: none new. The PM stopped the mockup server on port 8000.
+- Blockers: Lead (PM): F5 statuses, F6 facts, F14 removed content, clip re-encoding (ffmpeg), next upgrade
+
+## 2026-12-14 — Phase 2 — reviewer: block
+- Changed: reviewer branch review. Check command passes. Verdict: block, 14 findings.
+- Gates: developer fix round 2 (escalated to high effort, per the escalation rule) · tester pass · reviewer block · QA after · PM merge waiting
+- Open findings: Major F1 (Ask me about it from far down the page loses the project; no scroll when already on Projects). Medium F2 (avatar stuck when play() rejects or a clip stalls: Low Power Mode iPhones), F3 (clips load on page load on phones, ~0.5–1.5 MB before any interaction), F4 (contact POST has no timeout). Content F5 (six "Shipped" statuses not in any source), F6 ("10+ production systems" and 300+ schools shipped as live wording against the 2026-12-13 entry). Low F7 (no h1 after scene change), F8 (38px buttons on short phones), F9 (vitest 3.2.7 pulls tinypool advisories, dev only), F10–F13 (duplicate ids risk, first achievement always dropped, untrimmed email posted, test server crash on bad URL), F14 (old content no longer shown: list for the PM; header Projects link missing). Pre-existing: next 15.1.4 advisories (static export, not reachable), upgrade advised.
+- Decisions: none new. Lead applies the recorded 2026-12-13 rule for unanswered facts: F6 numbers become [PLACEHOLDER] and the six statuses render no sticker until the PM confirms.
+- Blockers: Lead (PM): F5 statuses, F6 facts, F14 removed content, whether clips may be re-encoded smaller (needs ffmpeg install), next upgrade as a separate item
+
+## 2026-12-14 — Phase 2 — developer fix round 1
+- Changed: commits 42d67c6 (B4), 57a8d1a (B5), 4238481 (B2), 049783a (B1, B3, contact border), 4d946a9 (footer credit restored). Check command exit 0: Vitest 112/112, Playwright 109/109.
+- Gates: developer pass · tester findings fixed (all repros pass) · reviewer next · QA · PM merge waiting
+- Open findings: none open from the tester. Developer design call: mini-project status stickers hidden on phones ≤600px tall.
+- Decisions: none new
+- Blockers: Lead (PM): removed content (stat, hero drawing, intro-video setting), "Shipped" statuses, two facts, sixth country
+
+## 2026-12-13 — Phase 2 — tester hand-off
+- Changed: tester commit e2c8352: 152 new tests (78 unit, 74 e2e). Suite: Vitest 109 pass / 3 fail, Playwright 100 pass / 9 fail; all failures are intentional repros.
+- Gates: developer fixing · tester findings open · reviewer next · QA · PM merge waiting
+- Open findings: 3 Major: B1 sideways scroll at ≥1101px while a clip shows; B2 a failed clip leaves the avatar stuck in "wake"; B3 short phones (320×640, 320×568, 390×667) cut off scene content. 3 Minor: B4 figure validation doesn't check achievements; B5 NaN scene index when the track has no scroll span; Impeccable hook: border on rounded Contact corners. Sent back to the developer (same effort, first fix round).
+- Decisions: none new
+- Blockers: Tester none · Lead (PM): removed content, "Shipped" statuses, the two facts, the sixth country
+
+## 2026-12-13 — Phase 2 — developer hand-off
+- Changed: 5 commits on `feat/phase2-rebrand` (data JSON + validators, avatar state machine, hero controller, homepage + /projects rebuild, clips committed, lib/site.ts removed after move). Check command exit 0: lint clean, build OK, Vitest 34 passed, Playwright 32 passed. Tailwind, postcss, autoprefixer and lucide-react uninstalled (unused after the CSS port); vitest pinned 3.2.7.
+- Gates: developer pass · tester next · reviewer · QA · PM merge waiting
+- Open findings: developer-reported risks: Intro buttons cut off at 320×640; avatar shadow past content width at 1440 (no scroll).
+- Decisions: none new. Lead brief conflicted with the 2026-12-13 entry on "10+ production systems" / "300+ schools": developer kept the existing live wording (lead brief); PM to confirm.
+- Blockers: Lead (PM): content removed without PM approval — footer line "Designed & built by William Nasoni", the "Web + Mobile" stat (kept in JSON, not shown), the decorative hero illustration, the unused IntroVideo placeholder; 6 projects set to "Shipped" by assumption (MESIP, PROSPER, MEL, Perivoli, Wi De Ya, SCTP); 3 new avatarLines (MESIP, PROSPER, MEL); facts.
+
+## 2026-12-13 — Phase 2 — PM approved the deck
+- Changed: none (approval only). Developer briefed on `feat/phase2-rebrand` (from `redesign`), starting on opus because the work spans several modules and changes the content model.
+- Gates: design approved · developer in progress · tester, reviewer, QA, PM merge to come
+- Open findings: none new
+- Decisions: PM said (2026-12-13): "I have permissions to use the avatar, you can proceed with the recommendation". Applied to the deck's decisions: 1 motion Option A (hooks + CSS); 2 avatar clips folded into Phase 2; 4 portrait and clip rights confirmed by PM; 5 install Vitest and @playwright/test as dev dependencies. Decision 3 (facts) not answered: sixth country, "10+ production systems" and the 300+ schools attribution ship as `[PLACEHOLDER]` until the PM confirms.
+- Blockers: Lead: the three facts (PM)
+
 ## 2026-12-13 — Phase 2 — design and deck ready for the PM
 - Changed: size large (many modules, all content moves to new JSON files, font change; no new data store or personal data). Design note `docs/design/phase2-rebrand.md`, UI spec `docs/ui/phase2-home.md`, deck `docs/slides/phase2-rebrand.html`.
 - Gates: design waiting for PM approval · developer not briefed
