@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps (D1, D2): developer pass
+- Changed: bb56b6c next 15.1.4 → 15.5.31, eslint-config-next → 15.5.31, eslint 9.17.0 → 9.39.5, `npm audit fix` (non-breaking) for transitive packages. No code changes. Check command exit 0: Vitest 138, Playwright 144. out/ page list unchanged; __forms.html byte-identical.
+- Gates: developer pass · tester next · reviewer · QA · PM merge waiting
+- Open findings: npm audit 15 → 2 (0 critical). Remaining: next's bundled postcss <=8.5.22 (high) and the next advisory that points at it (moderate); npm offers a fix only via next 16 (major). Reviewer to judge reachability for a static export. `next lint` is deprecated in Next 16 (notice only).
+- Decisions: none new
+- Blockers: Lead (PM): whether to plan a Next 16 upgrade (after the reviewer's view)
+
 ## 2026-12-21 — Maintain — PM approvals: ffmpeg and the Next.js upgrade
 - Changed: Phase 2 merged into redesign (d1f6538, local, not pushed). ffmpeg and the next upgrade recorded under Approved tools in docs/PLAN.md. D1 (eslint, due today) and D2 (next) go together on chore/deps-next-eslint, because eslint-config-next must match the next version. Clip re-encoding becomes its own item once ffmpeg is installed.
 - Gates: deps item: developer next · tester · reviewer · QA · PM merge waiting
