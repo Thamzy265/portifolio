@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Phase 2 — PM merge approval
+- Changed: PM approved the merge of feat/phase2-rebrand into redesign (local `git merge --no-ff`, no push). Plan box stays unticked until redesign merges to main (per docs/PLAN.md).
+- Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge approved
+- Open findings: N1–N3 Low notes (non-blocking)
+- Decisions: PM merge approval (2026-12-21). PM said: "you can go ahead and merge". Countries (2026-12-21), PM said: "I have worked on projects that have been used in Malawi, Botswana, Namibia, Zimbabwe, Ethiopia, Sierra Leona, South Africa". That is 7 countries against "6 countries" on the site; wording change waits for PM confirmation (whether the UK counts, and Zambia, which data/projects.json lists for Perivoli).
+- Blockers: Lead (PM): country count wording; production systems count; statuses; removed content; ffmpeg; next upgrade (D2). D1 eslint upgrade is due today.
+
 ## 2026-12-17 — Phase 2 — CGA figures: QA pass, waiting for PM merge approval
 - Changed: QA 5/5 criteria pass, all automated, on the built site (5ad2559). Evidence: docs/qa/phase2.md ("2026-12-17 CGA figures re-check"; criterion 6 rewritten), screens docs/qa/phase2/screens/cga-education-card-320.png, cga-education-card-1440.png, cga-selected-work-tmis-1440.png. Contrast 9.96:1. Build fails with a clear message on a headline "301". No video (no new user flow).
 - Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge waiting (proposed: local `git merge --no-ff feat/phase2-rebrand` into `redesign`, no push)
