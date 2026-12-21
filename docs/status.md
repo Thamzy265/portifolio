@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps: Node 24 for Netlify (R5) developer pass
+- Changed: c162a3a netlify.toml NODE_VERSION 20 → 24, .nvmrc 24, engines node >=24; tests/unit/node-version.test.ts (agreement + EOL table; failed first on 20). Node 24 chosen over 26: Netlify's docs name 24 (its default) and do not name 26. Check command exit 0: Vitest 163, Playwright 156.
+- Gates: developer pass · tester pass (round 1; R5 covered by the developer's tests) · reviewer re-check next (cleanup round + R5) · QA after · PM merge waiting
+- Open findings: none. Unverified: a real Netlify build on Node 24 (needs a push for a deploy preview; PM approval needed). Local checks run on Node 26.
+- Decisions: none new
+- Blockers: Lead (PM): push for a deploy preview (later)
+
 ## 2026-12-21 — Maintain — deps: cleanup round done; Node upgrade added
 - Changed: 518d912 (R4 dev binds 127.0.0.1), 633e568 (R2 serve-out returns 404.html with 404, R7 exact-case names, R9 font filter), 9878af2 (R8 stale-build guard, R6 head snapshot rename). Failing runs shown for R4 and R2; R7 cannot fail first on Linux. Check command exit 0: Vitest 161, Playwright 156. PM approved the Node upgrade (R5), recorded in fix/content-countries' log entry "2026-12-21 — PM decisions: CV, production systems, Node upgrade, clips sign-off": PM said "… and node upgrade …". R5 is added to this branch.
 - Gates: developer (R5) next · tester pass (round 1) · reviewer re-check after (cleanup + R5) · QA after · PM merge waiting
