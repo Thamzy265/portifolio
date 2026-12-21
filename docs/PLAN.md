@@ -37,6 +37,8 @@
 
 - [ ] Upgrade eslint 9.17 chain to the non-breaking fix (eslint 9.39.x + typescript-eslint) — reviewer D1 (dev-only advisories: cross-spawn, brace-expansion, js-yaml, minimatch) — owner: developer — due 2026-12-21
 - [ ] Upgrade next 15.1.4 to the latest 15.5.x — reviewer D2 (pre-existing advisories incl. GHSA-9qr9-h5gf-34mp; static export not affected, `next dev`/`next start` are) — owner: developer — due before the next release to main. Until then run `npm run dev` bound to 127.0.0.1 only. PM approved 2026-12-21.
+- [ ] Move Netlify builds from Node 20 (end of life 2026-04-30) to a supported LTS (22 or 24) in netlify.toml, checked with a Netlify deploy preview — reviewer R5 — owner: developer — due before the next release to main. Needs PM OK (deploy config on the current host).
+- [ ] Add app/not-found.tsx with its own title and robots noindex, so 404.html has one title and no "index, follow" — reviewer R3 (pre-existing) — owner: developer — due before the next release to main.
 
 ## Open decisions (PM)
 
@@ -48,6 +50,7 @@
 
 ## Later
 
+- Upgrade next 15.5.x → 16.x and move `npm run lint` from `next lint` (removed in 16) to the ESLint CLI with flat config — npm audit's 2 remaining advisories (next's bundled postcss 8.4.31: GHSA-qx2v-qp2m-jg93, GHSA-6g55-p6wh-862q, GHSA-fxqj-rqcc-2cmp, GHSA-r28c-9q8g-f849) are fixed only in next 16 and can't be reached on this static export (postcss runs only at build and dev, on app/globals.css, which has no @import or sourceMappingURL; no CSS source maps are emitted) — trigger: npm audit --omit=dev reports ≥ 1 next advisory beyond these 4, or ≥ 1 stylesheet from outside this repo enters the build, or ≥ 1 route is served by `next start` or another Next server, or Next.js publishes ≥ 1 security advisory affecting 15.x with no 15.x fix — noted 2026-12-21 by reviewer (R1)
 - Avatar: replay the current state's clip when clips arm after a wake that happened before the first interaction (N4) — cosmetic, the still shows until the next scene change — trigger: one report of the avatar showing the still after interaction for more than one scene — noted 2026-12-14 by lead
 
 - Avatar: end a wake or present step when its clip stalls after it has started playing (today only clips that never start are timed out, F2) — rare; while stuck in wake, later scene changes don't move the avatar until 60 s pass with no scene change (scenes and bubble still work), and the still or last frame stays on screen meanwhile — trigger: one report from QA, the PM or a visitor of the avatar staying in "wake" or "present" for more than 20 s — noted 2026-12-14 by developer

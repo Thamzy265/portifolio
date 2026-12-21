@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps (D1, D2): reviewer approve with notes
+- Changed: reviewer approved bb56b6c and 77fed7e; supply chain clean (all registry.npmjs.org, sha512, exact pins). Check command exit 0: Vitest 158, Playwright 152. Lead added the R1 Later line (next 16) and two dated tasks (R5 Node 20 on Netlify, R3 not-found page) to docs/PLAN.md.
+- Gates: developer cleanup round next (R2, R4, R6–R9) · tester pass · reviewer approve with notes · QA after · PM merge waiting
+- Open findings: R1 Low (postcss in next, not reachable; Later line). R2 serve-out plain-text 404; R4 `npm run dev` listens on all interfaces; R6–R9 test cleanup — fixing now. R3, R5 pre-existing, now dated tasks.
+- Decisions: none new
+- Blockers: Lead (PM): OK to move Netlify builds to Node 22/24 (R5)
+
 ## 2026-12-21 — Maintain — deps (D1, D2): tester pass
 - Changed: 77fed7e adds 28 regression locks (tests/unit/build-output.test.ts, tests/e2e/upgrade.spec.ts, fixture head-tags.txt from the 15.1.4 build). Old and new builds are identical apart from hashed chunk names; the locks were shown to catch faults on a mutated out/. Check command exit 0: Vitest 158, Playwright 152.
 - Gates: developer pass · tester pass · reviewer next · QA · PM merge waiting
