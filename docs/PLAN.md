@@ -10,6 +10,8 @@
 - Approved tools:
   - Impeccable (project scope, telemetry off): `DO_NOT_TRACK=1 npx impeccable install --providers=claude --scope=project`, approved 2026-12-11
   - Vitest and @playwright/test (dev dependencies): `npm i -D vitest @playwright/test` (plus `@vitejs/plugin-react`, `@testing-library/react`, `jsdom` if needed for component tests), approved 2026-12-13
+  - ffmpeg (system package, to re-encode the avatar clips smaller): `sudo apt install ffmpeg`, run by the PM, approved 2026-12-21
+  - next 15.1.4 → latest 15.5.x and eslint-config-next to match (D2): `npm i next@15.5.x eslint-config-next@15.5.x`, approved 2026-12-21
 
 ## Milestone: redesign (phases from the PM's brief)
 
@@ -34,7 +36,7 @@
 ## Tasks (dated)
 
 - [ ] Upgrade eslint 9.17 chain to the non-breaking fix (eslint 9.39.x + typescript-eslint) — reviewer D1 (dev-only advisories: cross-spawn, brace-expansion, js-yaml, minimatch) — owner: developer — due 2026-12-21
-- [ ] Upgrade next 15.1.4 to the latest 15.5.x — reviewer D2 (pre-existing advisories incl. GHSA-9qr9-h5gf-34mp; static export not affected, `next dev`/`next start` are) — owner: developer — due before the next release to main. Until then run `npm run dev` bound to 127.0.0.1 only. Needs PM OK (asked 2026-12-14).
+- [ ] Upgrade next 15.1.4 to the latest 15.5.x — reviewer D2 (pre-existing advisories incl. GHSA-9qr9-h5gf-34mp; static export not affected, `next dev`/`next start` are) — owner: developer — due before the next release to main. Until then run `npm run dev` bound to 127.0.0.1 only. PM approved 2026-12-21.
 
 ## Open decisions (PM)
 

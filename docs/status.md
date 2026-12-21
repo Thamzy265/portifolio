@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — PM approvals: ffmpeg and the Next.js upgrade
+- Changed: Phase 2 merged into redesign (d1f6538, local, not pushed). ffmpeg and the next upgrade recorded under Approved tools in docs/PLAN.md. D1 (eslint, due today) and D2 (next) go together on chore/deps-next-eslint, because eslint-config-next must match the next version. Clip re-encoding becomes its own item once ffmpeg is installed.
+- Gates: deps item: developer next · tester · reviewer · QA · PM merge waiting
+- Open findings: none new
+- Decisions: PM (2026-12-21) said: "yes on the install ffmpeg, and next.js upgrade". Country count: PM did not pick an option; still open.
+- Blockers: Lead (PM): run the ffmpeg install (needs sudo); country count wording; production systems count; statuses; removed content
+
 ## 2026-12-21 — Phase 2 — PM merge approval
 - Changed: PM approved the merge of feat/phase2-rebrand into redesign (local `git merge --no-ff`, no push). Plan box stays unticked until redesign merges to main (per docs/PLAN.md).
 - Gates: developer pass · tester pass · reviewer approve with notes · QA pass · PM merge approved
