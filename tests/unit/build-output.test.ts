@@ -3,12 +3,24 @@
 // points the same checks at another build, e.g. a build of the pre-upgrade commit.
 // tests/unit/fixtures/head-tags.txt was captured from the 232c77c (Next 15.1.4)
 // build: every <title>, <meta> and <link rel=icon|canonical> plus the JSON-LD.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 const OUT = process.env.OUT_DIR ?? 'out';
 const read = (p: string) => readFileSync(join(OUT, p), 'utf8');
+
+// Fail (not skip) when out/ is missing or stale: these are lock tests, and a skip would let a
+// run without a build pass silently. (The other built-HTML tests skip; they are extra checks.)
+beforeAll(() => {
+  if (!existsSync(join(OUT, 'index.html'))) throw new Error(`${OUT}/index.html is missing: run npm run build first`);
+  if (process.env.OUT_DIR) return; // a build of another commit is allowed to be older than the sources
+  const built = statSync(join(OUT, 'index.html')).mtimeMs;
+  const inputs = ['package-lock.json', ...(existsSync('data') ? readdirSync('data').filter((f) => f.endsWith('.json')).map((f) => join('data', f)) : [])];
+  const newer = inputs.filter((f) => statSync(f).mtimeMs > built);
+  if (newer.length) throw new Error(`${OUT}/ is older than ${newer.join(', ')}: run npm run build first`);
+});
+
 const walk = (dir: string): string[] =>
   readdirSync(join(OUT, dir)).flatMap((n) => {
     const rel = join(dir, n);
@@ -94,7 +106,10 @@ describe('page head (title, meta, canonical, Open Graph, Twitter, JSON-LD)', () 
       return [`## ${f}`, ...kept];
     });
 
-  it('matches the Next 15.1.4 build tag for tag', () => {
+  // Regenerate the fixture after an intended head change:
+  //   UPDATE_HEAD_TAGS=1 npx vitest run tests/unit/build-output.test.ts -t "head-tags snapshot"
+  it('head-tags snapshot: every title, meta and icon/canonical link matches tests/unit/fixtures/head-tags.txt', () => {
+    if (process.env.UPDATE_HEAD_TAGS) writeFileSync('tests/unit/fixtures/head-tags.txt', headTags().join('\n') + '\n');
     const expected = readFileSync('tests/unit/fixtures/head-tags.txt', 'utf8').trimEnd().split('\n');
     expect(headTags()).toEqual(expected);
   });
