@@ -4,12 +4,17 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = ['/', '/projects'];
+// Unknown paths get out/404.html with status 404 (as on Netlify); it must load as cleanly as a real page.
+const NOT_FOUND = ['/no-such-page', '/projects/x/y'];
 
-for (const path of PAGES) {
+for (const path of [...PAGES, ...NOT_FOUND]) {
+  const expectedStatus = NOT_FOUND.includes(path) ? 404 : 200;
   test.describe(`console on ${path}`, () => {
     test('no console errors, warnings, page errors or hydration messages while loading and scrolling', async ({ page }) => {
       const bad: string[] = [];
       page.on('console', (m) => {
+        // Chrome logs the 404 status of the document itself as a console error; that is the expected answer here.
+        if (expectedStatus === 404 && new URL(m.location().url || 'x:').pathname === path && /Failed to load resource.*404/.test(m.text())) return;
         if (['error', 'warning'].includes(m.type())) bad.push(`${m.type()}: ${m.text()}`);
         else if (/hydrat|did not match|server rendered/i.test(m.text())) bad.push(`${m.type()}: ${m.text()}`);
       });
@@ -19,10 +24,12 @@ for (const path of PAGES) {
       });
       const sameOrigin = new Set<string>();
       page.on('response', (r) => {
-        if (r.url().startsWith('http://127.0.0.1') && r.status() >= 400) sameOrigin.add(`${r.status()} ${r.url()}`);
+        if (r.url().startsWith('http://127.0.0.1') && r.status() >= 400 && !(r.request().isNavigationRequest() && r.status() === expectedStatus)) sameOrigin.add(`${r.status()} ${r.url()}`);
         if (!r.url().startsWith('http://127.0.0.1')) bad.push(`external request: ${r.url()}`);
       });
-      await page.goto(path, { waitUntil: 'networkidle' });
+      const res = await page.goto(path, { waitUntil: 'networkidle' });
+      expect(res!.status()).toBe(expectedStatus);
+      if (expectedStatus === 404) await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(500);
       expect(bad).toEqual([]);
@@ -32,7 +39,7 @@ for (const path of PAGES) {
     test('every font the page uses is served from this origin as woff2', async ({ page }) => {
       const fonts: string[] = [];
       page.on('response', (r) => {
-        if (/\.woff2?$/.test(r.url())) fonts.push(`${r.status()} ${new URL(r.url()).origin}${new URL(r.url()).pathname.replace(/[^/]+$/, '')} ${r.headers()['content-type']}`);
+        if (r.request().resourceType() === 'font') fonts.push(`${r.status()} ${new URL(r.url()).origin}${new URL(r.url()).pathname.replace(/[^/]+$/, '')} ${r.headers()['content-type']}`);
       });
       await page.goto(path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);

@@ -2,8 +2,8 @@
 // Used by the Playwright e2e tests. Usage: node scripts/serve-out.mjs [port]
 // SERVE_ROOT=<dir> serves another folder (the unit tests use it).
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve, sep } from 'node:path';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { extname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = process.env.SERVE_ROOT ? resolve(process.env.SERVE_ROOT) + sep : fileURLToPath(new URL('../out/', import.meta.url));
@@ -14,13 +14,23 @@ const TYPES = {
   '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.txt': 'text/plain', '.xml': 'application/xml', '.ico': 'image/x-icon',
 };
 
+// Match file names exactly, as Netlify (Linux) does, even on a case-insensitive filesystem.
+async function exactCase(file) {
+  let dir = ROOT;
+  for (const part of relative(ROOT, file).split(sep)) {
+    if (!(await readdir(dir)).includes(part)) return false;
+    dir = join(dir, part);
+  }
+  return true;
+}
+
 async function find(path) {
   const clean = normalize(path).replace(/^(\.\.[/\\])+/, '');
   for (const p of [clean, `${clean}.html`, join(clean, 'index.html')]) {
     const file = join(ROOT, p);
     if (!file.startsWith(ROOT)) return null;
     try {
-      if ((await stat(file)).isFile()) return file;
+      if ((await stat(file)).isFile() && (await exactCase(file))) return file;
     } catch {}
   }
   return null;
@@ -60,7 +70,10 @@ createServer(async (req, res) => {
     }
     const file = await find(path);
     if (!file) {
-      res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+      // Like Netlify: unknown paths get the site's 404.html with status 404.
+      const page = await find('/404.html');
+      if (page) res.writeHead(404, { 'content-type': TYPES['.html'] }).end(await readFile(page));
+      else res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
       return;
     }
     const body = await readFile(file);

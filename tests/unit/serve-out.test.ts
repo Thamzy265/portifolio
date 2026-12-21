@@ -23,6 +23,8 @@ const freePort = () =>
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'serve-out-'));
   writeFileSync(join(dir, 'clip.txt'), BODY);
+  writeFileSync(join(dir, '404.html'), '<h1>custom 404</h1>');
+  writeFileSync(join(dir, 'Page.html'), 'page');
   const port = await freePort();
   base = `http://127.0.0.1:${port}`;
   server = spawn(process.execPath, ['scripts/serve-out.mjs', String(port)], { env: { ...process.env, SERVE_ROOT: dir }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -40,6 +42,21 @@ afterAll(() => {
 const get = (path: string, headers: Record<string, string> = {}) => fetch(base + path, { headers });
 
 describe('scripts/serve-out.mjs (F13)', () => {
+  it('answers unknown paths with 404.html and status 404, like Netlify', async () => {
+    for (const p of ['/nope', '/a/b/c']) {
+      const r = await get(p);
+      expect(r.status, p).toBe(404);
+      expect(r.headers.get('content-type'), p).toMatch(/text\/html/);
+      expect(await r.text(), p).toBe('<h1>custom 404</h1>');
+    }
+  });
+
+  it('matches file names case-sensitively on any filesystem', async () => {
+    expect((await get('/Page')).status).toBe(200);
+    expect((await get('/page')).status).toBe(404);
+    expect((await get('/PAGE.html')).status).toBe(404);
+  });
+
   it('answers 400 to a malformed percent-encoding and keeps serving', async () => {
     expect((await get('/%E0%A4%A')).status).toBe(400);
     expect((await get('/%')).status).toBe(400);
