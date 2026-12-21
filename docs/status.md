@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps (D1, D2): tester pass
+- Changed: 77fed7e adds 28 regression locks (tests/unit/build-output.test.ts, tests/e2e/upgrade.spec.ts, fixture head-tags.txt from the 15.1.4 build). Old and new builds are identical apart from hashed chunk names; the locks were shown to catch faults on a mutated out/. Check command exit 0: Vitest 158, Playwright 152.
+- Gates: developer pass · tester pass · reviewer next · QA · PM merge waiting
+- Open findings: none. Not testable locally: Netlify form parsing and deploy redirects.
+- Decisions: none new
+- Blockers: none new
+
 ## 2026-12-21 — Maintain — deps (D1, D2): developer pass
 - Changed: bb56b6c next 15.1.4 → 15.5.31, eslint-config-next → 15.5.31, eslint 9.17.0 → 9.39.5, `npm audit fix` (non-breaking) for transitive packages. No code changes. Check command exit 0: Vitest 138, Playwright 144. out/ page list unchanged; __forms.html byte-identical.
 - Gates: developer pass · tester next · reviewer · QA · PM merge waiting
