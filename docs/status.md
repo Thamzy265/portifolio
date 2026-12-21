@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-21 — Maintain — deps: reviewer re-check approve with notes
+- Changed: reviewer re-checked 518d912, 633e568, 9878af2, c162a3a and the PLAN changes: R2, R4–R9 fixed; serve-out probed for traversal (none); Node 24 EOL table verified. Check command exit 0: Vitest 163, Playwright 156.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
+- Open findings: N1 Low stale-build guard ignores app/components/lib changes (check command always rebuilds); N2 Low EOL test fails with no early warning (intended). Left as is by lead. R5 box not ticked until a Netlify deploy preview builds on Node 24 (needs PM push approval).
+- Decisions: none new
+- Blockers: Lead (PM): push for a deploy preview
+
 ## 2026-12-21 — Maintain — deps: Node 24 for Netlify (R5) developer pass
 - Changed: c162a3a netlify.toml NODE_VERSION 20 → 24, .nvmrc 24, engines node >=24; tests/unit/node-version.test.ts (agreement + EOL table; failed first on 20). Node 24 chosen over 26: Netlify's docs name 24 (its default) and do not name 26. Check command exit 0: Vitest 163, Playwright 156.
 - Gates: developer pass · tester pass (round 1; R5 covered by the developer's tests) · reviewer re-check next (cleanup round + R5) · QA after · PM merge waiting
