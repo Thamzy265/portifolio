@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-23 — All items — PM status update
+- Changed: status update sent to PM. No team work since 2026-12-21. Found on chore/avatar-clips: developer fix round committed b89ad94 (F1), e86bffc (L1, L2), d65cae0 (F2, L5), not yet logged; uncommitted edits to app/globals.css and tests/e2e/edge.spec.ts in its worktree (likely L3/B1, round not finished).
+- Gates: deps — developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting. Avatar clips — developer fix round unfinished · tester pass · reviewer block (re-check after fixes) · QA · PM merge waiting. Content/countries — developer pass · tester next · reviewer · QA · PM merge waiting.
+- Open findings: avatar clips F1, F2 Medium (fixes committed, not re-checked); L3 open; L6 PM question. Deps N1, N2 Low (left as is).
+- Decisions: none new
+- Blockers: Lead (PM): push for a Netlify deploy preview (R5); AI disclosure (L6); CV look sign-off; iPhone check; country count wording
+
 ## 2026-12-21 — Maintain — deps: reviewer re-check approve with notes
 - Changed: reviewer re-checked 518d912, 633e568, 9878af2, c162a3a and the PLAN changes: R2, R4–R9 fixed; serve-out probed for traversal (none); Node 24 EOL table verified. Check command exit 0: Vitest 163, Playwright 156.
 - Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
