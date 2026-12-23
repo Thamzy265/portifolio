@@ -2,9 +2,9 @@
 
 My personal portfolio site — Senior Full Stack & Mobile Developer, based in Manchester, UK.
 
-The site is **industry-led**: it leads with the industries I work in (Education, Finance, Customer Engagement) and the capabilities I offer across all of them, with a compact Selected Work list as supporting evidence.
+Homepage: a pinned hero with five scenes (Intro, About, Projects, Skills, Contact) and a living avatar, then About, Featured work, Skills, More work and Contact. `/projects` lists every project plus Showcase, Industries, Capabilities, Experience and Selected work.
 
-Built with **Next.js (App Router) + TypeScript + Tailwind CSS** (Geist + Geist Mono via `next/font`), configured as a **static export** and deployed to **Netlify** (free tier) with **Netlify Forms** wired up for the contact form.
+Built with **Next.js (App Router) + TypeScript** and plain CSS (`app/globals.css`), fonts self-hosted via `next/font` (Bricolage Grotesque, DM Sans, Instrument Serif), configured as a **static export** and deployed to **Netlify** with **Netlify Forms** for the contact form.
 
 ---
 
@@ -31,39 +31,32 @@ The output lands in `out/` and can be served by any static host. `netlify.toml` 
 ## Project structure
 
 ```
-app/
-  layout.tsx          # root layout, fonts (Geist + Geist Mono), metadata, OG/twitter, favicon
-  page.tsx            # single-page composition of all sections
-  sitemap.ts          # sitemap.xml generator
-  globals.css         # Tailwind base + design tokens + reveal/hero-stagger animations
-components/
-  Nav.tsx             # sticky nav + animated hamburger
-  Hero.tsx            # name, subtitle, value prop, CTAs (with on-load stagger)
-  About.tsx           # bio + stat strip + profile photo
-  Showcase.tsx        # "What I build" — bullets + animated phone/code illustration
-  HeroIllustration.tsx # the inline-SVG phone + code window used by Showcase
-  TechStrip.tsx       # "Built with" — monochrome inline-SVG tech logos
-  IntroVideo.tsx      # video placeholder/embed (currently not in page.tsx)
-  Industries.tsx      # three industry cards with count-up headline stats — the core
-  Capabilities.tsx    # cross-cutting capability grid
-  Experience.tsx      # timeline
-  SelectedWork.tsx    # compact, understated list of representative builds
-  Skills.tsx          # grouped skill tags
-  Contact.tsx         # Netlify Forms contact form
-  Footer.tsx
-  AnimatedNumber.tsx  # IntersectionObserver-driven count-up
-  RevealOnScroll.tsx  # fade-in IntersectionObserver, respects reduced-motion
-  Section.tsx         # shared section shell (eyebrow + index + title + intro)
+data/
+  bio.json            # ALL site copy, links, scenes (with avatarLine), skills, /projects sections
+  projects.json       # every project: placement featured | more | projects-only
 lib/
-  site.ts             # ALL site content + URLs — edit here
+  content.ts          # types + validators; a missing field fails `npm run build`
+  data.ts             # the only place pages read content from
+  avatar.ts           # avatar state machine (sleep → wake → idle, present, talk, 60 s sleep)
+  hero.ts             # scene/project controller behind window.showScene / window.showProject
+app/
+  layout.tsx          # fonts, metadata
+  page.tsx            # homepage
+  projects/page.tsx   # /projects
+  globals.css         # design tokens + all styles
+components/           # Hero, Avatar, HomeSections, Contact, SiteHeader, SiteFooter, ...
 public/
   __forms.html        # hidden static form for Netlify detection (do not delete)
-  cv/William-Nasoni-CV.pdf
-  profile.jpg
-  favicon.svg
-  robots.txt
-netlify.toml
-next.config.mjs       # output: 'export' (static export)
-tailwind.config.ts
+  avatar/             # avatar.jpeg + sleep/wake/idle/talk/present.mp4
+tests/
+  unit/               # Vitest: data validation, avatar, hero
+  e2e/                # Playwright against the static export in out/
+```
+
+## Tests
+
+```bash
+npm run build   # the e2e tests serve out/
+npm test        # Vitest, then Playwright (uses the cached Chromium in ~/.cache/ms-playwright, or PW_CHROMIUM)
 ```
 

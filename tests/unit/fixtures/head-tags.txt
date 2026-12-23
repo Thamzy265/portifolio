@@ -1,0 +1,63 @@
+## index.html
+<meta name="theme-color" content="#FFFDF8"/>
+<title>William Nasoni — Senior Full Stack &amp; Mobile Developer</title>
+<meta name="description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<meta name="application-name" content="William Nasoni"/>
+<meta name="author" content="William Nasoni"/>
+<meta name="keywords" content="William Nasoni,Senior Full Stack Developer,Mobile Developer,Flutter,Angular,Node.js,Manchester,Software Engineer"/>
+<meta name="creator" content="William Nasoni"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:title" content="William Nasoni — Senior Full Stack &amp; Mobile Developer"/>
+<meta property="og:description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<meta property="og:url" content="https://wnasoni.com"/>
+<meta property="og:site_name" content="William Nasoni"/>
+<meta property="og:locale" content="en_GB"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="William Nasoni — Senior Full Stack &amp; Mobile Developer"/>
+<meta name="twitter:description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<link rel="icon" href="/favicon.svg"/>
+## projects.html
+<meta name="theme-color" content="#FFFDF8"/>
+<title>Selected Projects · William Nasoni</title>
+<meta name="description" content="Client projects by William Nasoni, full stack engineer — national teacher and attendance systems, cash-transfer and M&amp;E platforms across six countries, with a product walkthrough."/>
+<meta name="application-name" content="William Nasoni"/>
+<meta name="author" content="William Nasoni"/>
+<meta name="keywords" content="William Nasoni,Senior Full Stack Developer,Mobile Developer,Flutter,Angular,Node.js,Manchester,Software Engineer"/>
+<meta name="creator" content="William Nasoni"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://wnasoni.com/projects"/>
+<meta property="og:title" content="William Nasoni – Selected Projects"/>
+<meta property="og:description" content="Client projects by William Nasoni, full stack engineer — national teacher and attendance systems, cash-transfer and M&amp;E platforms across six countries, with a product walkthrough."/>
+<meta property="og:url" content="https://wnasoni.com/projects"/>
+<meta property="og:image" content="https://wnasoni.com/video/campaign-platform-poster.jpg"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="720"/>
+<meta property="og:image:alt" content="William Nasoni – Selected Projects"/>
+<meta property="og:type" content="article"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="William Nasoni – Selected Projects"/>
+<meta name="twitter:description" content="Client projects by William Nasoni, full stack engineer — national teacher and attendance systems, cash-transfer and M&amp;E platforms across six countries, with a product walkthrough."/>
+<meta name="twitter:image" content="https://wnasoni.com/video/campaign-platform-poster.jpg"/>
+<link rel="icon" href="/favicon.svg"/>
+## 404.html
+<meta name="robots" content="noindex"/>
+<title>404: This page could not be found.</title>
+<meta name="theme-color" content="#FFFDF8"/>
+<title>William Nasoni — Senior Full Stack &amp; Mobile Developer</title>
+<meta name="description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<meta name="application-name" content="William Nasoni"/>
+<meta name="author" content="William Nasoni"/>
+<meta name="keywords" content="William Nasoni,Senior Full Stack Developer,Mobile Developer,Flutter,Angular,Node.js,Manchester,Software Engineer"/>
+<meta name="creator" content="William Nasoni"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:title" content="William Nasoni — Senior Full Stack &amp; Mobile Developer"/>
+<meta property="og:description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<meta property="og:url" content="https://wnasoni.com"/>
+<meta property="og:site_name" content="William Nasoni"/>
+<meta property="og:locale" content="en_GB"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="William Nasoni — Senior Full Stack &amp; Mobile Developer"/>
+<meta name="twitter:description" content="Senior Full Stack &amp; Mobile Developer in Manchester, UK — 8 years across 6 countries. Building data-driven platforms for education, finance, and customer engagement."/>
+<link rel="icon" href="/favicon.svg"/>

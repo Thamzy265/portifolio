@@ -1,0 +1,13 @@
+const { chromium, exe, BASE, DIRS } = require('./lib');
+(async () => { const b = await chromium.launch({ executablePath: exe });
+ const run = async (d, w, h, scale, scene, name, clip, fn) => { const ctx = await b.newContext({ viewport:{width:w,height:h}, deviceScaleFactor: scale }); const p = await ctx.newPage(); await p.goto(BASE+DIRS[d]+'home-desktop.html'); await p.waitForTimeout(1500); await p.evaluate(s=>window.showScene(s), scene); await p.waitForTimeout(2500); if (fn) console.log(name, JSON.stringify(await p.evaluate(fn))); await p.screenshot({ path:'keep/'+name, ...(clip?{clip}:{}) }); await ctx.close(); };
+ await run('C',1440,900,1,'intro','c-desktop-intro-after.png');
+ await run('C',1100,700,1,'skills','c-1100x700-skills-after.png');
+ await run('A',1440,900,1,'about','a-desktop-about-after.png');
+ await run('A',390,844,1,'intro','a-mobile-intro-after.png');
+ await run('D',1440,900,2,'intro','d-desktop-intro-after-zoom.png',{x:90,y:170,width:560,height:330});
+ await run('D',1440,900,2,'projects','d-desktop-projects-after-zoom.png',{x:100,y:180,width:560,height:290});
+ await run('D',390,844,1,'projects','d-mobile-projects-after.png');
+ await run('D',1440,900,1,'about','d-desktop-about-after.png',null,()=>{const a=document.querySelector('.hero-sticky .avatar').getBoundingClientRect(); const s=document.querySelector('.hero-sticky'); return {avatar:[a.left,a.top,a.right,a.bottom].map(Math.round), vh:innerHeight, stickyScrollOverflow:s.scrollHeight-s.clientHeight};});
+ await run('D',390,844,1,'projects','_q.png',null,()=>{const q=[...document.querySelectorAll('.hero-sticky *')].filter(e=>/quote|q-close|qm/i.test(e.className.toString())).map(e=>e.className.toString()+' '+[...Object.values(e.getBoundingClientRect().toJSON()).slice(0,4)].map(Math.round)); const bu=document.querySelector('.hero-sticky .bubble').getBoundingClientRect(); return {q, bubble:[bu.left,bu.top,bu.right,bu.bottom].map(Math.round)}});
+ await b.close(); })();

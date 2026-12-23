@@ -1,239 +1,176 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import Section from './Section';
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
+import { useRef, useState, type FormEvent } from 'react';
+import type { Bio } from '@/lib/content';
+import Icon from './Icon';
 
-type Status = 'idle' | 'submitting' | 'success' | 'error';
+// Netlify Forms: public/__forms.html declares the same form and fields so the
+// build-time parser detects them; this form POSTs to it. Submissions appear in
+// the Netlify dashboard under Forms.
 
-// NOTE: Submissions appear in the Netlify dashboard under Forms.
-// Don't forget to enable email notifications in: Site → Forms → Form notifications.
+type Field = 'name' | 'email' | 'message';
+type Errors = Partial<Record<Field, string>>;
+type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
-export default function Contact() {
+/** A POST with no answer by then counts as failed, so "Sending…" never hangs. */
+export const SEND_TIMEOUT_MS = 15_000;
+
+/**
+ * An abort signal that fires after ms. AbortSignal.timeout is missing on
+ * Safari/iOS before 16, so fall back to a controller and a timer; done() clears it.
+ */
+function timeoutSignal(ms: number): { signal: AbortSignal; done: () => void } {
+  if (typeof AbortSignal.timeout === 'function') return { signal: AbortSignal.timeout(ms), done: () => {} };
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  return { signal: c.signal, done: () => clearTimeout(t) };
+}
+
+const IDS: Record<Field, string> = { name: 'f-name', email: 'f-email', message: 'f-msg' };
+const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+function validate(v: Record<Field, string>): Errors {
+  const e: Errors = {};
+  if (!v.name.trim()) e.name = 'Enter your name';
+  if (!isEmail(v.email.trim())) e.email = 'Enter an email like name@example.com';
+  if (!v.message.trim()) e.message = 'Write a message';
+  return e;
+}
+
+export default function Contact({ bio }: { bio: Bio }) {
+  const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '', message: '' });
+  const [botField, setBotField] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: '', email: '', message: '', botField: '' });
+  const form = useRef<HTMLFormElement>(null);
 
-  const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  const set = (f: Field) => (e: { target: { value: string } }) => {
+    setValues((v) => ({ ...v, [f]: e.target.value }));
+    if (errors[f]) setErrors((x) => ({ ...x, [f]: undefined }));
+  };
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setError(null);
-
-    if (form.botField) return; // bot trap silently passes
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setError('Please fill in your name, email, and a short message.');
-      setStatus('error');
+    if (botField) return; // honeypot: bots get silence
+    const found = validate(values);
+    setErrors(found);
+    const first = (Object.keys(IDS) as Field[]).find((f) => found[f]);
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`#${IDS[first]}`)?.focus();
       return;
     }
-    if (!isEmail(form.email)) {
-      setError('That email address looks off — could you double-check it?');
-      setStatus('error');
-      return;
-    }
-
-    setStatus('submitting');
-
-    const body = new URLSearchParams({
-      'form-name': 'contact',
-      'bot-field': form.botField,
-      name: form.name,
-      email: form.email,
-      message: form.message,
-    }).toString();
-
+    setStatus('sending');
+    const timeout = timeoutSignal(SEND_TIMEOUT_MS);
     try {
       const res = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': botField,
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+        }).toString(),
+        signal: timeout.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setStatus('success');
-      setForm({ name: '', email: '', message: '', botField: '' });
+      setStatus('sent');
+      setValues({ name: '', email: '', message: '' });
     } catch {
-      setError("Something went wrong sending your message. Please email me directly instead.");
-      setStatus('error');
+      // Network error, HTTP error or timeout. The form keeps what was typed, so nothing is lost.
+      setStatus('failed');
+    } finally {
+      timeout.done();
     }
-  };
+  }
+
+  const fieldProps = (f: Field) => ({
+    id: IDS[f],
+    name: f,
+    value: values[f],
+    onChange: set(f),
+    'aria-invalid': errors[f] ? true : undefined,
+    'aria-describedby': errors[f] ? `${IDS[f]}-error` : undefined,
+  });
+  const error = (f: Field) =>
+    errors[f] ? (
+      <p className="field-error" id={`${IDS[f]}-error`}>
+        {errors[f]}
+      </p>
+    ) : null;
 
   return (
-    <Section
-      id="contact"
-      index="08"
-      eyebrow="Contact"
-      title="Let's talk."
-      intro="Have a project in mind, a role to discuss, or just want to say hi? Drop a message — I read everything."
-      className="bg-paper-alt"
-    >
-      <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
+    <section className="below contact" id="contact" aria-labelledby="contact-h">
+      <div className="wrap contact-grid">
+        <div>
+          <h2 id="contact-h">{bio.contact.title}</h2>
+          <p className="intro">{bio.contact.intro}</p>
+          <a className="big-email" href={`mailto:${bio.email}`}>
+            {bio.email}
+          </a>
+          <div className="links">
+            <a className="btn btn--ink" href={bio.linkedin} target="_blank" rel="noopener noreferrer">
+              <Icon name="li" />
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn" href={bio.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="gh" />
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn" href={bio.cv} download>
+              <Icon name="down" />
+              Download CV
+            </a>
+          </div>
+          <p className="where">{bio.contact.where}</p>
+        </div>
         <form
+          ref={form}
+          className="form"
           name="contact"
           method="POST"
           data-netlify="true"
           netlify-honeypot="bot-field"
           onSubmit={onSubmit}
-          className="reveal space-y-5"
           noValidate
         >
-          {/* Required by Netlify Forms */}
           <input type="hidden" name="form-name" value="contact" />
-          <p hidden>
+          <p className="hp" aria-hidden="true">
             <label>
               Don&apos;t fill this out:{' '}
-              <input
-                name="bot-field"
-                value={form.botField}
-                onChange={(e) => setForm({ ...form, botField: e.target.value })}
-              />
+              <input name="bot-field" tabIndex={-1} autoComplete="off" value={botField} onChange={(e) => setBotField(e.target.value)} />
             </label>
           </p>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field
-              id="name"
-              name="name"
-              label="Name"
-              value={form.name}
-              onChange={(v) => setForm({ ...form, name: v })}
-              autoComplete="name"
-              required
-            />
-            <Field
-              id="email"
-              name="email"
-              label="Email"
-              type="email"
-              value={form.email}
-              onChange={(v) => setForm({ ...form, email: v })}
-              autoComplete="email"
-              required
-            />
+          <div className="two">
+            <div>
+              <label htmlFor={IDS.name}>Name</label>
+              <input type="text" autoComplete="name" required {...fieldProps('name')} />
+              {error('name')}
+            </div>
+            <div>
+              <label htmlFor={IDS.email}>Email</label>
+              <input type="email" autoComplete="email" required {...fieldProps('email')} />
+              {error('email')}
+            </div>
           </div>
-
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-ink">
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={6}
-              required
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="mt-1.5 block w-full rounded-lg border border-paper-line bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
-              placeholder="Tell me about your project, timeline, or what's on your mind…"
-            />
+            <label htmlFor={IDS.message}>Message</label>
+            <textarea required placeholder="Tell me about your project, timeline, or what's on your mind" {...fieldProps('message')} />
+            {error('message')}
           </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="submit"
-              disabled={status === 'submitting'}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-ink-soft disabled:opacity-60"
-            >
-              {status === 'submitting' ? 'Sending…' : 'Send message'} <Send size={15} />
+          <div>
+            <button className="btn btn--ink" type="submit" disabled={status === 'sending'}>
+              <Icon name="send" />
+              {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
-
-            {status === 'success' && (
-              <p
-                role="status"
-                className="inline-flex items-center gap-2 text-sm font-medium text-accent"
-              >
-                <CheckCircle2 size={16} /> Thanks — I&apos;ll get back to you soon.
-              </p>
-            )}
-            {status === 'error' && error && (
-              <p
-                role="alert"
-                className="inline-flex items-center gap-2 text-sm font-medium text-red-700"
-              >
-                <AlertCircle size={16} /> {error}
-              </p>
-            )}
           </div>
-        </form>
-
-        <aside className="reveal space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            Or reach me directly
-          </h3>
-          <ul className="space-y-2 text-[16px]">
-            <li>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-center gap-3 text-ink-soft transition-colors hover:text-accent"
-              >
-                <Mail size={16} className="text-accent" /> {EMAIL}
-              </a>
-            </li>
-            <li>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-ink-soft transition-colors hover:text-accent"
-              >
-                <Linkedin size={16} className="text-accent" /> LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-ink-soft transition-colors hover:text-accent"
-              >
-                <Github size={16} className="text-accent" /> GitHub
-              </a>
-            </li>
-          </ul>
-
-          <p className="pt-4 text-sm text-ink-subtle">
-            Based in Manchester, UK — working with clients worldwide.
+          <p className="form-status" role="status" data-kind={status === 'failed' ? 'error' : 'ok'}>
+            {status === 'sent' && 'Thanks — I’ll get back to you soon.'}
+            {status === 'failed' && 'Something went wrong sending your message. Please email me directly instead.'}
           </p>
-        </aside>
+        </form>
       </div>
-    </Section>
-  );
-}
-
-function Field({
-  id,
-  name,
-  label,
-  type = 'text',
-  value,
-  onChange,
-  autoComplete,
-  required,
-}: {
-  id: string;
-  name: string;
-  label: string;
-  type?: string;
-  value: string;
-  onChange: (v: string) => void;
-  autoComplete?: string;
-  required?: boolean;
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="block text-sm font-medium text-ink">
-        {label}
-      </label>
-      <input
-        id={id}
-        name={name}
-        type={type}
-        required={required}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 block w-full rounded-lg border border-paper-line bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
-      />
-    </div>
+    </section>
   );
 }

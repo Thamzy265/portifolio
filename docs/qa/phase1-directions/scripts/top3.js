@@ -1,0 +1,13 @@
+const { chromium, exe, BASE, DIRS } = require('./lib');
+const OUT = '/tmp/claude-1000/s/501492994127/scratchpad/qa/keep/';
+(async () => { const b = await chromium.launch({ executablePath: exe });
+ const shot = async (d, w, h, name, steps) => { const c = await b.newContext({ viewport:{width:w,height:h} }); const p = await c.newPage(); await p.goto(BASE+DIRS[d]+'home-desktop.html'); await p.waitForTimeout(1500); await steps(p); await p.screenshot({ path: OUT+name }); await c.close(); };
+ const sc = (id) => async (p) => { await p.evaluate((i)=>window.showScene(i), id); await p.waitForTimeout(2500); };
+ const chat = (mobile) => async (p) => { if (mobile) { await p.locator('.chat-launcher').click(); await p.waitForTimeout(900); } await p.locator('.chip').nth(1).click(); await p.waitForTimeout(1800); };
+ const skills = sc('skills');
+ await shot('A',1440,900,'a-desktop-intro.png',async()=>{}); await shot('A',1440,900,'a-desktop-projects.png',sc('projects')); await shot('A',390,844,'a-mobile-chat.png',chat(true));
+ await shot('B',1440,900,'b-desktop-intro.png',async()=>{}); await shot('B',1440,900,'b-desktop-chat.png',chat(false)); await shot('B',390,844,'b-mobile-projects.png',sc('projects'));
+ await shot('C',1440,900,'c-desktop-projects.png',sc('projects')); await shot('C',1440,900,'c-desktop-chat.png',chat(false)); await shot('C',390,844,'c-mobile-skills.png',skills);
+ await shot('D',1440,900,'d-desktop-projects.png',sc('projects')); await shot('D',1440,900,'d-desktop-intro.png',async()=>{}); await shot('D',390,844,'d-mobile-chat.png',chat(true));
+ const c = await b.newContext({ viewport:{width:1440,height:900} }); const p = await c.newPage(); await p.goto(BASE+'index.html'); await p.waitForTimeout(1500); await p.screenshot({ path: OUT+'index-comparison.png', fullPage: true }); 
+ await b.close(); })();
