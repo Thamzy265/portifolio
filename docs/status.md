@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-23 — Maintain — deps: Netlify deploy preview ready
+- Changed: draft PR #1 (https://github.com/Thamzy265/portifolio/pull/1) opened; Netlify deploy preview built and passed (https://deploy-preview-1--benevolent-pony-01a5f7.netlify.app). Header and redirect rule checks pass. Spot check: / 200, /projects/ 301, CV PDF 200, unknown path 404.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA next (can use the preview) · PM merge waiting
+- Open findings: N1, N2 Low. R5: the Node version used by the build is not yet read from the Netlify deploy log (needs the PM's Netlify login); R5 box stays unticked until confirmed.
+- Decisions: none new
+- Blockers: Lead (PM): confirm "Node 24" in the deploy log
+
 ## 2026-12-23 — Maintain — deps: PM approved a draft PR for the Netlify preview
 - Changed: no Netlify build appeared for the pushed branch (branch deploys look off), so a draft PR into main opens a deploy preview. The draft PR is for the preview only; merge approval is still separate.
 - Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
