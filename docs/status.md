@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-23 — PM decisions: finish avatar fixes, push for preview
+- Changed: PM approved pushing chore/deps-next-eslint to origin for a Netlify preview build (R5), and re-dispatching the developer to finish the avatar-clips fix round.
+- Gates: unchanged from the entry below
+- Open findings: unchanged
+- Decisions: PM (2026-12-23) said: "yes, finish the avatar fixes and push for preview"
+- Blockers: Lead (PM): AI disclosure (L6); CV look sign-off; iPhone check; country count wording
+
 ## 2026-12-23 — All items — PM status update
 - Changed: status update sent to PM. No team work since 2026-12-21. Found on chore/avatar-clips: developer fix round committed b89ad94 (F1), e86bffc (L1, L2), d65cae0 (F2, L5), not yet logged; uncommitted edits to app/globals.css and tests/e2e/edge.spec.ts in its worktree (likely L3/B1, round not finished).
 - Gates: deps — developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting. Avatar clips — developer fix round unfinished · tester pass · reviewer block (re-check after fixes) · QA · PM merge waiting. Content/countries — developer pass · tester next · reviewer · QA · PM merge waiting.
