@@ -1,5 +1,12 @@
 # Status log
 
+## 2026-12-23 — Maintain — deps: PM approved a draft PR for the Netlify preview
+- Changed: no Netlify build appeared for the pushed branch (branch deploys look off), so a draft PR into main opens a deploy preview. The draft PR is for the preview only; merge approval is still separate.
+- Gates: developer pass · tester pass · reviewer approve with notes · QA next · PM merge waiting
+- Open findings: N1, N2 Low (left as is); R5 tick waits for the preview build
+- Decisions: PM (2026-12-23) said: "yes, open a draft PR for the preview"
+- Blockers: none new
+
 ## 2026-12-23 — PM decisions: finish avatar fixes, push for preview
 - Changed: PM approved pushing chore/deps-next-eslint to origin for a Netlify preview build (R5), and re-dispatching the developer to finish the avatar-clips fix round.
 - Gates: unchanged from the entry below
