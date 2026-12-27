@@ -1,82 +1,70 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import { Bricolage_Grotesque, DM_Sans, Instrument_Serif } from 'next/font/google';
+import { bio } from '@/lib/data';
 import './globals.css';
 
-const geistSans = Geist({
+// next/font downloads these at build time and serves them from this site, so
+// visitors' browsers never contact Google.
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans',
+  variable: '--font-display',
+  axes: ['opsz', 'wdth'],
 });
 
-// Serif display face for headings. Anthropic's own (Copernicus/Styrene) are
-// licensed brand fonts, so this is the closest freely-licensed equivalent.
-const newsreader = Newsreader({
+const body = DM_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-serif',
-  weight: ['400', '500', '600'],
+  variable: '--font-body',
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
 });
 
-const geistMono = Geist_Mono({
+const figure = Instrument_Serif({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-mono',
+  variable: '--font-figure',
+  weight: '400',
+  style: ['normal', 'italic'],
 });
-
-const SITE_URL = 'https://wnasoni.com';
-const SITE_NAME = 'William Nasoni';
-const SITE_TITLE = 'William Nasoni — Senior Full Stack & Mobile Developer';
-const SITE_DESCRIPTION =
-  'Senior Full Stack & Mobile Developer in Manchester, UK — 7 years, 10+ production systems across 6 countries. Building data-driven platforms for education, finance, and customer engagement.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: '%s · William Nasoni' },
-  description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
-  keywords: [
-    'William Nasoni',
-    'Senior Full Stack Developer',
-    'Mobile Developer',
-    'Flutter',
-    'Angular',
-    'Node.js',
-    'Manchester',
-    'Software Engineer',
-  ],
+  metadataBase: new URL(bio.seo.siteUrl),
+  title: { default: bio.seo.title, template: `%s · ${bio.name}` },
+  description: bio.seo.description,
+  applicationName: bio.name,
+  authors: [{ name: bio.name }],
+  creator: bio.name,
+  keywords: bio.seo.keywords,
   openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: SITE_NAME,
+    title: bio.seo.title,
+    description: bio.seo.description,
+    url: bio.seo.siteUrl,
+    siteName: bio.name,
     type: 'website',
     locale: 'en_GB',
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: bio.seo.title,
+    description: bio.seo.description,
   },
   robots: { index: true, follow: true },
   icons: { icon: '/favicon.svg' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#faf9f5',
+  themeColor: '#FFFDF8',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}>
-      <body className="font-sans antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
-        >
+    <html lang="en" className={`${display.variable} ${body.variable} ${figure.variable}`}>
+      <body>
+        <a className="skip" href="#main">
           Skip to content
         </a>
         {children}

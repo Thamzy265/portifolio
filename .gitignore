@@ -36,3 +36,13 @@ claude-code-portfolio-prompt*.md
 
 # JetBrains IDE
 /.idea/
+
+# QA videos and traces (never committed)
+qa-artifacts/
+
+# Local Claude Code settings (machine-specific hooks)
+.claude/settings.local.json
+
+# Playwright output
+/test-results/
+/playwright-report/

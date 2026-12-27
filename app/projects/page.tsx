@@ -1,281 +1,296 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Download, Github } from 'lucide-react';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
-import Section from '@/components/Section';
-import RevealOnScroll from '@/components/RevealOnScroll';
+import Icon from '@/components/Icon';
 import ProjectVideo from '@/components/ProjectVideo';
-import {
-  CLIENT_PROJECTS,
-  CV_PATH,
-  FEATURED_PROJECT,
-  GITHUB_URL,
-  OWN_PROJECT,
-} from '@/lib/site';
+import SiteFooter from '@/components/SiteFooter';
+import SiteHeader from '@/components/SiteHeader';
+import StatusSticker from '@/components/StatusSticker';
+import { isPlaceholder, type Project } from '@/lib/content';
+import { bio, projects } from '@/lib/data';
 
-const PAGE_TITLE = 'William Nasoni – Selected Projects';
-// Written for a search result: says who, what and the evidence, inside the
-// ~155 characters Google renders.
-const PAGE_DESCRIPTION =
-  'Client projects by William Nasoni, full stack engineer — national teacher and ' +
-  'attendance systems, cash-transfer and M&E platforms across six countries, with ' +
-  'a product walkthrough.';
 const PAGE_PATH = '/projects';
-const PAGE_IMAGE = '/video/campaign-platform-poster.jpg';
 
 export const metadata: Metadata = {
-  title: 'Selected Projects',
-  description: PAGE_DESCRIPTION,
+  title: bio.projectsPage.title,
+  description: bio.seo.projectsDescription,
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
+    title: bio.seo.projectsTitle,
+    description: bio.seo.projectsDescription,
     url: PAGE_PATH,
     type: 'article',
-    images: [{ url: PAGE_IMAGE, width: 1280, height: 720, alt: PAGE_TITLE }],
+    images: [{ url: bio.seo.projectsImage, width: 1280, height: 720, alt: bio.seo.projectsTitle }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: [PAGE_IMAGE],
+    title: bio.seo.projectsTitle,
+    description: bio.seo.projectsDescription,
+    images: [bio.seo.projectsImage],
   },
 };
 
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
+/**
+ * #featured and #platform are old /projects links (the MarketSA case study and the
+ * Akasi walkthrough). Only the first project with a case study or a product gets
+ * the id, so a second one can never duplicate it.
+ */
+function ProjectCard({ p, ids }: { p: Project; ids: { caseStudy?: string; product?: string } }) {
+  return (
+    <li className="pj" id={`project-${p.id}`} aria-labelledby={`pj-${p.id}`}>
+      <div className="band" aria-hidden="true" />
+      <div className="pj-main">
+        <div className="pj-top">
+          <h3 id={`pj-${p.id}`}>{p.title}</h3>
+          <StatusSticker status={p.status} />
+          <span className="period">{p.period}</span>
+        </div>
+        {(p.client || p.where) && <p className="pj-meta">{[p.client, p.where].filter(Boolean).join(' · ')}</p>}
+        {p.figure && (
+          <p className="pj-fig">
+            <b>{p.figure.value}</b>
+            <span>{p.figure.caption}</span>
+          </p>
+        )}
+        <p className="one">{p.summary}</p>
+        <ul className="wins">
+          {p.achievements.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+        {p.caseStudy && (
+          <div id={ids.caseStudy}>
+            <h4>{`${p.caseStudy.title} (${p.caseStudy.period})`}</h4>
+            <dl className="story-grid">
+              {p.caseStudy.story.map((b) => (
+                <div key={b.label}>
+                  <dt>{b.label}</dt>
+                  <dd>{b.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {p.product && (
+          <div id={ids.product} style={{ display: 'grid', gap: 14 }}>
+            <h4>{p.product.title}</h4>
+            <p>{p.product.status}</p>
+            <ProjectVideo video={p.product.video} label={p.product.title} />
+            <ul className="wins">
+              {p.product.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {p.story && <p>{p.story}</p>}
+        {p.role && (
+          <div>
+            <h4>My role</h4>
+            <p>{p.role}</p>
+          </div>
+        )}
+        <ul className="tags" aria-label="Tech stack">
+          {p.tags.map((t) => (
+            <li key={t} className="tag">{t}</li>
+          ))}
+        </ul>
+        {p.href && (
+          <p>
+            <a className="pj-link" href={p.href} {...ext}>
+              View project
+              <Icon name="out" />
+              <span className="sr-only">: {p.title} (opens in a new tab)</span>
+            </a>
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function ProjectsPage() {
+  const pp = bio.projectsPage;
+  const firstCaseStudy = projects.find((p) => p.caseStudy)?.id;
+  const firstProduct = projects.find((p) => p.product)?.id;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: bio.seo.projectsTitle,
+    description: bio.seo.projectsDescription,
+    author: { '@type': 'Person', name: bio.name, jobTitle: bio.seo.jobTitle, url: bio.github },
+    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.title, about: p.story ?? p.summary, ...(p.href ? { url: p.href } : {}) })),
+  };
+
   return (
     <>
-      <Nav />
+      <SiteHeader home={false} name={bio.name} avatar={bio.avatar} />
       <script
         type="application/ld+json"
-        // Static, author-controlled string — no user input reaches this.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: PAGE_TITLE,
-            description: PAGE_DESCRIPTION,
-            author: {
-              '@type': 'Person',
-              name: 'William Nasoni',
-              jobTitle: 'Senior Full Stack Engineer',
-              url: GITHUB_URL,
-            },
-            hasPart: CLIENT_PROJECTS.map((p) => ({
-              '@type': 'CreativeWork',
-              name: p.name,
-              about: p.story,
-              url: p.href,
-            })),
-          }),
-        }}
+        // Built from our own JSON at build time; no visitor input reaches it.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main">
-        {/* ── Page header ───────────────────────────────────────────────── */}
-        <section
-          id="top"
-          className="relative overflow-hidden"
-          aria-labelledby="projects-title"
-        >
-          <div className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute -top-40 left-1/2 h-[24rem] w-[46rem] -translate-x-1/2 rounded-full bg-accent-soft/70 blur-3xl" />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
-          </div>
-
-          <div className="mx-auto max-w-content px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
-            <h1
-              id="projects-title"
-              className="text-[38px] font-semibold leading-[1.05] tracking-tightish text-ink sm:text-[58px] lg:text-[68px]"
-            >
-              Selected Projects
-            </h1>
-
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-              Seven years embedded with clients across six countries, building the
-              systems that capture data in the field and turn it into decisions.
-            </p>
-
-            <div className="mt-8 max-w-3xl space-y-3 text-base leading-relaxed text-ink-muted">
-              <p>
-                I build the apps that capture data and the dashboards and reports
-                that turn it into information.
-              </p>
-              <p>
-                I run discovery with non-technical stakeholders, ship, and hand over
-                so the client&rsquo;s own team can run the system without me.
-              </p>
-              <p>I have joined projects mid-stream and taken them to the end.</p>
+        <section className="pj-head" id="top" aria-labelledby="projects-title">
+          <div className="wrap">
+            <h1 id="projects-title">{pp.title}</h1>
+            <p className="lede">{pp.lede}</p>
+            <div className="more-copy">
+              {pp.paragraphs.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── Featured project ──────────────────────────────────────────── */}
-        <Section
-          id="featured"
-          index="01"
-          eyebrow="Featured"
-          title={`${FEATURED_PROJECT.title} (${FEATURED_PROJECT.period})`}
-          className="bg-paper-alt"
-        >
-          <dl className="reveal grid gap-px overflow-hidden rounded-2xl border border-paper-line bg-paper-line sm:mt-12 sm:grid-cols-2">
-            {FEATURED_PROJECT.story.map((block) => (
-              <div key={block.label} className="bg-paper p-6 sm:p-7">
-                <dt className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent">
-                  {block.label}
-                </dt>
-                <dd className="mt-3 text-[16px] leading-relaxed text-ink-muted">
-                  {block.body}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        {/* ── Own platform, with the walkthrough ────────────────────────── */}
-        <Section
-          id="platform"
-          index="02"
-          eyebrow="Built independently"
-          title={
-            OWN_PROJECT.period
-              ? `${OWN_PROJECT.title} (${OWN_PROJECT.period})`
-              : OWN_PROJECT.title
-          }
-          intro={OWN_PROJECT.status || undefined}
-        >
-          <ProjectVideo
-            caption={OWN_PROJECT.videoCaption}
-            note={OWN_PROJECT.videoNote}
-            label={OWN_PROJECT.title}
-          />
-
-          <ul className="reveal mt-10 space-y-3 sm:mt-12">
-            {OWN_PROJECT.points.map((point) => (
-              <li
-                key={point}
-                className="flex gap-3 text-[16px] leading-relaxed text-ink-muted"
-              >
-                <span
-                  className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent"
-                  aria-hidden="true"
+        <section className="bx" id="client-projects" aria-labelledby="all-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="all-h">{pp.allTitle}</h2>
+              <p>{pp.allIntro}</p>
+            </div>
+            <ol className="pj-list">
+              {projects.map((p) => (
+                <ProjectCard
+                  key={p.id}
+                  p={p}
+                  ids={{ caseStudy: p.id === firstCaseStudy ? 'featured' : undefined, product: p.id === firstProduct ? 'platform' : undefined }}
                 />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </Section>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        {/* ── Client projects ───────────────────────────────────────────── */}
-        <Section
-          id="client-projects"
-          index="03"
-          eyebrow="Client work"
-          title="Client projects delivered through CGA Technologies"
-          intro="The code for these belongs to the clients, so each links to the public project page; my role is stated under each."
-        >
-          <ol className="grid gap-5 sm:gap-6 lg:grid-cols-2">
-            {CLIENT_PROJECTS.map((p, i) => (
-              <li
-                key={p.name}
-                className="reveal flex flex-col rounded-2xl border border-paper-line bg-paper p-6 transition-colors hover:border-ink-subtle sm:p-7"
-              >
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[12px] leading-6 tracking-wider text-ink-subtle">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="text-[18px] font-semibold leading-snug text-ink">
-                    {p.name}
-                  </h3>
-                </div>
+        <section className="bx" id="showcase" aria-labelledby="showcase-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="showcase-h">{bio.showcase.title}</h2>
+              <p>{bio.showcase.intro}</p>
+            </div>
+            <ul className="showcase-points">
+              {bio.showcase.points.map((pt) => (
+                <li key={pt.label}>
+                  <b>{pt.label}</b>
+                  {pt.body}
+                </li>
+              ))}
+            </ul>
+            <ul className="tags showcase-logos" aria-label="Technologies">
+              {bio.showcase.logos.map((l) => (
+                <li key={l} className="tag">{l}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-                <p className="mt-2 pl-8 font-mono text-[12px] uppercase tracking-[0.14em] text-ink-subtle">
-                  {[p.client, p.country, p.period].filter(Boolean).join(' · ')}
-                </p>
-
-                <p className="mt-4 pl-8 text-[16px] leading-relaxed text-ink-muted">
-                  {p.story}
-                </p>
-
-                {p.tech.length > 0 && (
-                  <ul className="mt-4 flex flex-wrap gap-1.5 pl-8">
-                    {p.tech.map((t) => (
-                      <li
-                        key={t}
-                        className="inline-flex items-center rounded-full border border-paper-line bg-paper px-3 py-1 font-mono text-[12px] leading-none text-ink-muted"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="mt-5 border-t border-paper-line pt-4 pl-8">
-                  <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent">
-                    My role
+        <section className="bx" id="industries" aria-labelledby="industries-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="industries-h">{bio.industriesSection.title}</h2>
+              <p>{bio.industriesSection.intro}</p>
+            </div>
+            <div className="ind-grid">
+              {bio.industries.map((ind) => (
+                <article className="ind" key={ind.id} aria-labelledby={`ind-${ind.id}`}>
+                  <h3 id={`ind-${ind.id}`}>{ind.name}</h3>
+                  <p className="num">
+                    <b className={isPlaceholder(ind.headline.value) ? 'is-placeholder' : undefined}>{ind.headline.value}</b>
+                    <span>{ind.headline.label}</span>
                   </p>
-                  <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">
-                    {p.role}
+                  <p>{ind.build}</p>
+                  <p className="proof">
+                    <b>Proof</b>
+                    {ind.proof}
                   </p>
-                </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <p className="mt-auto pt-2 pl-8">
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
-                  >
-                    View project
-                    <ArrowUpRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Section>
+        <section className="bx" id="capabilities" aria-labelledby="capabilities-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="capabilities-h">{bio.capabilitiesSection.title}</h2>
+              <p>{bio.capabilitiesSection.intro}</p>
+            </div>
+            <ul className="cap-grid">
+              {bio.capabilities.map((c) => (
+                <li key={c.title}>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-        {/* ── Code and CV ───────────────────────────────────────────────── */}
-        <Section
-          id="code-and-cv"
-          index="04"
-          eyebrow="More"
-          title="Code and CV"
-          className="bg-paper-alt"
-        >
-          <div className="reveal">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-ink-soft"
-              >
-                <Github size={16} aria-hidden="true" /> GitHub
-                <span className="sr-only"> (opens in a new tab)</span>
+        <section className="bx" id="experience" aria-labelledby="experience-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="experience-h">{bio.experienceSection.title}</h2>
+            </div>
+            <ol className="exp-list">
+              {bio.experience.map((e) => (
+                <li key={e.company}>
+                  <div>
+                    <h3>{e.company}</h3>
+                    <p className="role">{e.role}</p>
+                    <p className="where">
+                      {e.location} · {e.period}
+                    </p>
+                  </div>
+                  <p>{e.summary}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bx" id="selected-work" aria-labelledby="selected-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="selected-h">{bio.selectedWorkSection.title}</h2>
+              <p>{bio.selectedWorkSection.intro}</p>
+            </div>
+            <ol className="exp-list">
+              {bio.selectedWork.map((w) => (
+                <li key={w.what}>
+                  <h3 style={{ fontSize: 'clamp(22px, 2vw, 28px)' }}>{w.what}</h3>
+                  <div>
+                    <p>{w.detail}</p>
+                    <ul className="tags" aria-label="Tech stack" style={{ marginTop: 10 }}>
+                      {w.tech.map((t) => (
+                        <li key={t} className="tag">{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bx code-cv" id="code-and-cv" aria-labelledby="code-h">
+          <div className="wrap">
+            <div className="bx-head">
+              <h2 id="code-h">{pp.codeTitle}</h2>
+            </div>
+            <div className="links">
+              <a className="btn btn--ink" href={bio.github} {...ext}>
+                <Icon name="gh" />
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a
-                href={CV_PATH}
-                download
-                className="inline-flex items-center gap-2 rounded-full border border-paper-line bg-paper px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
-              >
-                <Download size={16} aria-hidden="true" /> Download CV
+              <a className="btn" href={bio.cv} download>
+                <Icon name="down" />
+                Download CV
               </a>
             </div>
-
-            <p className="mt-8 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              The common thread: sit with the client, work out what they actually
-              need, build it, and hand it over so their own team can run it.
-            </p>
+            <p>{pp.closing}</p>
           </div>
-        </Section>
+        </section>
       </main>
-      <Footer />
-      <RevealOnScroll />
+      <SiteFooter />
     </>
   );
 }

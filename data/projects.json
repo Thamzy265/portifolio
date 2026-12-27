@@ -1,0 +1,241 @@
+[
+  {
+    "id": "marketsa",
+    "title": "MarketSA campaign platform",
+    "status": "Shipped",
+    "period": "2024 – Jul 2026",
+    "summary": "Moved a 300+ agent call centre off per-PC desktop installs and into the browser.",
+    "achievements": [
+      "New-campaign launch time cut from 3–5 days to hours",
+      "Developer involvement per campaign down by roughly 90%",
+      "Every agent on the same version, with nothing to install"
+    ],
+    "figure": { "value": "From 3–5 days to hours", "caption": "to launch a new campaign" },
+    "tags": ["Angular", "Node.js", "MSSQL", "Docker"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the MarketSA platform]" },
+    "avatarLine": "I moved 300+ agents off desktop installs and into the browser.",
+    "placement": "featured",
+    "client": "MarketSA",
+    "caseStudy": {
+      "title": "MarketSA — call-centre campaign platform",
+      "period": "2024–Jul 2026",
+      "story": [
+        {
+          "label": "Situation",
+          "body": "A call centre with 300+ agents running on a legacy Microsoft Access front end — a separate executable per campaign, installed on every agent’s PC. The brief was to move it to a web-based system."
+        },
+        {
+          "label": "What I found",
+          "body": "Keeping those installs current was the running cost. IT had to touch each machine to update it, and PCs drifted out of date — so agents on the same campaign could be working on different versions of the application without anyone noticing."
+        },
+        {
+          "label": "What I built",
+          "body": "Angular/TypeScript front ends over Node.js REST APIs and MSSQL, served in the browser instead of installed per machine; a configurable forms-and-calculations engine so non-technical teams set up campaign logic themselves; call-QA, audit and agent-scorecard dashboards."
+        },
+        {
+          "label": "What changed",
+          "body": "Nothing to install and nothing to keep in step: a change ships once and every agent has it at their next page load, so the outdated-client problem disappeared and IT stopped updating desks one at a time. Opening a new site or onboarding an agent became a login rather than a visit, with no per-machine Windows or Access dependency to carry. New-campaign launch time fell from 3–5 days to hours and developer involvement per campaign dropped by roughly 90%."
+        }
+      ]
+    }
+  },
+  {
+    "id": "akasi",
+    "title": "Akasi CRM",
+    "status": "Building now",
+    "period": "[PLACEHOLDER: period]",
+    "summary": "My own multi-campaign call-centre platform: any number of campaigns, run from configuration.",
+    "achievements": [
+      "QA scorecards configured per campaign by an admin, not in code",
+      "Form builder maps each field to a real database column",
+      "Sensitive fields masked, and every reveal is audited"
+    ],
+    "figure": null,
+    "tags": ["Angular", "Node.js", "SQL Server", "PostgreSQL"],
+    "screenshot": { "src": "/video/campaign-platform-poster.jpg", "alt": "Akasi CRM walkthrough, first frame" },
+    "avatarLine": "This one’s mine: one platform that runs any campaign from config.",
+    "placement": "featured",
+    "product": {
+      "title": "Akasi CRM — multi-campaign call-centre platform",
+      "status": "A product I am building, inspired by the work I did at MarketSA: one platform that runs any number of campaigns from configuration, instead of a separate build for each.",
+      "video": {
+        "src": "/video/campaign-platform-walkthrough.mp4",
+        "poster": "/video/campaign-platform-poster.jpg",
+        "caption": "A short walkthrough of the platform.",
+        "note": "Recorded against generated demo data — names, ID numbers and bank details are invented."
+      },
+      "points": [
+        "An Angular front end over Node.js APIs, where each campaign points at its own database — SQL Server or PostgreSQL.",
+        "A form builder where an admin picks the campaign database table and maps each field to a real column, so captured leads write straight back.",
+        "QA and audit scorecards configured per campaign, with the pass/fail rules set by an admin rather than in code.",
+        "Fields an admin marks sensitive are masked for reviewers; revealing one returns a single value and writes an audit record of who looked, at what, and when."
+      ]
+    }
+  },
+  {
+    "id": "tmis",
+    "title": "Teacher Management Information System",
+    "status": "Shipped",
+    "period": "2023 – 2024",
+    "summary": "A national platform for Sierra Leone’s Teaching Service Commission, World Bank-funded.",
+    "achievements": [
+      "23,000+ teachers registered since January 2024",
+      "9,700+ licensing exams passed through it",
+      "3,700 teachers recruited onto payroll"
+    ],
+    "figure": { "value": "23,000+", "caption": "teachers registered since January 2024" },
+    "tags": ["Vue.js", "Laravel", "GraphQL", "MySQL"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of TMIS]" },
+    "avatarLine": "Over 23,000 teachers are registered on a system I helped build.",
+    "placement": "featured",
+    "client": "Teaching Service Commission (World Bank-funded)",
+    "where": "Sierra Leone",
+    "href": "https://cgatechnologies.org.uk/projects/sierra-leone-teacher-management-information-system-tmis",
+    "story": "A national platform replacing paper workflows for 36,000+ payroll teachers, where a leave or transfer request used to mean a physical trip to headquarters. Live since January 2024 with 23,000+ teachers registered, 9,700+ licensing exams passed and 3,700 teachers recruited onto payroll through it.",
+    "role": "Full stack developer (Vue.js, Laravel, GraphQL, MySQL). Built the teacher licensing module to the Commission’s specification, the SQL and analytics behind the departmental dashboards, and automated ministry reports."
+  },
+  {
+    "id": "3d",
+    "title": "3D field-to-insight app",
+    "status": "Building now",
+    "period": "Oct 2024 – present",
+    "summary": "Rebuilding CGA’s offline-first data-collection app in Flutter, for Corus International.",
+    "achievements": [
+      "Merging separate Android and iOS codebases into one",
+      "GitHub Actions CI with automated tests"
+    ],
+    "figure": null,
+    "tags": ["Flutter", "Dart", "GitHub Actions"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the 3D app]" },
+    "avatarLine": "I’m merging two mobile codebases into one Flutter app.",
+    "placement": "featured",
+    "client": "Corus International",
+    "href": "https://cgatechnologies.org.uk/3d",
+    "story": "CGA’s product for development programmes: offline-first smart-form collection, submission review with a full audit trail, role-based permissions and real-time dashboards.",
+    "role": "Leading the rebuild of the mobile app in Flutter, merging the separate Android and iOS codebases into one, with GitHub Actions CI and automated tests."
+  },
+  {
+    "id": "perivoli",
+    "title": "Perivoli early-childhood data system",
+    "period": "2020 – 2025",
+    "summary": "Offline-first tablet app that replaced paper forms, with 5,000+ historic records digitised.",
+    "achievements": [
+      "5,000+ historic paper records digitised",
+      "Training results published to the Trust’s website in real time",
+      "Forms built as templates partner staff can change without a developer"
+    ],
+    "figure": { "value": "5,000+", "caption": "historic paper records digitised" },
+    "tags": ["Node.js", "Vue.js", "Android", "AWS"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the Perivoli app]" },
+    "avatarLine": "Head office could finally see training as it happened.",
+    "placement": "more",
+    "client": "Perivoli Schools Trust",
+    "where": "Malawi, Namibia, Zambia",
+    "href": "https://cgatechnologies.org.uk/projects/perivoli-early-childhood-development-data-collection-and-management-reforms-malawi-namibia",
+    "story": "The Trust trains nursery teachers in three countries and needed one standard way to collect and report training data as it grew. The brief was to digitise paper forms; the real need was for head office to see training activity as it happened. We built an offline-first tablet app and a database that publishes results to the Trust’s website in real time, and digitised 5,000+ historic paper records. Forms were built as configurable templates so partner staff could change them without a developer.",
+    "role": "Lead developer for the Node.js APIs, Vue.js front end and Android capture app on AWS (ECS, RDS, S3, Lambda); ran UAT, trained partner teams, wrote the SOPs."
+  },
+  {
+    "id": "wideya",
+    "title": "Wi De Ya: one tablet per school",
+    "period": "2022 – 2023",
+    "summary": "Daily teacher and pupil attendance from 300 primary schools, linked to payroll.",
+    "achievements": [
+      "Rolled out to 300 primary schools",
+      "Attendance linked to teacher payroll records",
+      "The Ministry’s first national view of attendance"
+    ],
+    "figure": { "value": "300", "caption": "primary schools recording attendance daily" },
+    "tags": ["Android", "SQL"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the Wi De Ya dashboard]" },
+    "avatarLine": "It gave the Ministry its first national view of attendance.",
+    "placement": "more",
+    "client": "Teaching Service Commission (World Bank-funded)",
+    "where": "Sierra Leone",
+    "href": "https://cgatechnologies.org.uk/projects/wi-de-ya-one-tablet-school-sierra-leone",
+    "story": "A national attendance system where every school leader records daily teacher and pupil attendance on an offline-capable tablet that syncs to a secure database and public dashboard; rolled out to 300 primary schools and linked to teacher payroll records.",
+    "role": "Developed the data-capture app and the MIS dashboard and reports consolidating attendance data across schools and regions, giving the Ministry its first national view of attendance."
+  },
+  {
+    "id": "sctp",
+    "title": "Social Cash Transfer Programme MIS",
+    "period": "2020 – 2023",
+    "summary": "Rebuilt the system behind a cash transfer programme reaching 300,000+ households.",
+    "achievements": [
+      "The programme reaches 300,000+ households",
+      "Integrated grievance and case-management module linked to a call centre",
+      "Organisation and participant modules for partners and enrolled households"
+    ],
+    "figure": { "value": "300,000+", "caption": "households reached by the programme" },
+    "tags": ["Java", "Spring Boot", "MySQL"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the SCTP MIS]" },
+    "avatarLine": "I built the modules for partners and enrolled households.",
+    "placement": "more",
+    "client": "Ministry of Gender (KfW/EU-funded)",
+    "where": "Malawi",
+    "href": "https://cgatechnologies.org.uk/projects/social-cash-transfer-programme-sctp-lot-2-rebuilding-sctp-management-information-system",
+    "story": "Rebuild of the system behind a national cash transfer programme reaching 300,000+ households, adding an integrated grievance and case-management module linked to a call centre and real-time coverage indicators.",
+    "role": "Full stack developer on the Spring Boot/MySQL system; built the organisation and participant modules managing implementing partners and enrolled households."
+  },
+  {
+    "id": "mesip",
+    "title": "Malawi Education Sector Improvement Programme",
+    "period": "2021",
+    "summary": "Tablet-based real-time monitoring for zonal officers, and a Community Dialogue Platform for school communities.",
+    "achievements": [
+      "Monitoring covering 1,200 primary schools (21% of the country)",
+      "150 school communities raise issues with the Ministry by SMS and voice",
+      "Ministry officers trained to run it without developer support"
+    ],
+    "figure": { "value": "1,200", "caption": "primary schools monitored, 21% of the country" },
+    "tags": ["PHP", "JavaScript", "MySQL"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the MESIP monitoring app]" },
+    "avatarLine": "I led delivery of a monitoring app covering 1,200 schools.",
+    "placement": "projects-only",
+    "client": "Ministry of Education",
+    "where": "Malawi",
+    "href": "https://cgatechnologies.org.uk/projects/malawi-education-sector-improvement-programme-mesip-development-attendance-tracking-app",
+    "story": "A tablet-based real-time monitoring system for zonal officers covering 1,200 primary schools (21% of the country), and a Community Dialogue Platform through which 150 school communities raise issues with the Ministry by SMS and voice.",
+    "role": "Technical lead directing delivery of the monitoring app, dashboard and Excel reporting; trained ministry officers to run it without developer support."
+  },
+  {
+    "id": "prosper",
+    "title": "PROSPER Monitoring & Reporting MIS",
+    "period": "2021",
+    "summary": "A shared reporting platform for a resilience programme, used by INGO and UN partners.",
+    "achievements": [
+      "Reporting for a programme covering 1.2 million people",
+      "Five INGO and four UN partners submit field data through it"
+    ],
+    "figure": { "value": "1.2 million", "caption": "people covered by the programme" },
+    "tags": ["[PLACEHOLDER: tech stack]"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the PROSPER MIS]" },
+    "avatarLine": "I built the system partners use to submit their field data.",
+    "placement": "projects-only",
+    "client": "Concern Worldwide",
+    "where": "Malawi",
+    "href": "https://cgatechnologies.org.uk/projects/promotion-sustainable-partnerships-empowered-resilience-programme-prosper-development",
+    "story": "A shared reporting platform for a resilience programme covering 1.2 million people, letting five INGO and four UN partners submit field data and track progress against programme indicators.",
+    "role": "Built the MIS data-capture system through which partners submit their field data."
+  },
+  {
+    "id": "mel",
+    "title": "Monitoring, Evaluation & Learning Platform",
+    "period": "2021 – 2022",
+    "summary": "A cloud-based M&E platform for the Ethiopian Ministry of Education, with an offline mobile app.",
+    "achievements": [
+      "Offline entry on mobile, with user-configurable dashboards",
+      "An open system the Ethiopian authorities own outright"
+    ],
+    "figure": null,
+    "tags": ["Java", "Android"],
+    "screenshot": { "placeholder": "[PLACEHOLDER: screenshot of the MEL platform]" },
+    "avatarLine": "I built the offline-first Android app behind it.",
+    "placement": "projects-only",
+    "client": "Education Development Trust (FCDO-funded)",
+    "where": "Ethiopia",
+    "href": "https://cgatechnologies.org.uk/projects/establish-monitoring-evaluation-and-learning-mel-platform",
+    "story": "A cloud-based M&E platform supporting the Ethiopian Ministry of Education, with a mobile app for offline entry and user-configurable dashboards, built as an open system the Ethiopian authorities own outright.",
+    "role": "Android developer on the offline-first capture app, in a four-person peer-reviewed team, building dynamic form schemas and sync."
+  }
+]
